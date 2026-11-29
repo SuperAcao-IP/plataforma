@@ -7709,7 +7709,7 @@
    "o": "auto",
    "m": "sem regra de manter (fora do perfil por padrão)",
    "desde": "2026-10-21",
-   "ativo": true,
+   "ativo": false,
    "c": "15h",
    "ar": "Outros"
   },
@@ -15081,6 +15081,176 @@
    "desde": "2026-11-19",
    "ativo": true,
    "c": "5h",
+   "ar": "Outros"
+  },
+  "eixo 1 - desenvolvendo ferramentas de politicas e metodos para gestao ambiental municipal eficaz programa - gestao municipal: meio ambiente, trabalho e desenvolvimento economico": {
+   "t": "Eixo 1 - Desenvolvendo ferramentas de políticas e métodos para gestão ambiental municipal eficaz Programa - Gestão Municipal: Meio Ambiente, Trabalho e Desenvolvimento Econômico",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "voltado a servidor / gestão pública",
+   "desde": "2026-11-29",
+   "ativo": true,
+   "c": "80h",
+   "ar": "Outros"
+  },
+  "eixo 2 - elaborando politicas e estrategias de desenvolvimento economico municipal programa - gestao municipal: meio ambiente, trabalho e desenvolvimento economico": {
+   "t": "Eixo 2 - Elaborando políticas e estratégias de desenvolvimento econômico municipal Programa - Gestão Municipal: Meio Ambiente, Trabalho e Desenvolvimento Econômico",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "voltado a servidor / gestão pública",
+   "desde": "2026-11-29",
+   "ativo": true,
+   "c": "100h",
+   "ar": "Outros"
+  },
+  "eixo 3 - planejando a gestao ambiental municipal para a transformacao ecologica programa - gestao municipal: meio ambiente, trabalho e desenvolvimento economico": {
+   "t": "Eixo 3 - Planejando a gestão ambiental municipal para a transformação ecológica Programa - Gestão Municipal: Meio Ambiente, Trabalho e Desenvolvimento Econômico",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "voltado a servidor / gestão pública",
+   "desde": "2026-11-29",
+   "ativo": true,
+   "c": "216h",
+   "ar": "Outros"
+  },
+  "eixo 1 - fundamentos da ia para o diagnostico de oportunidades programa ia para otimizacao de processos e tomada de decisao para gestores publicos": {
+   "t": "Eixo 1 - Fundamentos da IA para o Diagnóstico de Oportunidades Programa IA para Otimização de Processos e Tomada de Decisão para Gestores Públicos",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "TI técnica (programação, redes, dados, IA)",
+   "desde": "2026-11-29",
+   "ativo": true,
+   "c": "14h",
+   "ar": "Outros"
+  },
+  "eixo 2 - identificando oportunidades e a qualidade dos dados programa ia para otimizacao de processos e tomada de decisao para gestores publicos": {
+   "t": "Eixo 2 - Identificando Oportunidades e a Qualidade dos Dados Programa IA para Otimização de Processos e Tomada de Decisão para Gestores Públicos",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "TI técnica (programação, redes, dados, IA)",
+   "desde": "2026-11-29",
+   "ativo": true,
+   "c": "14h",
+   "ar": "Outros"
+  },
+  "eixo 3 - ferramentas de ia para gestao do dia a dia programa ia para otimizacao de processos e tomada de decisao para gestores publicos": {
+   "t": "Eixo 3 - Ferramentas de IA para Gestão do Dia a Dia Programa IA para Otimização de Processos e Tomada de Decisão para Gestores Públicos",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "TI técnica (programação, redes, dados, IA)",
+   "desde": "2026-11-29",
+   "ativo": true,
+   "c": "8h",
+   "ar": "Outros"
+  },
+  "eixo 4 - analise de dados e tomada de decisao com ia programa ia para otimizacao de processos e tomada de decisao para gestores publicos": {
+   "t": "Eixo 4 - Análise de Dados e Tomada de Decisão com IA Programa IA para Otimização de Processos e Tomada de Decisão para Gestores Públicos",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "TI técnica (programação, redes, dados, IA)",
+   "desde": "2026-11-29",
+   "ativo": true,
+   "c": "35h",
+   "ar": "Outros"
+  },
+  "lei de incentivo a reciclagem no transferegov.br": {
+   "t": "Lei de Incentivo à Reciclagem no Transferegov.br",
+   "d": "manter",
+   "o": "auto",
+   "m": "agricultura e produção rural familiar",
+   "desde": "2026-11-29",
+   "ativo": true,
+   "c": "10h",
+   "ar": "Outros"
+  },
+  "processo brasileiro de urbanizacao e a exposicao a situacoes de risco": {
+   "t": "Processo brasileiro de urbanização e a exposição a situações de risco",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "contexto institucional / serviço público",
+   "desde": "2026-11-29",
+   "ativo": true,
+   "c": "9h",
+   "ar": "Outros"
+  },
+  "transicao eletrica da mobilidade urbana: transporte coletivo e micromobilidade": {
+   "t": "Transição Elétrica da Mobilidade Urbana: Transporte Coletivo e Micromobilidade",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "contexto institucional / serviço público",
+   "desde": "2026-11-29",
+   "ativo": true,
+   "c": "10h",
+   "ar": "Outros"
+  },
+  "mobilidade urbana e mudanca do clima: desafios e caminhos de financiamento​": {
+   "t": "Mobilidade Urbana e Mudança do Clima: Desafios e Caminhos de Financiamento​",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "contexto institucional / serviço público",
+   "desde": "2026-11-29",
+   "ativo": true,
+   "c": "10h",
+   "ar": "Outros"
+  },
+  "mobilidade urbana sustentavel e inclusiva": {
+   "t": "Mobilidade Urbana Sustentável e Inclusiva",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "contexto institucional / serviço público",
+   "desde": "2026-11-29",
+   "ativo": true,
+   "c": "15h",
+   "ar": "Outros"
+  },
+  "seguranca alimentar e nutricional no contexto do sistema prisional": {
+   "t": "Segurança Alimentar e Nutricional no Contexto do Sistema Prisional",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "contexto institucional / serviço público",
+   "desde": "2026-11-29",
+   "ativo": true,
+   "c": "20h",
+   "ar": "Outros"
+  },
+  "eixo 1 - fundamentos e gestao estrategica da computacao em nuvem programa - computacao em nuvem de governo para gestores de tic": {
+   "t": "Eixo 1 - Fundamentos e Gestão Estratégica da Computação em Nuvem Programa - Computação em Nuvem de Governo para Gestores de TIC",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "contexto institucional / serviço público",
+   "desde": "2026-11-29",
+   "ativo": true,
+   "c": "85h",
+   "ar": "Outros"
+  },
+  "implementacao: modelagem – bim": {
+   "t": "Implementação: Modelagem – BIM",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-11-29",
+   "ativo": true,
+   "c": "24h",
+   "ar": "Outros"
+  },
+  "planejamento e orcamento publico: aspectos introdutorios": {
+   "t": "Planejamento e Orçamento Público: aspectos introdutórios",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "voltado a servidor / gestão pública",
+   "desde": "2026-11-29",
+   "ativo": true,
+   "c": "30h",
+   "ar": "Outros"
+  },
+  "gestao de conferencias nacionais": {
+   "t": "Gestão de Conferências Nacionais",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "contexto institucional / serviço público",
+   "desde": "2026-11-29",
+   "ativo": true,
+   "c": "30h",
    "ar": "Outros"
   }
  },
