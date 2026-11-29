@@ -369,6 +369,13 @@
   "fonte": "nominatim",
   "em": "2026-10-21"
  },
+ "avenida rei pele, nº 1.203, santos": {
+  "lat": -23.988413,
+  "lon": -46.297711,
+  "confianca": "media",
+  "fonte": "nominatim",
+  "em": "2026-11-29"
+ },
  "campos salles, 380, itatiba": {
   "lat": -23.004554,
   "lon": -46.837604,
