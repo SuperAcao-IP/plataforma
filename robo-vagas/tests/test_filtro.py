@@ -134,6 +134,14 @@ class TestPortalEConferencia(unittest.TestCase):
         escolhidas = portal.selecionar(ativas, 2)
         self.assertEqual([a["id"] for a in escolhidas], ["2", "1", "x"])
 
+    def test_sem_limite_publica_todas(self):
+        ativas = [{"id": str(i), "municipio": "Campinas", "nota": 5 + i % 5, "publicada": "2026-11-%02d" % (1 + i % 28)} for i in range(60)]
+        ativas.append({"id": "x", "municipio": "Limeira", "nota": 5, "publicada": "2026-11-01"})
+        self.assertEqual(len(portal.selecionar(ativas, 0)), 61)           # 0 = sem limite
+        self.assertEqual(len(portal.selecionar(ativas)), 61)              # padrão = sem limite
+        self.assertEqual(len(portal.selecionar(ativas, 25)), 26)          # com limite continua cortando
+        self.assertEqual([a["nota"] for a in portal.selecionar(ativas, 0)][:3], [9, 9, 9])   # e a ordem continua: maior nota primeiro
+
     def test_caixa_alta_vira_titulo(self):
         self.assertEqual(portal.sem_caixa_alta("AUXILIAR DE SERVIÇOS GERAIS - LIMEIRA"), "Auxiliar de Serviços Gerais - Limeira")
         self.assertEqual(portal.sem_caixa_alta("Auxiliar de TI"), "Auxiliar de TI")

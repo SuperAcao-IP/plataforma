@@ -34,7 +34,7 @@ def _cel(x):
 
 def montar_relatorio(hoje, aprovadas, descartadas, avisos, por_fonte, fechadas, incertas, total_portal, funil):
     L = [f"# Robô de vagas · {hoje}", ""]
-    L.append(f"**{len(aprovadas)} vagas novas na base do robô** (o portal mostra só as melhores de cada município, então nem todas aparecem) · {len(fechadas)} fechadas saíram · **{total_portal} vagas no portal agora**")
+    L.append(f"**{len(aprovadas)} vagas novas** · {len(fechadas)} fechadas saíram · **{total_portal} vagas no portal agora**")
     L.append("")
     L.append("| Fonte | Situação | Lidas | Aprovadas | Principais cortes |")
     L.append("|---|---|---|---|---|")
@@ -80,7 +80,7 @@ def montar_relatorio(hoje, aprovadas, descartadas, avisos, por_fonte, fechadas, 
 
 def montar_email(hoje, aprovadas, fechadas, total_portal, avisos):
     L = [f"Robô de vagas do SuperAção SP, {hoje}.", "",
-         f"{len(aprovadas)} vaga(s) nova(s) na base do robô (o portal mostra só as melhores de cada município), {len(fechadas)} fechada(s) saíram, {total_portal} no portal agora.", ""]
+         f"{len(aprovadas)} vaga(s) nova(s), {len(fechadas)} fechada(s) saíram, {total_portal} no portal agora.", ""]
     for v in sorted(aprovadas, key=lambda x: (x.municipio, -x.nota)):
         L.append(f"{v.cargo}, {v.empresa} ({v.municipio}; {v.tipo or 'contrato não informado'}; {v.plataforma})")
         L.append(v.link)

@@ -2,8 +2,8 @@
 
 - Vaga aprovada pelo filtro entra em ativas.json.
 - A conferência semanal (robo/conferir.py) tira de ativas.json a vaga fechada ou velha.
-- exportar() grava dados/vagas-robo.json com as melhores vagas de cada município (no máximo `max_por_municipio`,
-  config.toml [portal]): as demais ficam guardadas em ativas.json e entram quando alguma sair.
+- exportar() grava dados/vagas-robo.json com TODAS as vagas aprovadas e abertas (desde 30/11/2026). Se `max_por_municipio` (config.toml [portal])
+  for maior que 0, grava só as melhores de cada município: as demais ficam guardadas em ativas.json e entram quando alguma sair.
   O portal só baixa o arquivo quando a pessoa escolhe a cidade (js/conectores.js, carregarVagasRobo)."""
 import json
 from datetime import date
@@ -87,8 +87,9 @@ def para_portal(a):
     }
 
 
-def selecionar(ativas, max_por_municipio=25):
-    """As melhores de cada município: maior nota, depois a mais recente."""
+def selecionar(ativas, max_por_municipio=0):
+    """Vagas do portal, de cada município em ordem: maior nota, depois a mais recente.
+    max_por_municipio = 0 (ou vazio) não corta nenhuma; maior que 0 fica só com as melhores de cada município."""
     por_mun = {}
     for a in ativas:
         por_mun.setdefault(a.get("municipio", ""), []).append(a)
@@ -96,7 +97,10 @@ def selecionar(ativas, max_por_municipio=25):
     for mun in sorted(por_mun):
         lista = sorted(por_mun[mun], key=lambda a: a.get("publicada") or a.get("entrou_em") or "", reverse=True)   # mais recente primeiro
         lista.sort(key=lambda a: -(a.get("nota") or 0))                                                          # maior nota primeiro (sort estável)
-        saida += lista[:max_por_municipio * 4 if mun == "Online" else max_por_municipio]     # as remotas valem para todos: cabem mais
+        if not max_por_municipio:
+            saida += lista
+        else:
+            saida += lista[:max_por_municipio * 4 if mun == "Online" else max_por_municipio]     # as remotas valem para todos: cabem mais
     return saida
 
 
@@ -108,9 +112,9 @@ def exportar(ativas=None, hoje=None, max_por_municipio=None):
         try:
             import tomllib
             with (RAIZ / "config.toml").open("rb") as f:
-                max_por_municipio = tomllib.load(f).get("portal", {}).get("max_por_municipio", 25)
+                max_por_municipio = tomllib.load(f).get("portal", {}).get("max_por_municipio", 0)
         except OSError:
-            max_por_municipio = 25
+            max_por_municipio = 0
     escolhidas = selecionar(ativas, max_por_municipio)
     linhas = [json.dumps(para_portal(a), ensure_ascii=False, separators=(",", ":")) for a in escolhidas]
     explicacao = ("Vagas achadas pelo robô de vagas (robo-vagas/) nos sites públicos de emprego, filtradas pelo perfil do programa "
