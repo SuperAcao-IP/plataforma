@@ -257,14 +257,20 @@ function escreverRelatorio(r){
    Só números e nomes de fonte (nada pessoal). Em simulação, ou se nenhuma fonte foi coletada, não grava. */
 function gravarStatus(r){
   if(SIMULAR || !r.catalogos || !r.catalogos.length) return;
+  let decisoesAtuais = {};
+  try{ decisoesAtuais = JSON.parse(fs.readFileSync(path.join(DADOS, "decisoes-catalogos.json"), "utf8")); }catch(_){}
+  const limiteSemana = new Date(Date.parse(HOJE + "T12:00:00Z") - 6 * 864e5).toISOString().slice(0, 10);
   const fontes = r.catalogos.map(c => {
     const base = { chave: c.chave, nome: c.nome, antes: c.antes || 0 };
     if(c.falhou) return { ...base, status: "falhou", motivo: c.motivoFalha || "", visiveis: c.visiveisAntes };
     if(c.mantido || !c.entraram) return { ...base, status: "mantida", motivo: "não foi coletada nesta execução; vale a versão anterior", visiveis: c.visiveisAntes };
     const motivos = {};
     c.entraram.filter(e => !e.visivel).forEach(e => { motivos[e.motivo] = (motivos[e.motivo] || 0) + 1; });
-    return { ...base, status: "ok", lidos: c.coletados, novosLidos: c.entraram.length,
-      novosAprovados: c.entraram.filter(e => e.visivel).length, novosReprovados: c.entraram.filter(e => !e.visivel).length,
+    /* "novos" = cursos que apareceram nos ÚLTIMOS 7 DIAS (campo "desde" das decisões), e não só nesta execução: rodar o robô mais de uma vez
+       na semana (à mão, pelo vigia) não pode zerar os novos. Cursos de decisão manual não têm "desde" e ficam de fora. */
+    const novosSemana = Object.values(decisoesAtuais[c.chave] || {}).filter(e => e.desde && e.desde >= limiteSemana && e.ativo !== false);
+    return { ...base, status: "ok", lidos: c.coletados, janelaDias: 7, novosLidos: novosSemana.length,
+      novosAprovados: novosSemana.filter(e => e.d === "manter").length, novosReprovados: novosSemana.filter(e => e.d !== "manter").length,
       motivosReprovados: motivos, sairam: c.sairam.length, visiveis: c.visiveisDepois };
   });
   const arq = path.join(DADOS, "status-catalogos.json");
