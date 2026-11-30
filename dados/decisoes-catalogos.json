@@ -18979,5 +18979,57 @@
    "c": "40h",
    "ar": "Outros"
   }
+ },
+ "kultivi": {
+  "frances": {
+   "t": "Francês",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "37h",
+   "ar": "Outros"
+  },
+  "ingles kultivi 2.0": {
+   "t": "Inglês Kultivi 2.0",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "28h",
+   "ar": "Outros"
+  },
+  "italiano basico": {
+   "t": "Italiano Básico",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "15h",
+   "ar": "Outros"
+  },
+  "japones basico": {
+   "t": "Japonês Básico",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "25h",
+   "ar": "Outros"
+  },
+  "libras: pratica e inclusao": {
+   "t": "Libras: Prática e Inclusão",
+   "d": "manter",
+   "o": "auto",
+   "m": "inclusão",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "25h",
+   "ar": "Outros"
+  }
  }
 }

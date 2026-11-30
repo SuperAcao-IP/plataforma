@@ -16,7 +16,7 @@
 const fs = require("fs");
 const path = require("path");
 const { normalizarTitulo, buscar, emLotes } = require("./lib/util");
-const { coletarAprendaMais, coletarEVG, coletarBradesco, coletarIFMG, coletarMundi } = require("./lib/coletores");
+const { coletarAprendaMais, coletarEVG, coletarBradesco, coletarIFMG, coletarMundi, coletarKultivi } = require("./lib/coletores");
 const { classificar, perfil, decidir } = require("./lib/regras");
 
 const RAIZ = path.join(__dirname, "..");
@@ -56,6 +56,11 @@ const CATALOGOS = [
     coletar: () => coletarEVG(), cargaPadrao: "", campos: ["titulo", "inst", "carga", "area", "link"],
     soVisiveis: true }   // o catálogo é enorme (~1.000). Sem conferir links: o site virou aplicativo (todo endereço responde 200)
                          // e a lista vem da exportação oficial, então só traz curso que existe.
+  ,
+  /* Kultivi: o coletor já aplica as regras do programa (curso e certificado gratuitos no texto, 15 a 60 h, básico, sem concurso/ENEM/OAB);
+     depois ainda passa pelo filtro de público (regras.js). Última na ordem de prioridade para repetidos. */
+  { chave: "kultivi", nome: "Kultivi", arquivo: "cursos-kultivi.js", constante: "KULTIVI",
+    coletar: () => coletarKultivi(), cargaPadrao: "", campos: ["titulo", "carga", "area", "link"], soVisiveis: true }
 ];
 
 const CABECALHO = {
@@ -88,7 +93,14 @@ const CABECALHO = {
    Gerado por scripts/atualizar-catalogos.js: não edite à mão, a próxima coleta sobrescreve.
    Este arquivo guarda SÓ os cursos que aparecem no site (para a página ficar leve). A lista
    completa coletada e as decisões estão em dados/decisoes-catalogos.json.
-   Arquivo .js (nao .json) porque o codigo usa a constante de forma sincrona na inicializacao. */`
+   Arquivo .js (nao .json) porque o codigo usa a constante de forma sincrona na inicializacao. */`,
+  kultivi: (info) => `/* Kultivi · cursos livres com certificado gratuito (kultivi.com).
+   Coletado do mapa do site e das páginas de curso · atualizado em ${HOJE} (${info}).
+   Regras do programa: curso E certificado gratuitos (texto na página), 15 a 60 h, nível básico, sem concurso/ENEM/OAB.
+   Só título, carga e link públicos; o conteúdo fica no Kultivi.
+   Gerado por scripts/atualizar-catalogos.js: não edite à mão, a próxima coleta sobrescreve.
+   Este arquivo guarda SÓ os cursos que aparecem no site (para a página ficar leve). A lista
+   completa coletada e as decisões estão em dados/decisoes-catalogos.json. */`
 };
 
 /* ---------- leitura dos arquivos atuais ---------- */

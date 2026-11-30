@@ -189,7 +189,7 @@ function carregarPortal(){
   };
   vm.createContext(ctx);
   const arquivos = ["dados/municipios.js", "dados/cursos-evg.js", "dados/cursos-bradesco.js", "dados/cursos-aprenda-mais.js",
-    "dados/cursos-ifmg.js", "dados/cursos-mundi.js", "dados/filtro-publico.js", "dados/unidades.js",
+    "dados/cursos-ifmg.js", "dados/cursos-mundi.js", "dados/cursos-kultivi.js", "dados/filtro-publico.js", "dados/unidades.js",
     "js/areas.js", "js/config.js", "scripts/lib/regras.js", "dados/trampolim-decisoes.js", "js/conectores.js"];
   const codigo = arquivos.map(f => fs.readFileSync(path.join(RAIZ, f), "utf8")).join("\n;\n");
   vm.runInContext(codigo + `
@@ -198,7 +198,7 @@ function carregarPortal(){
       vizinhas: CIDADES_VIZINHAS,
       catalogos: [[catalogoPermitido(EVG,"evg"),"Escola Virtual de Governo"], [catalogoPermitido(EV,"bradesco"),"Fundação Bradesco"],
                   [catalogoPermitido(APRENDA_MAIS,"aprendaMais"),"Aprenda Mais · MEC"], [catalogoPermitido(IFMG,"ifmg"),"+IFMG"],
-                  [catalogoPermitido(MUNDI,"mundi"),"Mundi · IFSul"]],
+                  [catalogoPermitido(MUNDI,"mundi"),"Mundi · IFSul"], [catalogoPermitido(KULTIVI,"kultivi"),"Kultivi"]],
       unidades: (typeof UNIDADES !== "undefined" ? UNIDADES : []),
       buscarCursosSebrae, buscarCursosPlanilha, buscarCursosTrampolim, cursoAtingeCargaMinima, trampolimPermitido, decisaoTrampolim,
       buscarVagasTrampolim, buscarVagasPlanilha, statusFechado,

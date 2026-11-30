@@ -259,4 +259,54 @@ async function coletarMundi(){
   return { cursos, detalhe: cursos.length + " cursos" };
 }
 
-module.exports = { coletarAprendaMais, coletarEVG, coletarBradesco, coletarIFMG, coletarMundi };
+/* ---------- Kultivi (kultivi.com) ----------
+   Plataforma de cursos livres. O mapa do site (public.kultivi.com/sitemap.xml, indicado no robots.txt dele) lista cada curso em /curso/<slug>.
+   Cada página traz, no HTML do servidor: o nome (dados estruturados), as horas ("01h:55m horas de conteúdo"), a categoria (trilha de
+   navegação) e o texto sobre certificado gratuito. Regras do programa (decisão da equipe, 30/11/2026):
+     - o curso E o certificado precisam ser gratuitos, e o texto tem de estar na página (não se presume);
+     - carga entre 15 h e 60 h; nível básico (fora "intermediário" e "avançado");
+     - fora as categorias Concursos, Enem e OAB (preparatórios que não servem ao público do programa).
+   Poucas requisições (3 em paralelo, com pausa): o robots.txt do Kultivi permite /curso/ e o mapa. */
+const KULTIVI_SITEMAP = "https://public.kultivi.com/sitemap.xml";
+const KULTIVI_CARGA_MIN = 15, KULTIVI_CARGA_MAX = 60;
+const KULTIVI_FORA_CATEGORIA = /concurso|enem|oab/i;
+const KULTIVI_FORA_NIVEL = /avan[çc]ad|intermedi[áa]ri/i;
+async function coletarKultivi(){
+  const sm = await buscar(KULTIVI_SITEMAP);
+  if(sm.status !== 200) throw new Error("Kultivi (mapa do site) respondeu HTTP " + sm.status);
+  const urls = [...new Set([...sm.texto.matchAll(/<loc>(https:\/\/kultivi\.com\/curso\/[^<\s]+)<\/loc>/g)].map(m => decodificarHtml(m[1])))];
+  if(!urls.length) throw new Error("o mapa do site do Kultivi não trouxe nenhum curso");
+  const c = { lidos: 0, erro: 0, foraDaCarga: 0, foraDaCategoria: 0, foraDoNivel: 0, semCertificadoGratis: 0 };
+  const cursos = [];
+  await emLotes(urls, 3, async url => {
+    await espera(150);
+    let r;
+    try{ r = await buscar(url, { tentativas: 2 }); }catch(_){ c.erro++; return; }
+    if(r.status !== 200){ c.erro++; return; }
+    c.lidos++;
+    let nome = "", cats = [];
+    try{
+      const ld = (r.texto.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1];
+      const grafo = (JSON.parse(ld) || {})["@graph"] || [];
+      const curso = grafo.find(n => n["@type"] === "Course");
+      nome = curso ? decodificarHtml(curso.name) : "";
+      const trilha = grafo.find(n => n["@type"] === "BreadcrumbList");
+      cats = ((trilha && trilha.itemListElement) || []).map(i => decodificarHtml(i.name || (i.item && i.item.name) || "")).filter(Boolean);
+    }catch(_){}
+    const hm = r.texto.match(/(\d+)h:(\d+)m\s*horas de conte/i);
+    if(!nome || !hm){ c.erro++; return; }
+    const horas = Number(hm[1]) + Number(hm[2]) / 60;
+    const certGratis = /(emit\w+ gratuitamente|certificado (digital )?gratuito|certificado 100% gratuito)/i.test(r.texto);
+    const cursoGratis = /100% gratuito/i.test(r.texto);
+    if(!certGratis || !cursoGratis){ c.semCertificadoGratis++; return; }
+    if(horas < KULTIVI_CARGA_MIN || horas > KULTIVI_CARGA_MAX){ c.foraDaCarga++; return; }
+    if(KULTIVI_FORA_CATEGORIA.test(cats.join(" ")) || KULTIVI_FORA_CATEGORIA.test(nome)){ c.foraDaCategoria++; return; }
+    if(KULTIVI_FORA_NIVEL.test(nome)){ c.foraDoNivel++; return; }
+    cursos.push({ titulo: nome, carga: Math.round(horas) + "h", area: "Outros", link: url });
+  });
+  if(c.lidos < urls.length * 0.5) throw new Error(`só ${c.lidos} das ${urls.length} páginas do Kultivi foram lidas (${c.erro} com erro)`);
+  cursos.sort((a, b) => a.titulo.localeCompare(b.titulo, "pt-BR"));
+  return { cursos, detalhe: `${cursos.length} aceitos de ${c.lidos} cursos lidos (fora: ${c.foraDaCarga} pela carga, ${c.foraDaCategoria} concurso/ENEM/OAB, ${c.foraDoNivel} pelo nível, ${c.semCertificadoGratis} sem certificado gratuito no texto)` };
+}
+
+module.exports = { coletarAprendaMais, coletarEVG, coletarBradesco, coletarIFMG, coletarMundi, coletarKultivi };

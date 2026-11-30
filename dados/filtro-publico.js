@@ -154,5 +154,8 @@ const TITULOS_PERMITIDOS = {
   "midias digitais e saude mental de criancas e adolescentes",
   "portugues - interpretacao de texto e emprego de regras gramaticais",
   "producao e edicao de video pelo celular"
+ ],
+ kultivi: [
+  "libras: pratica e inclusao"
  ]
 };
