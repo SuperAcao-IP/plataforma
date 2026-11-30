@@ -59,6 +59,19 @@ function movimento(hist, campo){
   };
 }
 
+/* mesma definição do painel e do portal: curso "online" = classe online do histórico; vaga "remota" = remota, home office ou híbrida */
+const vagaRemota = v => /remot|home office|h[ií]brid/i.test(v.modalidade || "");
+function divisaoCursos(agora){
+  const on = agora.filter(c => c.classe === "online").length;
+  return [["   online", fmt(on)], ["   presenciais", fmt(agora.length - on)]];
+}
+function divisaoVagas(agora){
+  if(!agora.some(v => v.modalidade)) return [];   // retratos antigos não guardavam a modalidade
+  /* regra do portal: tudo o que não é remoto/híbrido conta como presencial (inclusive vaga sem modalidade informada) */
+  const rem = agora.filter(vagaRemota).length;
+  return [["   presenciais", fmt(agora.length - rem)], ["   remotas ou híbridas", fmt(rem)]];
+}
+
 function montar(){
   const uso = ler("uso-semanal.json"), cursos = movimento(ler("historico-cursos.json"), "cursos");
   const vagas = movimento(ler("historico-vagas.json"), "vagas"), cob = ler("cobertura.json");
@@ -114,7 +127,7 @@ function montar(){
   })() : "";
   if(cursos){
     bloco(`Cursos (retrato de ${dataBR(cursos.retrato)})`, tabela([
-      ["No portal agora", fmt(cursos.agora.length)], ["Entraram esta semana", fmt(cursos.novos.length)], ["Saíram", fmt(cursos.sairam.length)]
+      ["No portal agora", fmt(cursos.agora.length)], ...divisaoCursos(cursos.agora), ["Entraram esta semana", fmt(cursos.novos.length)], ["Saíram", fmt(cursos.sairam.length)]
     ]) + areasTop(cursos.novos, "Áreas com mais cursos novos", "curso(s) novo(s)") + presenciais);
     resumoTexto.push(`${fmt(cursos.novos.length)} cursos novos`);
   } else if(presenciais){
@@ -124,7 +137,7 @@ function montar(){
   /* vagas */
   if(vagas){
     bloco(`Vagas (retrato de ${dataBR(vagas.retrato)})`, tabela([
-      ["No portal agora", fmt(vagas.agora.length)], ["Entraram esta semana", vagas.semComparacao ? "–" : fmt(vagas.novos.length)], ["Fecharam ou saíram", vagas.semComparacao ? "–" : fmt(vagas.sairam.length)],
+      ["No portal agora", fmt(vagas.agora.length)], ...divisaoVagas(vagas.agora), ["Entraram esta semana", vagas.semComparacao ? "–" : fmt(vagas.novos.length)], ["Fecharam ou saíram", vagas.semComparacao ? "–" : fmt(vagas.sairam.length)],
       ["Aceitam sem experiência", fmt(vagas.agora.filter(v => /^sem experi/i.test(v.experiencia || "")).length)]
     ]) + (vagas.semComparacao ? `<p style="margin:8px 0 0;font:14.5px Arial,sans-serif;color:#5C5B5F">Primeiro retrato completo das vagas: a comparação com a semana anterior começa no próximo.</p>` : "") + areasTop(vagas.agora, "Áreas com mais vagas no portal", "vaga(s)"));
     resumoTexto.push(`${fmt(vagas.agora.length)} vagas no portal`);

@@ -30,9 +30,9 @@ function porFonte(hist, campo){
   for(let i = 0; i < u; i++){ const d = Math.abs((dia(hist.semanas[u]) - dia(hist.semanas[i])) / 864e5 - 7); if(d < melhor){ melhor = d; a = i; } }
   const tem = (c, i) => i >= 0 && (c.p || []).includes(i);
   const fontes = {};
-  const f = c => (fontes[c.fonte || "Sem fonte"] = fontes[c.fonte || "Sem fonte"] || { agora: 0, novos: 0, sairam: 0 });
+  const f = c => (fontes[c.fonte || "Sem fonte"] = fontes[c.fonte || "Sem fonte"] || { agora: 0, novos: 0, sairam: 0, online: 0, remotas: 0, semMod: 0 });
   itens.forEach(c => {
-    if(tem(c, u)){ f(c).agora++; if(a >= 0 && Math.min(...c.p) > a) f(c).novos++; }
+    if(tem(c, u)){ f(c).agora++; if(campo === "cursos" && c.classe === "online") f(c).online++; if(campo === "vagas"){ if(!c.modalidade) f(c).semMod++; else if(/remot|home office|h[ií]brid/i.test(c.modalidade)) f(c).remotas++; } if(a >= 0 && Math.min(...c.p) > a) f(c).novos++; }
     else if(tem(c, a)) f(c).sairam++;
   });
   return { de: a >= 0 ? hist.semanas[a] : null, ate: hist.semanas[u], fontes, comparavel: a >= 0 };
@@ -133,13 +133,13 @@ function montar(robos){
       sit: `ok · ${oferta}${primeira}`, ruim: !(m.ofertas > 0) });
   });
   linhas.push({ nome: "Cadastro do programa", como: "planilha preenchida à mão pela equipe", lidos: "–", aprov: fh("Cadastro do programa") ? fmt(fh("Cadastro do programa").agora) : "–", nl: "–", na: novosDe("Cadastro do programa"), sit: "manual (a equipe decide o que entra)" });
-  const totC = cursos ? Object.values(cursos.fontes).reduce((t, v) => ({ agora: t.agora + v.agora, novos: t.novos + v.novos, sairam: t.sairam + v.sairam }), { agora: 0, novos: 0, sairam: 0 }) : null;
+  const totC = cursos ? Object.values(cursos.fontes).reduce((t, v) => ({ agora: t.agora + v.agora, novos: t.novos + v.novos, sairam: t.sairam + v.sairam, online: t.online + v.online }), { agora: 0, novos: 0, sairam: 0, online: 0 }) : null;
   const perC = cursos && cursos.comparavel ? `semana de ${curta(cursos.de)} a ${curta(cursos.ate)}` : "último retrato";
   const htmlCursos = `<h2>2. Cursos <small>· ${esc(perC)}</small></h2><table><tr><th>Fonte</th><th>Lidos</th><th>Aprovados<br>(no portal)</th><th>Novos<br>lidos</th><th>Novos<br>aprovados</th><th>Situação</th></tr>` +
     linhas.map(l => `<tr><td><b>${esc(l.nome)}</b><br><span class="peq">${esc(l.como)}</span></td><td>${l.lidos}</td><td><b>${l.aprov}</b></td><td>${l.nl}</td><td>${l.na}</td><td${l.ruim ? ' class="lac"' : ""}>${esc(l.sit)}</td></tr>`).join("") + "</table>" +
-    (totC ? `<p><b>No portal agora: ${fmt(totC.agora)} cursos</b> · novos na semana: ${cursos.comparavel ? fmt(totC.novos) : "–"} · saíram: ${cursos.comparavel ? fmt(totC.sairam) : "–"}</p>` : "");
+    (totC ? `<p><b>No portal agora: ${fmt(totC.agora)} cursos</b> (${fmt(totC.online)} online e ${fmt(totC.agora - totC.online)} presenciais) · novos na semana: ${cursos.comparavel ? fmt(totC.novos) : "–"} · saíram: ${cursos.comparavel ? fmt(totC.sairam) : "–"}</p>` : "");
   const txtCursos = `2. Cursos (${perC})\n` + linhas.map(l => `  ${l.nome} [${l.como}]: ${l.lidos} lidos, ${l.aprov} aprovados, ${l.nl} novos lidos, ${l.na} novos aprovados, ${l.sit}`).join("\n") + "\n" +
-    (totC ? `  No portal agora: ${totC.agora} cursos; novos na semana: ${totC.novos}; saíram: ${totC.sairam}\n` : "");
+    (totC ? `  No portal agora: ${totC.agora} cursos (${totC.online} online, ${totC.agora - totC.online} presenciais); novos na semana: ${totC.novos}; saíram: ${totC.sairam}\n` : "");
   linhas.filter(l => l.ruim).forEach(l => atencao.push(`${l.nome}: ${l.sit}.`));
   if(!(stT && stT.sebrae)) atencao.push("Sebrae SP: o número de cursos lidos aparece depois do próximo histórico.");
   if(!(sm.senac && sm.senac.coletadoEm) || !(sm.senai && sm.senai.coletadoEm)) atencao.push("Senai e Senac: \"lidos\" aparece depois da próxima coleta de cada um (domingo); até lá a tabela mostra o que está no mapa.");
@@ -172,13 +172,14 @@ function montar(robos){
     const f = vagas.fontes[n];
     linhasV.push({ nome: n.replace(/^Robô · /, ""), como: "robô no computador da equipe", lidas: "–", aprov: "–", novos: vagas.comparavel ? fmt(f.novos) : "–", sairam: vagas.comparavel ? fmt(f.sairam) : "–", agora: fmt(f.agora), sit: "" });
   });
-  const totV = vagas ? Object.values(vagas.fontes).reduce((t, v) => ({ agora: t.agora + v.agora, novos: t.novos + v.novos, sairam: t.sairam + v.sairam }), { agora: 0, novos: 0, sairam: 0 }) : null;
+  const totV = vagas ? Object.values(vagas.fontes).reduce((t, v) => ({ agora: t.agora + v.agora, novos: t.novos + v.novos, sairam: t.sairam + v.sairam, remotas: t.remotas + v.remotas, semMod: t.semMod + v.semMod }), { agora: 0, novos: 0, sairam: 0, remotas: 0, semMod: 0 }) : null;
   const perV = vagas && vagas.comparavel ? `semana de ${curta(vagas.de)} a ${curta(vagas.ate)}` : "último retrato";
   const diasBuscas = buscas.map(b => curta(b.dia)).join(" e ");
   const naBase = (ler("dados/vagas-robo.json") || {}).no_robo || 0;
   const htmlVagas = `<h2>3. Vagas <small>· ${esc(perV)}</small></h2><table><tr><th>Fonte</th><th>Lidas<br>(última busca)</th><th>Aprovadas<br>na semana</th><th>Entraram<br>no portal</th><th>Saíram</th><th>No portal<br>agora</th><th>Situação</th></tr>` +
     linhasV.map(l => `<tr><td><b>${esc(l.nome)}</b><br><span class="peq">${esc(l.como)}</span></td><td>${l.lidas}</td><td>${l.aprov}</td><td><b>${l.novos}</b></td><td>${l.sairam}</td><td>${l.agora}</td><td${l.ruim ? ' class="lac"' : ""}>${esc(l.sit)}</td></tr>`).join("") +
     (totV ? `<tr class="tot"><td>Total</td><td></td><td></td><td>${vagas.comparavel ? fmt(totV.novos) : "–"}</td><td>${vagas.comparavel ? fmt(totV.sairam) : "–"}</td><td>${fmt(totV.agora)}</td><td></td></tr>` : "") + "</table>" +
+    (totV && (totV.agora - totV.semMod) > 0 ? `<p><b>No portal agora: ${fmt(totV.agora)} vagas</b> (${fmt(totV.agora - totV.remotas)} presenciais e ${fmt(totV.remotas)} remotas ou híbridas; vaga sem modalidade informada conta como presencial, como no portal)</p>` : "") +
     `<p class="peq">Aprovadas = vagas novas que passaram no filtro e foram para a base do robô (${fmt(naBase)} vagas no total)${buscas.length ? `; a semana teve ${buscas.length} busca${buscas.length > 1 ? "s" : ""} (${esc(diasBuscas)})` : ""}. O portal mostra todas as aprovadas que ainda estão abertas; a conferência semanal tira as que fecharam.</p>`;
   const txtVagas = `3. Vagas (${perV})\n` + linhasV.map(l => `  ${l.nome}: ${l.lidas} lidas na última busca, ${l.aprov} aprovadas na semana, ${l.novos} entraram, ${l.sairam} saíram, ${l.agora} no portal ${l.sit}`.trim()).join("\n") + "\n" +
     (totV ? `  Total: ${totV.novos} entraram, ${totV.sairam} saíram, ${totV.agora} no portal\n` : "");
