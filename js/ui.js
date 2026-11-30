@@ -43,6 +43,7 @@ async function montarDados(cidade){
   const IFMG_LISTA  = (typeof IFMG  !== "undefined" && Array.isArray(IFMG))  ? catalogoPermitido(IFMG,"ifmg")   : [];
   const MUNDI_LISTA = (typeof MUNDI !== "undefined" && Array.isArray(MUNDI)) ? catalogoPermitido(MUNDI,"mundi") : [];
   const KULTIVI_LISTA = (typeof KULTIVI !== "undefined" && Array.isArray(KULTIVI)) ? catalogoPermitido(KULTIVI,"kultivi") : [];
+  const CATE_LISTA = (typeof CATE !== "undefined" && Array.isArray(CATE)) ? catalogoPermitido(CATE,"cate") : [];
 
   EVG_LISTA.forEach(c=>add(areaDoCursoPeloTitulo(c.titulo, c.area),"cursos",
     {nome:c.titulo, inst:c.inst+" · EVG", modalidade:"Online", carga:c.carga, link:c.link}));
@@ -56,6 +57,8 @@ async function montarDados(cidade){
     {nome:c.titulo, inst:"Instituto Federal Sul-rio-grandense · Mundi (online, gratuito)", modalidade:"Online", carga:c.carga, link:c.link}));
   KULTIVI_LISTA.forEach(c=>add(areaDoCursoPeloTitulo(c.titulo, c.area),"cursos",
     {nome:c.titulo, inst:"Kultivi (online, curso e certificado gratuitos)", modalidade:"Online", carga:c.carga, link:c.link}));
+  CATE_LISTA.forEach(c=>add(areaDoCursoPeloTitulo(c.titulo, c.area),"cursos",
+    {nome:c.titulo, inst:"Cate · Prefeitura de São Paulo (online, gratuito)", modalidade:"Online", carga:c.carga, link:c.link}));
 
   /* cursos manuais (dados.json) */
   (DADOS.cursos||[]).forEach(c=>{

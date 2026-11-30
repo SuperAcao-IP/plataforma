@@ -16,7 +16,7 @@
 const fs = require("fs");
 const path = require("path");
 const { normalizarTitulo, buscar, emLotes } = require("./lib/util");
-const { coletarAprendaMais, coletarEVG, coletarBradesco, coletarIFMG, coletarMundi, coletarKultivi } = require("./lib/coletores");
+const { coletarAprendaMais, coletarEVG, coletarBradesco, coletarIFMG, coletarMundi, coletarKultivi, coletarCate } = require("./lib/coletores");
 const { classificar, perfil, decidir } = require("./lib/regras");
 
 const RAIZ = path.join(__dirname, "..");
@@ -60,7 +60,10 @@ const CATALOGOS = [
   /* Kultivi: o coletor já aplica as regras do programa (curso e certificado gratuitos no texto, 15 a 60 h, básico, sem concurso/ENEM/OAB);
      depois ainda passa pelo filtro de público (regras.js). Última na ordem de prioridade para repetidos. */
   { chave: "kultivi", nome: "Kultivi", arquivo: "cursos-kultivi.js", constante: "KULTIVI",
-    coletar: () => coletarKultivi(), cargaPadrao: "", campos: ["titulo", "carga", "area", "link"], soVisiveis: true }
+    coletar: () => coletarKultivi(), cargaPadrao: "", campos: ["titulo", "carga", "area", "link"], soVisiveis: true },
+  /* Cate (Prefeitura de São Paulo): online, "Certificado: Sim", 15 a 60 h, básico (cursos e trilhas). Também passa pelo filtro de público. */
+  { chave: "cate", nome: "Cate (Prefeitura de SP)", arquivo: "cursos-cate.js", constante: "CATE",
+    coletar: () => coletarCate(), cargaPadrao: "", campos: ["titulo", "carga", "area", "link"], soVisiveis: true }
 ];
 
 const CABECALHO = {
@@ -98,6 +101,13 @@ const CABECALHO = {
    Coletado do mapa do site e das páginas de curso · atualizado em ${HOJE} (${info}).
    Regras do programa: curso E certificado gratuitos (texto na página), 15 a 60 h, nível básico, sem concurso/ENEM/OAB.
    Só título, carga e link públicos; o conteúdo fica no Kultivi.
+   Gerado por scripts/atualizar-catalogos.js: não edite à mão, a próxima coleta sobrescreve.
+   Este arquivo guarda SÓ os cursos que aparecem no site (para a página ficar leve). A lista
+   completa coletada e as decisões estão em dados/decisoes-catalogos.json. */`,
+  cate: (info) => `/* Cate · Trabalho e Empreendedorismo (Prefeitura de São Paulo): cursos e trilhas online gratuitos (cate.prefeitura.sp.gov.br).
+   Coletado do mapa do site e das páginas de curso e trilha · atualizado em ${HOJE} (${info}).
+   Regras do programa: modelo online, certificado "Sim", 15 a 60 h, nível básico. O cadastro no Cate pede CPF ou RNE e idade mínima de 14 anos.
+   Só título, carga e link públicos; o conteúdo fica no Cate.
    Gerado por scripts/atualizar-catalogos.js: não edite à mão, a próxima coleta sobrescreve.
    Este arquivo guarda SÓ os cursos que aparecem no site (para a página ficar leve). A lista
    completa coletada e as decisões estão em dados/decisoes-catalogos.json. */`
