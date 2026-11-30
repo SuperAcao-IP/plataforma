@@ -39,29 +39,4 @@ if ($LASTEXITCODE -ne 0) {
 }
 # (Não aciona mais o vigia: ele roda segunda e quarta pelo agendamento. Acionado num domingo de manhã, ele acharia que os robôs da semana
 #  "faltaram" e os dispararia cedo demais. O arquivo-gatilho também era gravado no caminho errado, então nunca chegou a funcionar.)
-# Espelha o Senac no repositorio OFICIAL (SuperAcao-IP/plataforma): a coleta e feita UMA vez so (dobrar as requisicoes ao site do Senac
-# nao vale a pena) e o resultado e publicado nos dois repositorios. Usa um clone proprio, so para isso (nao mexe no clone de trabalho da plataforma).
-try {
-    $Oficial = Join-Path $env:USERPROFILE "plataforma-senac"
-    if (-not (Test-Path (Join-Path $Oficial ".git"))) {
-        Write-Log "Clonando o repositorio oficial em $Oficial ..."
-        git clone https://github.com/SuperAcao-IP/plataforma.git $Oficial 2>&1 | ForEach-Object { Write-Log "$_" }
-    }
-    git -C $Oficial checkout main 2>&1 | ForEach-Object { Write-Log "$_" }
-    git -C $Oficial pull --rebase origin main 2>&1 | ForEach-Object { Write-Log "$_" }
-    node scripts/espelhar-senac.js (Join-Path $Repo "dados\unidades.js") (Join-Path $Oficial "dados\unidades.js") 2>&1 | ForEach-Object { Write-Log "$_" }
-    git -C $Oficial add dados/unidades.js
-    git -C $Oficial diff --cached --quiet
-    if ($LASTEXITCODE -ne 0) {
-        Write-Log "Publicando o Senac no oficial..."
-        git -C $Oficial commit -m "Senac: coleta no computador da equipe ($hoje)" 2>&1 | ForEach-Object { Write-Log "$_" }
-        git -C $Oficial pull --rebase origin main 2>&1 | ForEach-Object { Write-Log "$_" }
-        git -C $Oficial push origin HEAD:main 2>&1 | ForEach-Object { Write-Log "$_" }
-    } else {
-        Write-Log "Oficial: o Senac ja esta igual, nada a publicar."
-    }
-} catch {
-    Write-Log "Aviso: nao consegui publicar o Senac no oficial: $($_.Exception.Message)"
-}
-
 Write-Log "Fim. Log em $log"
