@@ -181,10 +181,24 @@ function montar(robos){
   let htmlBusca = "", txtBusca = "";
   if(busca){
     const linhas = Object.entries(busca.fontes);
-    htmlBusca = `<h2>Robô de vagas (GitHub) <small>· busca de ${dataBR(busca.dia)}</small></h2><table><tr><th>Fonte</th><th>Situação</th><th>Lidas</th><th>Aprovadas pelo filtro</th><th>Entraram no portal (${vagas && vagas.comparavel ? dataBR(vagas.de).slice(0, 5) + " a " + dataBR(vagas.ate).slice(0, 5) : "semana"})</th></tr>` +
-      linhas.map(([n, s]) => `<tr><td>${esc(n)}</td><td>${s.status === "OK" ? "ok" : "<b>" + esc(s.status || "sem resposta") + "</b> " + esc(s.motivo || "")}</td><td>${fmt(s.vagas)}</td><td><b>${fmt(s.aprovadas)}</b></td><td>${vagas && vagas.fontes["Robô · " + n] ? (vagas.comparavel ? fmt(vagas.fontes["Robô · " + n].novos) : "–") : "–"}</td></tr>`).join("") + "</table>" +
-      `<p style="color:#5C5B5F">"Aprovadas" são as vagas novas que passaram no filtro e foram para a base do robô (${fmt(ativasNaBase)} vagas no total). O portal mostra só as <b>${maxPorMunicipio} melhores de cada município</b>, por isso nem toda aprovada aparece: "Entraram no portal" são as que entraram na lista publicada na semana.</p>`;
-    txtBusca = `Robô de vagas (GitHub), busca de ${dataBR(busca.dia)}\n` + linhas.map(([n, s]) => `  ${n}: ${s.status}, ${s.vagas} lidas, ${s.aprovadas} aprovadas`).join("\n") + "\n";
+    /* a semana pode ter mais de uma busca (a rotina semanal e, às vezes, uma busca extra à mão ou pelo vigia): soma as aprovadas de todas as buscas
+       dentro do MESMO período em que se contam as que entraram no portal, para as duas colunas serem comparáveis */
+    const janela = vagas && vagas.comparavel ? [vagas.de, vagas.ate] : [busca.dia, busca.dia];
+    const buscasSemana = [];
+    try{
+      fs.readdirSync(dirFontes).filter(x => /^\d{4}-\d{2}-\d{2}\.json$/.test(x)).sort().forEach(x => {
+        const d = x.slice(0, 10); if(d > janela[0] && d <= janela[1]) buscasSemana.push({ dia: d, fontes: JSON.parse(fs.readFileSync(path.join(dirFontes, x), "utf8")) });
+      });
+    }catch(_){}
+    if(!buscasSemana.length) buscasSemana.push(busca);
+    const aprovSemana = n => buscasSemana.reduce((t, b) => t + ((b.fontes[n] || {}).aprovadas || 0), 0);
+    const periodo = vagas && vagas.comparavel ? dataBR(vagas.de).slice(0, 5) + " a " + dataBR(vagas.ate).slice(0, 5) : "semana";
+    const diasBuscas = buscasSemana.map(b => dataBR(b.dia).slice(0, 5)).join(" e ");
+    const entrou = n => vagas && vagas.fontes["Robô · " + n] ? (vagas.comparavel ? fmt(vagas.fontes["Robô · " + n].novos) : "–") : "–";
+    htmlBusca = `<h2>Robô de vagas (GitHub) <small>· busca de ${dataBR(busca.dia)}; semana de ${esc(periodo)}</small></h2><table><tr><th>Fonte</th><th>Situação</th><th>Lidas na última busca</th><th>Aprovadas na última busca</th><th>Aprovadas na semana (${buscasSemana.length} busca${buscasSemana.length > 1 ? "s: " + esc(diasBuscas) : ""})</th><th>Entraram no portal na semana</th></tr>` +
+      linhas.map(([n, s]) => `<tr><td>${esc(n)}</td><td>${s.status === "OK" ? "ok" : "<b>" + esc(s.status || "sem resposta") + "</b> " + esc(s.motivo || "")}</td><td>${fmt(s.vagas)}</td><td>${fmt(s.aprovadas)}</td><td><b>${fmt(aprovSemana(n))}</b></td><td><b>${entrou(n)}</b></td></tr>`).join("") + "</table>" +
+      `<p style="color:#5C5B5F">"Aprovadas" são as vagas novas que passaram no filtro e foram para a base do robô (${fmt(ativasNaBase)} vagas no total). O portal mostra só as <b>${maxPorMunicipio} melhores de cada município</b>, por isso entram menos do que foram aprovadas. As duas últimas colunas cobrem o mesmo período (${esc(periodo)}), incluindo todas as buscas dele.</p>`;
+    txtBusca = `Robô de vagas (GitHub), busca de ${dataBR(busca.dia)}; semana de ${periodo} (${buscasSemana.length} busca(s): ${diasBuscas})\n` + linhas.map(([n, s]) => `  ${n}: ${s.status}, ${s.vagas} lidas e ${s.aprovadas} aprovadas na última busca; ${aprovSemana(n)} aprovadas na semana; ${entrou(n)} entraram no portal na semana`).join("\n") + "\n";
   }else lacunas.push("Sem registro da última busca do robô de vagas (robo-vagas/dados/fontes).");
 
   /* lacunas conhecidas: fontes que deveriam existir e não aparecem nos dados */
