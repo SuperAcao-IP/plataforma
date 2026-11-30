@@ -209,6 +209,10 @@
     if (buscaContada || !cidadeAtual || !areaAtual) return;
     var painel = document.getElementById('painelCidade');
     if (!painel) return;
+    /* so conta se a lista da area esta ABERTA: clicar de novo na mesma area FECHA a lista, e a tela vazia nao e falta de oferta
+       (antes, dois cliques seguidos geravam "busca sem resultado" mesmo em cidades com curso em todas as areas) */
+    var lista = document.getElementById('painelArea');
+    if (!lista || !lista.classList.contains('aberto')) return;
     var n = painel.querySelectorAll('.curso, .vaga').length;
     buscaContada = true;
     track(n > 0 ? 'viu_resultados' : 'busca_sem_resultado', ctx({ n: n }));
