@@ -748,6 +748,16 @@ function csvParaObjetos(text, campoObrigatorio, config){
   }).filter(o=>o[chave]);  // ignora linhas vazias
 }
 
+/* A equipe às vezes cola o link sem o "https://" (ex.: "google.com/maps/place/CIC+CAMPINAS/..."), e urlValida() recusa o endereço:
+   o cartão do curso ficava sem o botão. Se o texto parece um endereço de site (com domínio), completa com https://. */
+function completarLinkPlanilha(l){
+  l = String(l == null ? "" : l).trim();
+  if(!l) return "";
+  if(/^[a-z][a-z0-9+.-]*:/i.test(l)) return l;                          // já tem esquema (http:, https:, mailto:, tel:...)
+  if(/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+([\/?#]|$)/i.test(l)) return "https://" + l;   // parece domínio
+  return l;
+}
+
 function normalizarCursoPlanilha(row){
   return {
     nome: row.curso || "",
@@ -755,7 +765,7 @@ function normalizarCursoPlanilha(row){
     _inst: row.instituicao || "",       // instituição como a equipe escreveu (o texto da tela ganha " · município")
     modalidade: row.modalidade || "",
     carga: row.carga || "",
-    link: row.link || "",
+    link: completarLinkPlanilha(row.link),
     _area: row.area || "",
     _municipio: row.municipio || "",
     _de: row.inscricoes_de || "",
@@ -893,7 +903,7 @@ function normalizarVagaPlanilha(row){
     tipo: row.tipo_contrato || "",
     modalidade: row.modalidade || "",
     desc: row.descricao || "",
-    link: row.link || "",
+    link: completarLinkPlanilha(row.link),
     telefone: row.telefone || "",
     cidade: row.municipio || "",
     _area: row.area || "",
