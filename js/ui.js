@@ -96,7 +96,7 @@ function areasComConteudo(){ return todasAreas().filter(a=>{const c=DADOS_CIDADE
 
 async function selecionarCidade(cidade){
   const token = ++buscaToken;
-  cidadeAtual=cidade; areaAtual=null; buscaTermo=""; montarChips();
+  cidadeAtual=cidade; areaAtual=null; buscaTermo=""; _nAprendizDesenhado=-1; montarChips();
   const alvo=document.getElementById("painelCidade");
   alvo.innerHTML='<div class="vazio-inicial"><p>Carregando cursos e vagas de <b>'+cidade+'</b>...</p></div>';
   window.scrollTo({top:alvo.offsetTop-70,behavior:"smooth"});
@@ -124,7 +124,8 @@ async function selecionarCidade(cidade){
 function renderAreasGrade(cidade){
   const wrap = document.getElementById("areasGrade");
   if(!wrap) return;
-  const areas = areasComConteudo().filter(a=>cursosFiltrados(conteudoDaArea(a.id).cursos).length>0);
+  const nApr = vagasAprendizDaCidade().length;
+  const areas = todasAreas().filter(a=>cursosFiltrados(conteudoDaArea(a.id).cursos).length>0 || (a.id==="jovemaprendiz" && nApr>0));
   if(areaAtual && !areas.some(a=>a.id===areaAtual)){
     areaAtual=null;
     const p=document.getElementById("painelArea"); if(p){ p.classList.remove("aberto"); p.innerHTML=""; }
@@ -139,7 +140,7 @@ function renderAreasGrade(cidade){
   }
   wrap.innerHTML = areas.map(a=>{
     const c=conteudoDaArea(a.id), nC=cursosFiltrados(c.cursos).length;
-    return `<button class="area-btn" role="tab" aria-selected="false" data-area="${a.id}"><span class="ico">${a.icone}</span><span class="titulo">${a.nome}</span><span class="conta">${nC} curso${nC!==1?"s":""}</span></button>`;
+    return `<button class="area-btn" role="tab" aria-selected="false" data-area="${a.id}"><span class="ico">${a.icone}</span><span class="titulo">${a.nome}</span><span class="conta">${nC} curso${nC!==1?"s":""}${a.id==="jovemaprendiz" && nApr>0 ? " · "+nApr+" vaga"+(nApr!==1?"s":"") : ""}</span></button>`;
   }).join("");
   wrap.querySelectorAll(".area-btn").forEach(btn=>{
     if(btn.dataset.area===areaAtual) btn.setAttribute("aria-selected","true");
@@ -401,8 +402,14 @@ function selecionarArea(cidade,areaId,btn,alternar){
   const area=areaInfo(areaId), c=conteudoDaArea(areaId);
   const cursosL=cursosFiltrados(c.cursos);
   const cursosHTML=cursosL.length?`<div class="lista">${ordenarPorCarga(cursosL).map(cartaoCurso).join("")}</div>`:`<div class="vazio-area">Sem cursos nesta área.</div>`;
+  /* na área "Jovem Aprendiz" entram também as vagas de aprendizagem da cidade e região (elas saem de "Vagas disponíveis") */
+  let aprHTML="";
+  if(areaId==="jovemaprendiz"){
+    const vs=vagasAprendizDaCidade();
+    if(vs.length) aprHTML='<h3 class="sub-aprendiz">Vagas de Jovem Aprendiz ('+vs.length+')</h3><p class="dica-area">Vagas abertas de aprendizagem para jovens de 14 a 24 anos em '+esc(cidade)+' e região.</p><div class="lista">'+vs.map(cartaoVaga).join("")+'</div>';
+  }
   const painel=document.getElementById("painelArea");
-  painel.innerHTML=cursosHTML;
+  painel.innerHTML=(cursosL.length||!aprHTML ? cursosHTML : "")+aprHTML;
   painel.classList.add("aberto");   /* a tela não rola ao clicar na área */
 }
 
@@ -439,12 +446,13 @@ function vagasOrdenadas(lista){
     return a.p-b.p || tb-ta || a.i-b.i;               // própria cidade primeiro; depois mais recente primeiro; sem data vai para o fim
   }).map(x=>x.v);
 }
-function todasVagasDaCidade(){
+function todasVagasDaCidade(soAprendiz){
   const todas=[], vistos=new Set();
   for(const id of Object.keys(DADOS_CIDADE)){
     const c=DADOS_CIDADE[id];
     if(!c||!c.oportunidades) continue;
     c.oportunidades.forEach(v=>{
+      if(!!vagaEhAprendiz(v)!==!!soAprendiz) return;   // vaga de aprendiz fica na área "Jovem Aprendiz" dos cursos, não em "Vagas disponíveis"
       const chave=v._id!=null ? "id:"+v._id : "t:"+normTxt([v.cargo,v.empresa,v.link].join("|"));
       if(vistos.has(chave)) return;
       vistos.add(chave);
@@ -473,6 +481,19 @@ const cursoEhPresencial = c => /presencial|h[ií]brid/i.test(c.modalidade || "")
 const cursoPassaMod = c => modCursos === "todos" || (modCursos === "online" ? cursoEhOnline(c) : cursoEhPresencial(c));
 const cursosFiltrados = lista => (lista || []).filter(cursoPassaMod);
 const vagaEhRemota = v => /remot|home office|h[ií]brid/i.test(v.modalidade || "");
+/* vaga de aprendizagem (contrato "Jovem Aprendiz" ou "aprendiz" no título): aparece na área "Jovem Aprendiz" dos CURSOS, não em "Vagas disponíveis" */
+const vagaEhAprendiz = v => /aprendiz/i.test(v.tipo || "") || /(^|[^a-zà-ú])aprendiz(es)?([^a-zà-ú]|$)/i.test(v.cargo || "");
+const vagasAprendizDaCidade = () => todasVagasDaCidade(true);
+let _nAprendizDesenhado = -1;   // quantas vagas de aprendiz a grade de áreas já mostra (as fontes de vagas chegam em etapas)
+function atualizarAreaAprendiz(){
+  if(!cidadeAtual) return;
+  const n = vagasAprendizDaCidade().length;
+  if(n === _nAprendizDesenhado) return;
+  _nAprendizDesenhado = n;
+  renderAreasGrade(cidadeAtual);
+  const aberta = document.querySelector('#areasGrade .area-btn[aria-selected="true"]');
+  if(areaAtual && aberta) selecionarArea(cidadeAtual, areaAtual, aberta);
+}
 /* vaga para pessoas com deficiência (PcD): o título costuma dizer "Exclusiva PcD", "Vaga afirmativa para Pessoas com Deficiência" etc. */
 const vagaEhPcd = v => /(\bp\.?c\.?ds?\b|pessoas?\s+com\s+defici|profissionais?\s+com\s+defici|\bcom\s+defici[eê]ncia)/i.test((v.cargo || "") + " " + (v.desc || ""));
 /* "Presencial" e "Remoto ou híbrido" NÃO mostram as vagas para pessoas com deficiência: elas ficam só na aba própria (e em "Todas"). */
@@ -592,6 +613,7 @@ function cartoesPreparacao(){
     '</ol>';
 }
 function renderVagas(){
+  try{ atualizarAreaAprendiz(); }catch(e){ console.warn("[aprendiz]", e); }   // as vagas de aprendiz aparecem na grade de áreas dos cursos
   const aviso=document.getElementById("vagasAviso"), grade=document.getElementById("areasGradeVagas");
   const dica=document.getElementById("dicaAreaVagas"), painel=document.getElementById("painelVagas"), rodape=document.getElementById("vagasRodape");
   if(!grade||!painel) return;
