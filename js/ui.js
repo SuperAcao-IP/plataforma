@@ -473,17 +473,21 @@ const cursoEhPresencial = c => /presencial|h[ií]brid/i.test(c.modalidade || "")
 const cursoPassaMod = c => modCursos === "todos" || (modCursos === "online" ? cursoEhOnline(c) : cursoEhPresencial(c));
 const cursosFiltrados = lista => (lista || []).filter(cursoPassaMod);
 const vagaEhRemota = v => /remot|home office|h[ií]brid/i.test(v.modalidade || "");
-const vagaPassaMod = v => modVagas === "todas" || (modVagas === "remoto" ? vagaEhRemota(v) : !vagaEhRemota(v));
+/* vaga para pessoas com deficiência (PcD): o título costuma dizer "Exclusiva PcD", "Vaga afirmativa para Pessoas com Deficiência" etc. */
+const vagaEhPcd = v => /(\bp\.?c\.?ds?\b|pessoas?\s+com\s+defici|profissionais?\s+com\s+defici|\bcom\s+defici[eê]ncia)/i.test((v.cargo || "") + " " + (v.desc || ""));
+const vagaPassaMod = v => modVagas === "todas" || (modVagas === "pcd" ? vagaEhPcd(v) : (modVagas === "remoto" ? vagaEhRemota(v) : !vagaEhRemota(v)));
 function chipsModalidade(tipo){
-  const defs = tipo === "cursos" ? [["todos","Todos"],["online","Online"],["presencial","Presencial"]] : [["todas","Todas"],["presencial","Presencial"],["remoto","Remoto ou híbrido"]];
+  const defs = tipo === "cursos" ? [["todos","Todos"],["online","Online"],["presencial","Presencial"]] : [["todas","Todas"],["presencial","Presencial"],["remoto","Remoto ou híbrido"],["pcd","Para pessoas com deficiência"]];
   return '<div class="filtros-vagas filtro-modalidade" role="group" aria-label="Filtrar por modalidade">' + defs.map(d =>
-    '<button type="button" class="chip-vaga" data-mod-tipo="'+tipo+'" data-mod="'+d[0]+'" aria-pressed="'+(d[0]==="todos"||d[0]==="todas")+'">'+d[1]+' <small data-mod-conta="'+tipo+':'+d[0]+'"></small></button>').join("") + '</div>';
+    '<button type="button" class="chip-vaga" data-mod-tipo="'+tipo+'" data-mod="'+d[0]+'" aria-pressed="'+(d[0]==="todos"||d[0]==="todas")+'"'+(d[0]==="pcd" ? " hidden" : "")+'>'+d[1]+' <small data-mod-conta="'+tipo+':'+d[0]+'"></small></button>').join("") + '</div>';
 }
 function atualizarChipsModalidade(){
   const cs = []; Object.keys(DADOS_CIDADE).forEach(id => { const c = DADOS_CIDADE[id]; if(c && c.cursos) c.cursos.forEach(x => cs.push(x)); });
   const vs = todasVagasDaCidade();
   const n = { "cursos:todos": cs.length, "cursos:online": cs.filter(cursoEhOnline).length, "cursos:presencial": cs.filter(cursoEhPresencial).length,
-              "vagas:todas": vs.length, "vagas:presencial": vs.filter(v => !vagaEhRemota(v)).length, "vagas:remoto": vs.filter(vagaEhRemota).length };
+              "vagas:todas": vs.length, "vagas:presencial": vs.filter(v => !vagaEhRemota(v)).length, "vagas:remoto": vs.filter(vagaEhRemota).length, "vagas:pcd": vs.filter(vagaEhPcd).length };
+  if(modVagas === "pcd" && !n["vagas:pcd"]) modVagas = "todas";   // mudou de cidade e esta não tem vaga para PcD
+  document.querySelectorAll('[data-mod-tipo="vagas"][data-mod="pcd"]').forEach(b => { b.hidden = !n["vagas:pcd"]; });
   document.querySelectorAll("[data-mod-conta]").forEach(el => { el.textContent = n[el.dataset.modConta]; });
   const poe = (id, txt) => { const el = document.getElementById(id); if(el) el.textContent = txt; };
   const pl = (k, s, p) => k + " " + (k === 1 ? s : p);
@@ -492,7 +496,7 @@ function atualizarChipsModalidade(){
     poe("cursosSub", pl(cs.length, "curso", "cursos") + ": " + n["cursos:online"] + " online e " + n["cursos:presencial"] + " presenciais" + (sem > 0 ? " (" + sem + " sem modalidade informada)" : "") + ".");
   }
   if(vs.length && cidadeAtual){
-    poe("vagasSub", pl(vs.length, "vaga", "vagas") + " em " + cidadeAtual + " e até " + raioDoMunicipio(cidadeAtual) + " km: " + n["vagas:presencial"] + " presenciais e " + n["vagas:remoto"] + " remotas ou híbridas.");
+    poe("vagasSub", pl(vs.length, "vaga", "vagas") + " em " + cidadeAtual + " e até " + raioDoMunicipio(cidadeAtual) + " km: " + n["vagas:presencial"] + " presenciais e " + n["vagas:remoto"] + " remotas ou híbridas" + (n["vagas:pcd"] ? "; " + n["vagas:pcd"] + " para pessoas com deficiência" : "") + ".");
   }
   document.querySelectorAll("[data-mod-tipo]").forEach(b => { const atual = b.dataset.modTipo === "cursos" ? modCursos : modVagas; b.setAttribute("aria-pressed", String(b.dataset.mod === atual)); });
 }
@@ -609,7 +613,7 @@ function renderVagas(){
   }
   const todas=todasTotal.filter(vagaPassaMod);
   if(!todas.length){        // o filtro de modalidade não deixou nenhuma vaga
-    grade.innerHTML='<div class="vazio-area" style="grid-column:1/-1">Nenhuma vaga '+(modVagas==="remoto"?"remota ou híbrida":"presencial")+' nesta cidade. Escolha “Todas” para ver as demais.</div>';
+    grade.innerHTML='<div class="vazio-area" style="grid-column:1/-1">Nenhuma vaga '+(modVagas==="pcd"?"para pessoas com deficiência":(modVagas==="remoto"?"remota ou híbrida":"presencial"))+' nesta cidade. Escolha “Todas” para ver as demais.</div>';
     painel.classList.remove("aberto"); painel.innerHTML=""; if(dica) dica.style.display="none";
     rodape.innerHTML=`<p class="vagas-mais"><a href="${URL_SINE}" target="_blank" rel="noopener noreferrer">Mais vagas no SINE – Emprega Brasil ${linkExterno}</a></p>${AVISO_GOLPE_VAGAS}`;
     atualizarResumo(); renderBuscaVagas();
@@ -838,6 +842,7 @@ function cartaoVaga(v){
   const contratoGrande = /^clt$/i.test((v.tipo||"").trim());
   const num = contratoGrande ? '<div class="curso-carga"><b>CLT</b><small>contrato</small></div>' : "";
   const pills = [
+    vagaEhPcd(v) ? pill("Para pessoas com deficiência","pcd") : "",
     semExp ? pill("Aceita sem experiência","destaque") : (v.experiencia ? pill(v.experiencia,"exp") : ""),
     v.escolaridade ? pill(/sem\s+escolaridade/i.test(v.escolaridade) ? "Sem escolaridade mínima" : "Escolaridade: "+v.escolaridade,"esc") : "",
     (v.tipo && !contratoGrande) ? pill(v.tipo,"tipo") : "",

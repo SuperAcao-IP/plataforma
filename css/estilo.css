@@ -676,6 +676,7 @@ header.topo .container{ width:auto; max-width:none; padding:10px 18px; gap:12px;
 .curso .meta .item.mod-online, .vaga .meta .item.mod-online{ background:#f1e6f1; color:#78487F; }
 .curso .meta .item.mod-outra, .vaga .meta .item.mod-outra{ background:#eceef1; color:#5C5B5F; }
 .curso .meta .item.esc, .vaga .meta .item.esc{ background:#eaf1db; color:#566b34; }
+.vaga .meta .item.pcd{ background:#e4eefb; border-color:#9fbde6; color:#0c4a8a; font-weight:600; }
 .curso .meta .item.exp, .vaga .meta .item.exp, .curso .meta .item.turno, .vaga .meta .item.turno{ background:#eceef1; color:#5C5B5F; }
 .curso .meta .item.tipo, .vaga .meta .item.tipo{ background:#dff0fa; color:#0C63AA; }
 
