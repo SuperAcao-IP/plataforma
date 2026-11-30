@@ -361,6 +361,13 @@ window.addEventListener('load', function(){ window.__mostrarErros(); });
     </div>
     <div class="kpis oito" id="vgKpis"></div>
 
+    <div class="cartao fundo" style="margin-top:14px" id="vgBlocosCartao">
+      <h2 class="h-cartao">Comparativo dos blocos</h2>
+      <p class="sub">Os três blocos lado a lado. Esta tabela não muda com o filtro de bloco do alto da página.</p>
+      <div class="matriz-wrap"><table class="matriz" id="vgBlocos"></table></div>
+      <p class="sub" id="vgBlocosNota" style="margin-top:8px"></p>
+    </div>
+
     <div class="cartao fundo" style="margin-top:14px">
       <h2 class="h-cartao">Municípios sem nenhuma busca</h2>
       <div id="vgSemBusca"></div>
@@ -719,6 +726,8 @@ window.addEventListener('load', function(){ window.__mostrarErros(); });
 <script src="js/areas.js"></script>
 <script src="js/conectores.js"></script>
 <script src="dados/municipios.js"></script>
+<script src="dados/blocos.js"></script>
+<script src="js/blocos-painel.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="js/historico-painel.js"></script>
 <script src="js/visao-geral.js"></script>

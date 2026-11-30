@@ -11,7 +11,8 @@
   var fmt = function(n){ return (n || 0).toLocaleString('pt-BR'); };
   var norm = function(s){ return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase(); };
   var dataBR = function(d){ return d ? d.toLocaleDateString('pt-BR') : ''; };
-  var MUNICIPIOS = (typeof CENTROS_MUNICIPIOS !== 'undefined') ? Object.keys(CENTROS_MUNICIPIOS).sort(function(a, b){ return a.localeCompare(b, 'pt-BR'); }) : [];
+  var MUN_TODOS = (typeof CENTROS_MUNICIPIOS !== 'undefined') ? Object.keys(CENTROS_MUNICIPIOS).sort(function(a, b){ return a.localeCompare(b, 'pt-BR'); }) : [];
+  var MUNICIPIOS = MUN_TODOS.slice();   // os do bloco escolhido (ou todos)
   var COR = '#0C63AA';
 
   var D = null, carregando = false, ligado = false;
@@ -96,7 +97,25 @@
     }).join('') + '</div>';
   }
 
+  /* a pessoa é do bloco escolhido no alto do painel? (compara o município da planilha) */
+  function doBloco(p){
+    var B = window.PainelBloco && PainelBloco.municipios();
+    if(!B) return true;
+    var m = norm(p.municipio || '');
+    return B.some(function(x){ return norm(x) === m; });
+  }
+  /* com um bloco escolhido, monta as contagens só com as pessoas dele (e os logins delas) */
   function montar(){
+    var base = D, B = window.PainelBloco && PainelBloco.municipios();
+    MUNICIPIOS = B ? MUN_TODOS.filter(function(m){ return B.indexOf(m) !== -1; }) : MUN_TODOS.slice();
+    if(B){
+      var pess = base.pessoas.filter(doBloco), mails = {};
+      pess.forEach(function(p){ mails[p.email] = 1; });
+      D = Object.assign({}, base, { pessoas: pess, logins: base.logins.filter(function(l){ return mails[l.email]; }) });
+    }
+    try{ montarBase(); } finally { D = base; }
+  }
+  function montarBase(){
     var P = D.pessoas, temMun = P.some(function(p){ return p.municipio; });
     var ativos30 = P.filter(function(p){ var d = diasDesde(p.ultimo); return d != null && d <= 30; }).length;
     var novos7 = P.filter(function(p){ var d = diasDesde(p.primeiro); return d != null && d <= 7; }).length;
@@ -154,6 +173,7 @@
   function filtrados(){
     var mun = $('acFMunicipio').value, sit = $('acFSituacao').value, busca = norm($('acFBusca').value);
     return D.pessoas.filter(function(p){
+      if(!doBloco(p)) return false;
       var d = diasDesde(p.ultimo);
       if(mun && (p.municipio || 'Sem município') !== mun) return false;
       if(sit === 'ativos' && !(d != null && d <= 30)) return false;
@@ -164,7 +184,7 @@
   }
   function desenharTabela(){
     var l = filtrados();
-    $('acContagem').innerHTML = '<b>' + fmt(l.length) + '</b> pessoa(s) no recorte, de <b>' + fmt(D.pessoas.length) + '</b>.';
+    $('acContagem').innerHTML = '<b>' + fmt(l.length) + '</b> pessoa(s) no recorte, de <b>' + fmt(D.pessoas.filter(doBloco).length) + '</b>' + (window.PainelBloco && PainelBloco.nome() ? ' do ' + PainelBloco.nome() : '') + '.';
     $('acTabela').innerHTML = '<thead><tr><th>E-mail</th><th>Município</th><th>Primeiro acesso</th><th>Último acesso</th><th class="direita">Acessos</th><th class="direita">Dias sem entrar</th></tr></thead><tbody>' +
       l.map(function(p){
         var d = diasDesde(p.ultimo);
@@ -182,5 +202,6 @@
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
   }
 
+  window.addEventListener('painel:bloco', function(){ try{ if(D && D.pessoas) montar(); }catch(e){ console.error('[painel] acessos por bloco:', e); } });
   window.AcessosPainel = { abrir: abrir };
 })();

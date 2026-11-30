@@ -111,11 +111,13 @@
     var faixa = carga && carga !== 'sem' ? carga.split('-').map(Number) : null;
     var contrato = $('hContrato').value, semExp = $('hSemExp').checked;
     var T = TIPOS[tipo];
+    var BL = window.PainelBloco ? PainelBloco.municipios() : null;   // municípios do bloco escolhido (ou null = todos)
     return itens().filter(function(c){
       if(de && c.ultima < de) return false;                  // esteve no portal em algum momento do período
       if(ate && c.primeira > ate) return false;
       if(desde && c.primeira < desde) return false;
       if(mun && c.municipios.indexOf(mun) === -1 && !(tipo === 'cursos' && comOnline && c.municipios.indexOf('Online') !== -1)) return false;
+      if(BL && !c.municipios.some(function(m){ return BL.indexOf(m) !== -1; }) && !(tipo === 'cursos' && comOnline && c.municipios.indexOf('Online') !== -1)) return false;   // filtro de bloco do alto do painel
       if(area && c.area !== area) return false;
       if(fonte && c.fonte !== fonte) return false;
       if(sit === 'no_ar' && !noAr(c)) return false;
@@ -156,6 +158,7 @@
     [['hModalidade','modalidade'],['hCarga','carga'],['hContrato','contrato'],['hMunicipio','município'],['hArea','área'],['hFonte','origem'],['hSituacao','situação']].forEach(function(p){
       var v = sel(p[0]); if(v) r.push(p[1] + ': ' + v);
     });
+    if(window.PainelBloco && PainelBloco.nome()) r.push('bloco: ' + PainelBloco.nome() + (tipo === 'cursos' && $('hComOnline').checked ? ' (com os online)' : ''));
     if(tipo === 'vagas' && $('hSemExp').checked) r.push('só sem experiência');
     if($('hBusca').value) r.push('busca: ' + $('hBusca').value);
     return r.length ? 'filtros: ' + r.join(', ') : 'sem filtros';
@@ -189,4 +192,6 @@
   });
 
   window.HistoricoCursos = { abrir: abrir };
+  /* quando o bloco muda no alto do painel, refaz a lista (se a aba já foi aberta) */
+  window.addEventListener('painel:bloco', function(){ try{ if($('hTabela') && $('hTabela').innerHTML) desenhar(); }catch(e){} });
 })();

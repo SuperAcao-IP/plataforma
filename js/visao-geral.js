@@ -28,7 +28,13 @@
                        ifmg:'+IFMG', mundi:'Mundi · IFSul', aprendamais:'Aprenda Mais · MEC', manual:'Planilha de cursos', spme:'Emprega Brasil' };
   var FONTES_VAGA = { trampolim:'Trampolim SP', robo:'Robô de vagas', planilha:'Planilha de vagas', manual:'Planilha de vagas', spme:'Emprega Brasil (SINE)' };
 
-  var MUNICIPIOS = (typeof CENTROS_MUNICIPIOS !== 'undefined') ? Object.keys(CENTROS_MUNICIPIOS).sort(function(a, b){ return a.localeCompare(b, 'pt-BR'); }) : [];
+  var TODOS_MUNICIPIOS = (typeof CENTROS_MUNICIPIOS !== 'undefined') ? Object.keys(CENTROS_MUNICIPIOS).sort(function(a, b){ return a.localeCompare(b, 'pt-BR'); }) : [];
+  /* MUNICIPIOS = os municípios do bloco escolhido no alto do painel (ou todos): todas as tabelas, o mapa e os totais desta aba usam esta lista */
+  var MUNICIPIOS = TODOS_MUNICIPIOS.slice();
+  function aplicarBloco(){
+    var B = window.PainelBloco && PainelBloco.municipios();
+    MUNICIPIOS = B ? TODOS_MUNICIPIOS.filter(function(m){ return B.indexOf(m) !== -1; }) : TODOS_MUNICIPIOS.slice();
+  }
   var estado = { uso: null, dias: 30, semanal: undefined, cursos: undefined, vagas: undefined, cobertura: undefined, mapa: null, munFiltro: '' };
 
   /* ---------- carregamento dos arquivos (uma vez) ---------- */
@@ -182,6 +188,7 @@
   function desenhar(){
     var alvo = $('aba-visao');
     if(!alvo) return;
+    aplicarBloco();
     var j = estado.uso, dias = estado.dias;
     var buscasCidade = {};
     (j && j.cidades || []).forEach(function(c){ buscasCidade[c.cidade] = (buscasCidade[c.cidade] || 0) + (c.buscas || 0); });
@@ -196,7 +203,7 @@
     var semPresencial = Object.keys(vazios).filter(function(m){ return estado.cobertura && vazios[m] === estado.cobertura.areas.length; });
 
     $('vgPeriodo').textContent = (j ? 'Uso dos últimos ' + dias + ' dias' : 'Uso do portal ainda carregando (ou indisponível: veja a aba Uso do portal)') +
-      (estado.cursos ? ' · cursos e vagas do retrato de ' + dataBR(estado.cursos.atualizado) : '');
+      (estado.cursos ? ' · cursos e vagas do retrato de ' + dataBR(estado.cursos.atualizado) : '') + (window.PainelBloco && PainelBloco.nome() ? ' · ' + PainelBloco.nome() : '');
     $('vgKpis').innerHTML =
       kpi('Visitas ao portal', j ? fmt(ses('visitou')) : '–', 'sessões; a mesma pessoa pode voltar') +
       kpi('Municípios alcançados', j ? fmt(alcancados.length) + ' <small>de ' + MUNICIPIOS.length + '</small>' : '–', 'pesquisaram no período') +
@@ -241,6 +248,7 @@
     $('vgTempoVagas').innerHTML = linha(porSemana(estado.vagas, 'vagas'), { unidade: 'vagas', titulo: 'Vagas no portal por semana', vazio: 'O histórico de vagas começou agora: a linha aparece a partir da segunda semana.' });
     $('vgNotaAprox').classList.toggle('oculto', !sem.some(function(s){ return s.aproximado; }));
 
+    desenharBlocos(buscasCidade, cursosNoAr, vagasNoAr);
     desenharTabelaMunicipios(cursosNoAr, vagasNoAr, buscasCidade);
     desenharMapa(buscasCidade, vazios);
   }
@@ -249,8 +257,11 @@
   var linhasMun = [], linhasArea = [];
   function desenharTabelaMunicipios(cursosNoAr, vagasNoAr, buscasCidade){
     var sel = $('vgFiltroMun');
-    if(sel && sel.options.length <= 1){
+    var chaveOps = window.PainelBloco ? PainelBloco.atual() : '';   // a lista de municípios muda com o bloco
+    if(sel && (sel.options.length <= 1 || sel.dataset.bloco !== chaveOps)){
       sel.innerHTML = '<option value="">Todos os municípios</option>' + MUNICIPIOS.map(function(m){ return '<option>' + esc(m) + '</option>'; }).join('');
+      sel.dataset.bloco = chaveOps;
+      if(estado.munFiltro && MUNICIPIOS.indexOf(estado.munFiltro) === -1) estado.munFiltro = '';
     }
     if(sel) sel.value = estado.munFiltro;
     var temOnline = function(c){ return c.municipios.indexOf('Online') >= 0; };
@@ -284,6 +295,34 @@
       }).join('') + '<tr class="total"><td>Total</td><td class="direita num">' + fmt(pr.length) + '</td><td class="direita num">' + fmt(on.length) + '</td><td class="direita num">' + (estado.vagas ? fmt(vg.length) : '–') + '</td></tr></tbody>';
   }
 
+  /* ---------- Comparativo dos blocos (os três lado a lado; não muda com o filtro de bloco) ---------- */
+  function desenharBlocos(buscasCidade, cursosNoAr, vagasNoAr){
+    var t = $('vgBlocos'); if(!t) return;
+    var blocos = (window.PainelBloco && PainelBloco.lista()) || [];
+    if(!blocos.length){ t.innerHTML = ''; return; }
+    var nA = estado.cobertura ? estado.cobertura.areas.length : 0;
+    var noBloco = function(x, ms){ return (x.municipios || []).some(function(m){ return ms.indexOf(m) !== -1; }); };
+    var onlineTodos = cursosNoAr.filter(function(c){ return c.classe === 'online' && (c.municipios || []).indexOf('Online') >= 0; }).length;
+    var linhas = blocos.map(function(b){
+      var ms = b.municipios.filter(function(m){ return TODOS_MUNICIPIOS.indexOf(m) !== -1; });
+      return { nome: b.nome, n: ms.length,
+        alc: ms.filter(function(m){ return buscasCidade[m]; }).length,
+        bus: ms.reduce(function(s, m){ return s + (buscasCidade[m] || 0); }, 0),
+        pres: cursosNoAr.filter(function(c){ return c.classe === 'presencial' && noBloco(c, ms); }).length,
+        vag: vagasNoAr.filter(function(v){ return noBloco(v, ms); }).length,
+        sem: nA ? ms.filter(function(m){ var linha = estado.cobertura.municipios[m] || {}; return estado.cobertura.areas.every(function(ar){ return !(linha[ar] && linha[ar][0]); }); }).length : null };
+    });
+    t.innerHTML = '<thead><tr><th>Bloco</th><th class="direita">Municípios</th><th class="direita">Com busca (' + estado.dias + ' dias)</th><th class="direita">Buscas</th>' +
+      '<th class="direita">Cursos presenciais</th><th class="direita">Vagas</th><th class="direita">Sem curso presencial</th></tr></thead><tbody>' +
+      linhas.map(function(l){
+        return '<tr><td>' + esc(l.nome) + '</td><td class="direita num">' + fmt(l.n) + '</td><td class="direita num">' + (estado.uso ? fmt(l.alc) + ' <small>de ' + fmt(l.n) + '</small>' : '–') + '</td>' +
+          '<td class="direita num">' + (estado.uso ? fmt(l.bus) : '–') + '</td><td class="direita num">' + fmt(l.pres) + '</td><td class="direita num">' + (estado.vagas ? fmt(l.vag) : '–') + '</td>' +
+          '<td class="direita num">' + (l.sem == null ? '–' : (l.sem ? '<b style="color:' + AMBAR + '">' + fmt(l.sem) + '</b>' : '0')) + '</td></tr>';
+      }).join('') + '</tbody>';
+    var nota = $('vgBlocosNota');
+    if(nota) nota.textContent = 'Os ' + fmt(onlineTodos) + ' cursos online valem para todos os blocos e não entram na coluna de presenciais. "Sem curso presencial" = municípios sem nenhum curso presencial na própria cidade.';
+  }
+
   /* mapa: bolha = buscas no período; cinza = ninguém buscou; contorno âmbar = nenhum curso presencial na cidade */
   function desenharMapa(buscasCidade, vazios){
     var el = $('vgMapa');
@@ -296,6 +335,7 @@
       estado.mapa.fitBounds(pts, { padding: [18, 18] });
     }
     estado.camada.clearLayers();
+    if(MUNICIPIOS.length) estado.mapa.fitBounds(MUNICIPIOS.map(function(m){ return [CENTROS_MUNICIPIOS[m].lat, CENTROS_MUNICIPIOS[m].lon]; }), { padding: [18, 18], maxZoom: 11 });
     var max = Math.max.apply(null, MUNICIPIOS.map(function(m){ return buscasCidade[m] || 0; })) || 1;
     var nAreas = estado.cobertura ? estado.cobertura.areas.length : 0;
     MUNICIPIOS.forEach(function(m){
@@ -322,6 +362,7 @@
   function desenharCobertura(){
     var alvo = $('cobAuto');
     if(!alvo) return;
+    aplicarBloco();
     var c = estado.cobertura;
     if(!c){ alvo.innerHTML = '<p class="vazio">O retrato automático ainda não foi gerado (ele sai todo domingo, no robô "Histórico de cursos"). Use a varredura ao vivo abaixo.</p>'; return; }
     var semNada = [], poucas = {};
@@ -354,6 +395,7 @@
   }
   function csvCobertura(soVazios){
     var c = estado.cobertura; if(!c) return;
+    aplicarBloco();
     var l = [];
     if(soVazios){
       l.push('Municipio;Area;Cursos nas cidades vizinhas');
@@ -392,6 +434,7 @@
   /* texto para o "Copiar resumo" da aba Uso */
   function linhasResumo(){
     var j = estado.uso; if(!j) return [];
+    aplicarBloco();
     var buscados = {}; (j.cidades || []).forEach(function(c){ buscados[c.cidade] = 1; });
     var sem = MUNICIPIOS.filter(function(m){ return !buscados[m]; });
     var out = [];
@@ -405,6 +448,11 @@
     }
     return out;
   }
+
+  window.addEventListener('painel:bloco', function(){
+    if($('aba-visao')) carregarArquivos().then(desenhar).catch(falhou('visão geral'));
+    if($('cobAuto')) carregarArquivos().then(desenharCobertura).catch(falhou('vazios'));
+  });
 
   window.VisaoGeral = { abrir: abrirVisao, abrirVazios: abrirVazios, linhasResumo: linhasResumo, carregarArquivos: carregarArquivos,
                         origemCurso: origemCurso, historicos: function(){ return { cursos: estado.cursos, vagas: estado.vagas }; } };

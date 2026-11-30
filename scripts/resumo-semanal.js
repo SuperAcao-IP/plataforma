@@ -29,11 +29,10 @@ const municipios = Object.keys(new Function(fs.readFileSync(path.join(DADOS, "mu
   .sort((a, b) => a.localeCompare(b, "pt-BR"));
 
 /* Blocos do programa, acompanhados à parte no resumo (o que sobra entra em "Demais municípios") */
-const BLOCOS = [
-  ["Bloco Piloto", ["Barueri", "Cabreúva", "Campinas", "Embu das Artes", "Itaquaquecetuba", "Paulínia", "São Roque", "São Vicente"]],
-  ["Bloco 2", ["Carapicuíba", "Caieiras", "Cajamar", "Cotia", "Diadema", "Guarulhos", "Mauá", "Osasco", "Santana de Parnaíba", "Santo André", "São Bernardo do Campo", "Taboão da Serra"]],
-  ["Bloco 3", ["Americana", "Araras", "Cordeirópolis", "Elias Fausto", "Holambra", "Indaiatuba", "Iracemápolis", "Itatiba", "Itu", "Itupeva", "Jaguariúna", "Jarinu", "Jundiaí", "Limeira", "Louveira", "Mairinque", "Mogi Mirim", "Monte Mor", "Nova Odessa", "Pedreira", "Santa Bárbara d'Oeste", "Santa Gertrudes", "Santo Antônio de Posse", "Sumaré", "Valinhos", "Várzea Paulista", "Vinhedo"]]
-];
+const BLOCOS = (() => {   // fonte única: dados/blocos.js (o painel de acompanhamento lê o mesmo arquivo)
+  try{ return new Function(fs.readFileSync(path.join(DADOS, "blocos.js"), "utf8") + "\nreturn BLOCOS;")().map(b => [b.nome, b.municipios]); }
+  catch(_){ return []; }
+})();
 
 /* cursos/vagas: no portal agora, novos na última semana e os que saíram desde a anterior */
 function movimento(hist, campo){
