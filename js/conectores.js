@@ -819,13 +819,19 @@ async function buscarCursosPlanilha(){
 
 function mesclarPlanilha(cursos, cidade){
   const vizinhas = vizinhasNoRaio(cidade,"cursos");
+  /* a planilha às vezes repete a MESMA linha (mesmo curso, instituição e município; ex.: "Excel Básico" 4 vezes) e o portal mostrava cartões
+     repetidos. Um curso igual aparece uma vez só; se o link for diferente, fica o primeiro. */
+  const jaVistos = new Set();
   cursos.forEach(c=>{
+    const chaveDup = [normTxt(c.nome), normTxt(c.inst||""), normTxt(c._municipio||"")].join("|");
+    if(jaVistos.has(chaveDup)) return;
     const mun = normTxt(c._municipio);
     const cidNorm = normTxt(cidade);
     const ehOnlineFlag = (mun==="" || mun.startsWith("online") || mun.startsWith("todos"));
     const daCidade = ehOnlineFlag || mun===cidNorm;
     const deVizinha = !daCidade && vizinhas.some(v=>normTxt(v)===mun);
     if(!daCidade && !deVizinha) return;
+    jaVistos.add(chaveDup);   // só conta depois de passar pelo filtro de cidade (acima), para um curso fora da cidade não "gastar" a chave
     const id = c._area ? classificar(c._area) : classificar(c.nome);
     /* o mesmo curso já veio da unidade do Senai/Senac (dados/unidades.js): fica a versão da planilha, cadastrada pela equipe */
     const nomeN = normTxt(c.nome);
