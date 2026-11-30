@@ -33,6 +33,10 @@ abre uma **issue** com o resumo.
      (3 por vez, com pausa; o `robots.txt` do Kultivi permite). Só entra o que cumpre as regras do programa: **curso e certificado
      gratuitos, com o texto na própria página**, **15 a 60 h**, nível básico (fora "intermediário" e "avançado") e fora as
      categorias Concursos, Enem e OAB. Depois ainda passa pelo filtro de público (`regras.js`). Hoje: 5 aceitos de 238 lidos.
+   - *Cate* (Prefeitura de São Paulo, desde 30/11/2026): lê os mapas `trilha-sitemap.xml` e `curso-sitemap.xml` e cada página de
+     curso e trilha (rótulos "Carga Horária", "Modelo" e "Certificado"). Entra o que é **online**, com **"Certificado: Sim"**,
+     **15 a 60 h** e nível básico. Cursos externos do Cate (em outras plataformas) ficam de fora. O cadastro pede CPF ou RNE e
+     idade mínima de 14 anos. Hoje: 21 aceitos de 138 lidos.
    Das duas últimas só entram título, carga e link; o conteúdo fica na plataforma de origem.
 2. **Confere se a coleta é confiável, fonte por fonte.** Se uma fonte falhar, vier vazia, vier
    com mais de 30% a menos que a anterior, ou perder mais de 40% dos cursos que aparecem no

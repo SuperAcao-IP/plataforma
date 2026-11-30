@@ -112,7 +112,7 @@ function montar(robos){
   const fh = n => (cursos && cursos.fontes && cursos.fontes[n]) || null;
   const novosDe = n => { const f = fh(n); return f && cursos.comparavel ? fmt(f.novos) : "–"; };
   const linhas = [];
-  [["aprendaMais", "Aprenda Mais · MEC", "robô lê o site do MEC (turma vigente)"], ["ifmg", "+IFMG", "robô lê mais.ifmg.edu.br"], ["mundi", "Mundi · IFSul", "robô lê mundi.ifsul.edu.br"], ["kultivi", "Kultivi", "robô lê o mapa do site e as páginas de curso (kultivi.com)"],
+  [["aprendaMais", "Aprenda Mais · MEC", "robô lê o site do MEC (turma vigente)"], ["ifmg", "+IFMG", "robô lê mais.ifmg.edu.br"], ["mundi", "Mundi · IFSul", "robô lê mundi.ifsul.edu.br"], ["kultivi", "Kultivi", "robô lê o mapa do site e as páginas de curso (kultivi.com)"], ["cate", "Cate · Prefeitura de SP", "robô lê o mapa do site, cursos e trilhas (cate.prefeitura.sp.gov.br)"],
    ["bradesco", "Fundação Bradesco", "robô lê ev.org.br"], ["evg", "Escola Virtual de Governo", "robô lê a exportação oficial (CSV) da EVG"]].forEach(([k, nome, como]) => {
     const f = porNome[k];
     if(!f) return linhas.push({ nome, como, lidos: "–", aprov: "–", nl: "–", na: "–", sit: "sem registro da última execução", ruim: true });

@@ -157,5 +157,16 @@ const TITULOS_PERMITIDOS = {
  ],
  kultivi: [
   "libras: pratica e inclusao"
+ ],
+ cate: [
+  "assistente administrativo: atue na area de gestao",
+  "assistente de recursos humanos: atue na area de gestao de pessoas",
+  "conheca os cursos da jornada de desenvolvimento profissional do projeto geracao crescer",
+  "empreendedorismo 1: empreender com proposito",
+  "microsoft excel 2010",
+  "microsoft word 2010",
+  "seja empreendedor",
+  "trilha cuidados com cabelo, barba e unha",
+  "trilha economia do cuidar – a saude do idoso"
  ]
 };

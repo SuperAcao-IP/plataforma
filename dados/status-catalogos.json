@@ -74,18 +74,34 @@
   {
    "chave": "kultivi",
    "nome": "Kultivi",
-   "antes": 0,
+   "antes": 5,
    "status": "ok",
    "lidos": 5,
    "janelaDias": 7,
    "novosLidos": 5,
    "novosAprovados": 1,
    "novosReprovados": 4,
-   "motivosReprovados": {
-    "sem regra de manter (fora do perfil por padrão)": 4
-   },
+   "motivosReprovados": {},
    "sairam": 0,
    "visiveis": 1
+  },
+  {
+   "chave": "cate",
+   "nome": "Cate (Prefeitura de SP)",
+   "antes": 0,
+   "status": "ok",
+   "lidos": 21,
+   "janelaDias": 7,
+   "novosLidos": 21,
+   "novosAprovados": 9,
+   "novosReprovados": 12,
+   "motivosReprovados": {
+    "sem regra de manter (fora do perfil por padrão)": 9,
+    "gestão / jurídico / logística especializados": 2,
+    "TI técnica (programação, redes, dados, IA)": 1
+   },
+   "sairam": 0,
+   "visiveis": 9
   }
  ]
 }

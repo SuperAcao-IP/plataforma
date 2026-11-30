@@ -19031,5 +19031,217 @@
    "c": "25h",
    "ar": "Outros"
   }
+ },
+ "cate": {
+  "administracao na pratica": {
+   "t": "Administração na Prática",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "30h",
+   "ar": "Outros"
+  },
+  "assistente administrativo: atue na area de gestao": {
+   "t": "Assistente Administrativo: atue na área de gestão",
+   "d": "manter",
+   "o": "auto",
+   "m": "ofícios e serviços",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "30h",
+   "ar": "Outros"
+  },
+  "assistente de logistica: atue na area de apoio a cadeia de suprimentos": {
+   "t": "Assistente de Logística: atue na área de apoio à cadeia de suprimentos",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "gestão / jurídico / logística especializados",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "30h",
+   "ar": "Outros"
+  },
+  "assistente de recursos humanos: atue na area de gestao de pessoas": {
+   "t": "Assistente de Recursos Humanos: atue na área de gestão de pessoas",
+   "d": "manter",
+   "o": "auto",
+   "m": "ofícios e serviços",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "30h",
+   "ar": "Outros"
+  },
+  "assistente financeiro: atue na area de gestao financeira": {
+   "t": "Assistente Financeiro: atue na área de gestão financeira",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "gestão / jurídico / logística especializados",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "30h",
+   "ar": "Outros"
+  },
+  "conheca os cursos da jornada de desenvolvimento profissional do projeto geracao crescer": {
+   "t": "Conheça os cursos da Jornada de Desenvolvimento Profissional do Projeto Geração Crescer",
+   "d": "manter",
+   "o": "auto",
+   "m": "trabalho e carreira",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "47h",
+   "ar": "Outros"
+  },
+  "construindo o amanha: uma jornada de planejamento e metas claras": {
+   "t": "Construindo o Amanhã: Uma jornada de planejamento e metas claras",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "15h",
+   "ar": "Outros"
+  },
+  "empreendedorismo 1: empreender com proposito": {
+   "t": "Empreendedorismo 1: Empreender com propósito",
+   "d": "manter",
+   "o": "auto",
+   "m": "renda e negócio próprio",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "40h",
+   "ar": "Outros"
+  },
+  "microsoft excel 2010": {
+   "t": "Microsoft Excel 2010",
+   "d": "manter",
+   "o": "auto",
+   "m": "informática do dia a dia",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "20h",
+   "ar": "Outros"
+  },
+  "microsoft powerpoint 2010": {
+   "t": "Microsoft PowerPoint 2010",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "15h",
+   "ar": "Outros"
+  },
+  "microsoft word 2010": {
+   "t": "Microsoft Word 2010",
+   "d": "manter",
+   "o": "auto",
+   "m": "informática do dia a dia",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "15h",
+   "ar": "Outros"
+  },
+  "modelagem de negocio": {
+   "t": "Modelagem de negócio",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "30h",
+   "ar": "Outros"
+  },
+  "seja empreendedor": {
+   "t": "Seja Empreendedor",
+   "d": "manter",
+   "o": "auto",
+   "m": "renda e negócio próprio",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "20h",
+   "ar": "Outros"
+  },
+  "tecnicas da expressao verbal": {
+   "t": "Técnicas da Expressão Verbal",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "20h",
+   "ar": "Outros"
+  },
+  "trilha areas de atuacao na gastronomia": {
+   "t": "Trilha Áreas de Atuação na Gastronomia",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "42h",
+   "ar": "Outros"
+  },
+  "trilha cuidados com cabelo, barba e unha": {
+   "t": "Trilha Cuidados com Cabelo, Barba e Unha",
+   "d": "manter",
+   "o": "auto",
+   "m": "cuidado e saúde básica",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "35h",
+   "ar": "Outros"
+  },
+  "trilha de identidade e carreira": {
+   "t": "Trilha de Identidade e Carreira",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "40h",
+   "ar": "Outros"
+  },
+  "trilha de turismo e eventos": {
+   "t": "Trilha de Turismo e Eventos",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "16h",
+   "ar": "Outros"
+  },
+  "trilha dos principios basicos da gastronomia": {
+   "t": "Trilha dos Princípios Básicos da Gastronomia",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "15h",
+   "ar": "Outros"
+  },
+  "trilha economia do cuidar – a saude do idoso": {
+   "t": "Trilha Economia do cuidar – a saúde do idoso",
+   "d": "manter",
+   "o": "auto",
+   "m": "cuidado e saúde básica",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "34h",
+   "ar": "Outros"
+  },
+  "trilha inteligencia artificial": {
+   "t": "Trilha Inteligência Artificial",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "TI técnica (programação, redes, dados, IA)",
+   "desde": "2026-11-30",
+   "ativo": true,
+   "c": "34h",
+   "ar": "Outros"
+  }
  }
 }

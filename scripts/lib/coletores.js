@@ -309,4 +309,52 @@ async function coletarKultivi(){
   return { cursos, detalhe: `${cursos.length} aceitos de ${c.lidos} cursos lidos (fora: ${c.foraDaCarga} pela carga, ${c.foraDaCategoria} concurso/ENEM/OAB, ${c.foraDoNivel} pelo nível, ${c.semCertificadoGratis} sem certificado gratuito no texto)` };
 }
 
-module.exports = { coletarAprendaMais, coletarEVG, coletarBradesco, coletarIFMG, coletarMundi, coletarKultivi };
+/* ---------- Cate · Trabalho e Empreendedorismo (Prefeitura de São Paulo) ----------
+   Cursos e trilhas online do Cate (cate.prefeitura.sp.gov.br). O mapa do site (sitemap_index.xml) lista cada curso em /cursos/<slug> e cada
+   trilha em /trilhas/<slug>; a página traz, em HTML do servidor, os rótulos "Carga Horária", "Modelo" e "Certificado" com o valor logo abaixo.
+   Regras do programa (decisão da equipe, 30/11/2026): modelo Online; "Certificado: Sim"; carga entre 15 h e 60 h; nível básico (fora
+   "intermediário" e "avançado"). Os "cursos externos" do Cate (em outras plataformas) ficam de fora: custo e certificado não foram verificados.
+   O cadastro no Cate pede CPF ou RNE e idade mínima de 14 anos. O Cate não publica robots.txt (404); poucas requisições, 3 em paralelo, com pausa. */
+const CATE_BASE = "https://cate.prefeitura.sp.gov.br";
+const CATE_CARGA_MIN = 15, CATE_CARGA_MAX = 60;
+const CATE_FORA_NIVEL = /avan[çc]ad|intermedi[áa]ri/i;
+function cateCampo(html, rotulo){
+  const i = html.search(rotulo);
+  if(i < 0) return "";
+  const m = html.slice(i).match(/<\/p>\s*<p[^>]*>([^<]*)<\/p>/);
+  return m ? decodificarHtml(m[1]) : "";
+}
+async function coletarCate(){
+  const urls = [];
+  for(const mapa of ["trilha-sitemap.xml", "curso-sitemap.xml"]){
+    const r = await buscar(CATE_BASE + "/" + mapa);
+    if(r.status !== 200) throw new Error("Cate (" + mapa + ") respondeu HTTP " + r.status);
+    for(const m of r.texto.matchAll(/<loc>(https:\/\/cate\.prefeitura\.sp\.gov\.br\/(?:cursos|trilhas)\/[^<\s]+)<\/loc>/g)) urls.push(decodificarHtml(m[1]));
+  }
+  const unicas = [...new Set(urls)];
+  if(!unicas.length) throw new Error("o mapa do site do Cate não trouxe nenhum curso");
+  const c = { lidos: 0, erro: 0, foraDaCarga: 0, foraDoNivel: 0, foraDoModelo: 0, semCertificado: 0 };
+  const cursos = [];
+  await emLotes(unicas, 3, async url => {
+    await espera(150);
+    let r;
+    try{ r = await buscar(url, { tentativas: 2 }); }catch(_){ c.erro++; return; }
+    if(r.status !== 200){ c.erro++; return; }
+    c.lidos++;
+    const titulo = decodificarHtml(((r.texto.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "").replace(/<[^>]+>/g, ""));
+    const cargaTxt = cateCampo(r.texto, /Carga Hor.ria/), modelo = cateCampo(r.texto, />Modelo</), cert = cateCampo(r.texto, />Certificado</);
+    const h = (cargaTxt.match(/\d+(?:[.,]\d+)?/) || [])[0];
+    if(!titulo || !h){ c.erro++; return; }
+    const horas = parseFloat(h.replace(",", "."));
+    if(!/^online$/i.test(modelo)){ c.foraDoModelo++; return; }
+    if(!/^sim$/i.test(cert)){ c.semCertificado++; return; }
+    if(horas < CATE_CARGA_MIN || horas > CATE_CARGA_MAX){ c.foraDaCarga++; return; }
+    if(CATE_FORA_NIVEL.test(titulo)){ c.foraDoNivel++; return; }
+    cursos.push({ titulo, carga: Math.round(horas) + "h", area: "Outros", link: url });
+  });
+  if(c.lidos < unicas.length * 0.5) throw new Error(`só ${c.lidos} das ${unicas.length} páginas do Cate foram lidas (${c.erro} com erro)`);
+  cursos.sort((a, b) => a.titulo.localeCompare(b.titulo, "pt-BR"));
+  return { cursos, detalhe: `${cursos.length} aceitos de ${c.lidos} cursos e trilhas lidos (fora: ${c.foraDaCarga} pela carga, ${c.foraDoNivel} pelo nível, ${c.foraDoModelo} fora do modelo online, ${c.semCertificado} sem certificado)` };
+}
+
+module.exports = { coletarAprendaMais, coletarEVG, coletarBradesco, coletarIFMG, coletarMundi, coletarKultivi, coletarCate };
