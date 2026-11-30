@@ -60,6 +60,37 @@ function semana(fimMs, atual, anterior, aproximado){
   return o;
 }
 
+/* logins da semana: vêm da aba "acessos_log" da planilha, pelo Apps Script (mesma chave do painel).
+   Só entram números (logins e pessoas diferentes); o e-mail é lido na memória e nunca é gravado. Se falhar, a semana fica sem esse número. */
+async function buscarLogins(){
+  try{
+    const cfg = fs.readFileSync(path.join(RAIZ, "js", "config.js"), "utf8");
+    const url = (cfg.match(/APPS_SCRIPT_URL\s*=\s*"([^"]+)"/) || [])[1];
+    if(!url) throw new Error("APPS_SCRIPT_URL não encontrado em js/config.js");
+    const r = await fetch(url, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ acao: "painel_acessos", chave: CHAVE }), signal: AbortSignal.timeout(60000) });
+    const j = await r.json();
+    if(j.status !== 200) throw new Error(j.status === 401 ? "a chave não confere com a PAINEL_CHAVE do Apps Script" : (j.mensagem || `HTTP ${r.status}`));
+    if(!Array.isArray(j.logins)) throw new Error("a resposta não trouxe a lista de logins");
+    return j.logins;
+  }catch(e){
+    console.warn("Aviso: não consegui ler os logins da planilha (" + e.message + "). A semana fica sem o número de logins.");
+    return null;
+  }
+}
+function comLogins(s, logins){
+  if(!logins) return s;
+  const pessoas = new Set(); let total = 0;
+  logins.forEach(l => {
+    const t = Date.parse(l.data_hora); if(isNaN(t)) return;
+    const dia = dataISO(t - 3 * 3600 * 1000);   // horário de Brasília
+    if(dia < s.inicio || dia > s.fim) return;
+    total++; pessoas.add(String(l.email || "").trim().toLowerCase());
+  });
+  s.logins = total; s.pessoasLogin = pessoas.size;
+  return s;
+}
+
 function ler(){ return fs.existsSync(ARQ) ? JSON.parse(fs.readFileSync(ARQ, "utf8")) : { semanas: [] }; }
 function gravar(semanas){
   semanas.sort((a, b) => a.fim.localeCompare(b.fim));
@@ -79,6 +110,7 @@ async function main(){
   }
   const hist = ler();
   let semanas = hist.semanas || [];
+  const logins = await buscarLogins();
   if(RECONSTRUIR || !semanas.length){
     console.log(`Reconstruindo as últimas ${SEMANAS_RECONSTRUIR} semanas por diferença de janelas…`);
     const janelas = [];
@@ -87,13 +119,13 @@ async function main(){
     for(let k = 1; k <= SEMANAS_RECONSTRUIR; k++){
       const s = semana(agora - (k - 1) * 7 * 864e5, janelas[k - 1], k > 1 ? janelas[k - 2] : null, k > 1);
       if(k > 1 && !Object.keys(s.eventos).length && !s.sessoes) continue;   // antes de o portal existir: semana vazia não entra
-      novas.push(s);
+      novas.push(comLogins(s, logins));
     }
     const porFim = new Map(semanas.map(s => [s.fim, s]));
     novas.forEach(s => { if(!porFim.has(s.fim) || porFim.get(s.fim).aproximado) porFim.set(s.fim, s); });
     semanas = [...porFim.values()];
   }else{
-    const s = semana(agora, janela(await dash(7)), null, false);
+    const s = comLogins(semana(agora, janela(await dash(7)), null, false), logins);
     semanas = semanas.filter(x => x.fim !== s.fim).concat([s]);
   }
   const tam = gravar(semanas);

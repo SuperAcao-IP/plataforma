@@ -1,5 +1,5 @@
 # Coleta do Senac no computador da equipe (o GitHub leva 503 do firewall do Senac; aqui, com o IP de casa, funciona).
-# A Tarefa do Windows chama este arquivo toda segunda às 9h, depois do robô do mapa do GitHub, que roda no domingo (e mantém o que este publica):
+# A Tarefa do Windows chama este arquivo todo DOMINGO às 8h (antes do robô do mapa, do histórico e do resumo da noite, que usam o que este publica):
 #   1. atualiza o repositório;
 #   2. coleta unidades e cursos com bolsa do Senac (1 requisição por segundo; para no primeiro 403);
 #   3. publica dados/unidades.js no GitHub.
@@ -37,11 +37,31 @@ if ($LASTEXITCODE -ne 0) {
 } else {
     Write-Log "Nada novo para publicar."
 }
-# Dispara o vigia do GitHub (push de um arquivo-gatilho): ele confere se os robôs semanais rodaram e dispara o que faltou.
-# Funciona mesmo se o agendamento do GitHub falhar; se está tudo em dia, o vigia não faz nada.
-Set-Content -Path (Join-Path $Repo ".githubdisparar-vigia.txt") -Value "disparo $(Get-Date -Format s) (computador da equipe)" -Encoding utf8
-git add .github/disparar-vigia.txt
-git commit -m "Vigia: conferência semanal ($hoje)" 2>&1 | ForEach-Object { Write-Log "$_" }
-git pull --rebase origin main 2>&1 | ForEach-Object { Write-Log "$_" }
-git push origin HEAD:main 2>&1 | ForEach-Object { Write-Log "$_" }
+# (Não aciona mais o vigia: ele roda segunda e quarta pelo agendamento. Acionado num domingo de manhã, ele acharia que os robôs da semana
+#  "faltaram" e os dispararia cedo demais. O arquivo-gatilho também era gravado no caminho errado, então nunca chegou a funcionar.)
+# Espelha o Senac no repositorio OFICIAL (SuperAcao-IP/plataforma): a coleta e feita UMA vez so (dobrar as requisicoes ao site do Senac
+# nao vale a pena) e o resultado e publicado nos dois repositorios. Usa um clone proprio, so para isso (nao mexe no clone de trabalho da plataforma).
+try {
+    $Oficial = Join-Path $env:USERPROFILE "plataforma-senac"
+    if (-not (Test-Path (Join-Path $Oficial ".git"))) {
+        Write-Log "Clonando o repositorio oficial em $Oficial ..."
+        git clone https://github.com/SuperAcao-IP/plataforma.git $Oficial 2>&1 | ForEach-Object { Write-Log "$_" }
+    }
+    git -C $Oficial checkout main 2>&1 | ForEach-Object { Write-Log "$_" }
+    git -C $Oficial pull --rebase origin main 2>&1 | ForEach-Object { Write-Log "$_" }
+    node scripts/espelhar-senac.js (Join-Path $Repo "dados\unidades.js") (Join-Path $Oficial "dados\unidades.js") 2>&1 | ForEach-Object { Write-Log "$_" }
+    git -C $Oficial add dados/unidades.js
+    git -C $Oficial diff --cached --quiet
+    if ($LASTEXITCODE -ne 0) {
+        Write-Log "Publicando o Senac no oficial..."
+        git -C $Oficial commit -m "Senac: coleta no computador da equipe ($hoje)" 2>&1 | ForEach-Object { Write-Log "$_" }
+        git -C $Oficial pull --rebase origin main 2>&1 | ForEach-Object { Write-Log "$_" }
+        git -C $Oficial push origin HEAD:main 2>&1 | ForEach-Object { Write-Log "$_" }
+    } else {
+        Write-Log "Oficial: o Senac ja esta igual, nada a publicar."
+    }
+} catch {
+    Write-Log "Aviso: nao consegui publicar o Senac no oficial: $($_.Exception.Message)"
+}
+
 Write-Log "Fim. Log em $log"

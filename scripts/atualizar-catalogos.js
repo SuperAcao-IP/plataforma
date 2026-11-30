@@ -249,6 +249,26 @@ function escreverRelatorio(r){
   const auto = r.catalogos.flatMap(c => c.falhou || c.mantido || !c.entraram ? [] : c.entraram.map(e => ({ ...e, catalogo: c.nome })));
   L.push(`---\n_${auto.length} curso(s) novo(s) classificado(s) automaticamente pelas regras de \`scripts/lib/regras.js\`. Para discordar de uma decisão, edite \`dados/decisoes-catalogos.json\` (\`d\` e \`o: "manual"\`) e a próxima execução respeita._\n`);
   fs.writeFileSync(ARQ_RELATORIO, L.join("\n"), "utf8");
+  gravarStatus(r);
+}
+
+/* Resumo por fonte da última execução (dados/status-catalogos.json), para o relatório semanal dos robôs.
+   "lidos" = cursos que o robô leu no site de origem; "aprovados" = os que o filtro de público deixou aparecer no portal.
+   Só números e nomes de fonte (nada pessoal). Em simulação, ou se nenhuma fonte foi coletada, não grava. */
+function gravarStatus(r){
+  if(SIMULAR || !r.catalogos || !r.catalogos.length) return;
+  const fontes = r.catalogos.map(c => {
+    const base = { chave: c.chave, nome: c.nome, antes: c.antes || 0 };
+    if(c.falhou) return { ...base, status: "falhou", motivo: c.motivoFalha || "", visiveis: c.visiveisAntes };
+    if(c.mantido || !c.entraram) return { ...base, status: "mantida", motivo: "não foi coletada nesta execução; vale a versão anterior", visiveis: c.visiveisAntes };
+    const motivos = {};
+    c.entraram.filter(e => !e.visivel).forEach(e => { motivos[e.motivo] = (motivos[e.motivo] || 0) + 1; });
+    return { ...base, status: "ok", lidos: c.coletados, novosLidos: c.entraram.length,
+      novosAprovados: c.entraram.filter(e => e.visivel).length, novosReprovados: c.entraram.filter(e => !e.visivel).length,
+      motivosReprovados: motivos, sairam: c.sairam.length, visiveis: c.visiveisDepois };
+  });
+  const arq = path.join(DADOS, "status-catalogos.json");
+  fs.writeFileSync(arq, JSON.stringify({ atualizado: HOJE, fontes }, null, 1) + "\n", "utf8");
 }
 
 function saidaAction(chave, valor){

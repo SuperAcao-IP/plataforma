@@ -12,6 +12,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: read             # para saber se o robô de vagas ainda está rodando
 
 concurrency:
   group: atualizar-historico
@@ -21,7 +22,7 @@ jobs:
   historico:
     if: ${{ !github.event.repository.fork }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75   # até 40 min esperando o robô de vagas + o retrato
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -32,6 +33,18 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+
+      # O histórico lê dados/vagas-robo.json. Se o robô de vagas ainda estiver rodando (o GitHub atrasa os agendamentos e eles
+      # podem se cruzar: em 29/11 o histórico leu as vagas velhas e mostrou 0 vagas novas), espera ele publicar e atualiza o checkout.
+      - name: Esperar o robô de vagas terminar (se estiver rodando) e atualizar o checkout
+        run: |
+          for i in $(seq 1 40); do
+            N=$(gh run list --workflow="Robô de vagas" --json status --jq '[.[] | select(.status=="in_progress" or .status=="queued" or .status=="waiting")] | length' || echo 0)
+            [ "${N:-0}" = "0" ] && break
+            echo "Robô de vagas ainda rodando (${N}); aguardando 1 min (tentativa $i de 40)..."
+            sleep 60
+          done
+          git pull --rebase origin main
 
       - name: Montar o retrato da semana e atualizar o histórico
         id: hist
