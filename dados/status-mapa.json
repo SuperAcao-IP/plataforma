@@ -5,7 +5,10 @@
  },
  "senai": {
   "unidades": 39,
-  "ofertas": 112
+  "ofertas": 112,
+  "coletadoEm": "2026-11-30",
+  "lidos": 783,
+  "aceitos": 112
  },
  "atualizado": "2026-11-30"
 }
