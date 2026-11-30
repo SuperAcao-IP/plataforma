@@ -99,7 +99,7 @@ function montar(){
     const buscas = ev("viu_resultados") + ev("busca_sem_resultado");
     const semBusca = municipios.filter(m => !(semana.cidades || {})[m]);
     bloco(`Uso do portal (${dataBR(semana.inicio)} a ${dataBR(semana.fim)})`, tabela([
-      ...(semana.pessoasLogin != null ? [["Pessoas que fizeram login", fmt(semana.pessoasLogin)]] : []), ["Buscas", fmt(buscas)], ["Buscas sem resultado", fmt(ev("busca_sem_resultado")), true],
+      ...(semana.pessoasLogin != null ? [["Pessoas que fizeram login", fmt(semana.pessoasLogin)]] : []), ["Buscas", fmt(buscas)],
       ["Cliques em cursos", fmt(Math.max(0, ev("clique_curso") - cliquesPrep))], ["Cliques em vagas", fmt(ev("clique_vaga"))],
       ["Cliques na preparação para o trabalho", fmt(cliquesPrep)],
       ["Municípios que buscaram", `${fmt(municipios.length - semBusca.length)} de ${municipios.length}`]
