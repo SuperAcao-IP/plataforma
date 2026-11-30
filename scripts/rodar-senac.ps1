@@ -1,5 +1,5 @@
 # Coleta do Senac no computador da equipe (o GitHub leva 503 do firewall do Senac; aqui, com o IP de casa, funciona).
-# A Tarefa do Windows chama este arquivo toda segunda às 9h, depois do robô do mapa do GitHub, que roda no domingo (e mantém o que este publica):
+# A Tarefa do Windows chama este arquivo todo DOMINGO às 8h (antes do robô do mapa, do histórico e do resumo da noite, que usam o que este publica):
 #   1. atualiza o repositório;
 #   2. coleta unidades e cursos com bolsa do Senac (1 requisição por segundo; para no primeiro 403);
 #   3. publica dados/unidades.js no GitHub.
@@ -37,11 +37,6 @@ if ($LASTEXITCODE -ne 0) {
 } else {
     Write-Log "Nada novo para publicar."
 }
-# Dispara o vigia do GitHub (push de um arquivo-gatilho): ele confere se os robôs semanais rodaram e dispara o que faltou.
-# Funciona mesmo se o agendamento do GitHub falhar; se está tudo em dia, o vigia não faz nada.
-Set-Content -Path (Join-Path $Repo ".githubdisparar-vigia.txt") -Value "disparo $(Get-Date -Format s) (computador da equipe)" -Encoding utf8
-git add .github/disparar-vigia.txt
-git commit -m "Vigia: conferência semanal ($hoje)" 2>&1 | ForEach-Object { Write-Log "$_" }
-git pull --rebase origin main 2>&1 | ForEach-Object { Write-Log "$_" }
-git push origin HEAD:main 2>&1 | ForEach-Object { Write-Log "$_" }
+# (Não aciona mais o vigia: ele roda segunda e quarta pelo agendamento. Acionado num domingo de manhã, ele acharia que os robôs da semana
+#  "faltaram" e os dispararia cedo demais. O arquivo-gatilho também era gravado no caminho errado, então nunca chegou a funcionar.)
 Write-Log "Fim. Log em $log"

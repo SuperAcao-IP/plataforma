@@ -41,6 +41,17 @@ Se rodar duas vezes no mesmo dia, o item do dia é substituído, não duplicado.
 O e-mail depende de uma cadeia: **robô do histórico → resumo semanal → feed RSS → fluxo do Power Automate → e-mail**.
 Em 23/11 a cadeia não rodou: o GitHub não disparou os agendamentos novos, e o resumo só roda depois do histórico.
 
+**E-mail à noite, com tudo da semana (desde 30/11/2026).** Domingo, em ordem: Senac coletado no computador da equipe (8h) → catálogos, uso, mapa e
+vagas no GitHub → histórico → resumo, que só publica o item do feed (e portanto só dispara o e-mail) **a partir das 20h**. O Senac é coletado no
+computador da equipe porque o site bloqueia o GitHub; a tarefa "SuperAcao - coleta do Senac" roda domingo às 8h e o computador precisa estar ligado
+(se estiver desligado, ela roda quando ligar). O status de cada robô (rodou? deu certo?) vai no e-mail separado de segunda, não neste resumo.
+
+**Ordem garantida (desde 30/11/2026).** Em 29/11 o GitHub atrasou os agendamentos em ~8 horas e o histórico leu as vagas velhas
+(mostrou 0 vagas novas porque começou 40 minutos antes de o robô de vagas publicar). Agora:
+- o **histórico** espera o robô de vagas terminar (até 40 min) e atualiza o repositório antes de tirar o retrato;
+- o **resumo** espera todos os robôs semanais (catálogos, vagas, mapa, uso, histórico) terminarem (até 60 min) antes de montar;
+- o agendamento do resumo (20h) **não monta nada** se o histórico da semana ainda não saiu: o resumo só sai quando o histórico termina, e nunca antes das 20h.
+
 O que existe agora:
 - **O resumo tem agendamento próprio** (domingo 11h11), além de rodar quando o histórico termina. Se o mesmo dia roda duas vezes,
   o item do dia é substituído e o e-mail não sai duas vezes.

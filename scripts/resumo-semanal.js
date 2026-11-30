@@ -28,10 +28,22 @@ const dataBR = iso => iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(
 const municipios = Object.keys(new Function(fs.readFileSync(path.join(DADOS, "municipios.js"), "utf8") + "\nreturn CENTROS_MUNICIPIOS;")())
   .sort((a, b) => a.localeCompare(b, "pt-BR"));
 
+/* Blocos do programa, acompanhados à parte no resumo (o que sobra entra em "Demais municípios") */
+const BLOCOS = [
+  ["Bloco Piloto", ["Barueri", "Cabreúva", "Campinas", "Embu das Artes", "Itaquaquecetuba", "Paulínia", "São Roque", "São Vicente"]],
+  ["Bloco 2", ["Carapicuíba", "Caieiras", "Cajamar", "Cotia", "Diadema", "Guarulhos", "Mauá", "Osasco", "Santana de Parnaíba", "Santo André", "São Bernardo do Campo", "Taboão da Serra"]],
+  ["Bloco 3", ["Americana", "Araras", "Cordeirópolis", "Elias Fausto", "Holambra", "Indaiatuba", "Iracemápolis", "Itatiba", "Itu", "Itupeva", "Jaguariúna", "Jarinu", "Jundiaí", "Limeira", "Louveira", "Mairinque", "Mogi Mirim", "Monte Mor", "Nova Odessa", "Pedreira", "Santa Bárbara d'Oeste", "Santa Gertrudes", "Santo Antônio de Posse", "Sumaré", "Valinhos", "Várzea Paulista", "Vinhedo"]]
+];
+
 /* cursos/vagas: no portal agora, novos na última semana e os que saíram desde a anterior */
 function movimento(hist, campo){
   if(!hist || !hist.semanas.length) return null;
-  const u = hist.semanas.length - 1, a = u - 1;
+  const u = hist.semanas.length - 1;
+  /* "esta semana" = desde o retrato mais perto de 7 dias antes do último. NÃO é o retrato imediatamente anterior: um retrato extra no
+     meio da semana (reexecução à mão) faria "esta semana" virar "desde ontem" e zerar os números (aconteceu em 30/11). */
+  const dia = s => Date.parse(s + "T12:00:00Z");
+  let a = -1, melhor = Infinity;
+  for(let i = 0; i < u; i++){ const d = Math.abs((dia(hist.semanas[u]) - dia(hist.semanas[i])) / 864e5 - 7); if(d < melhor){ melhor = d; a = i; } }
   const itens = hist[campo] || [];
   const tem = (c, i) => i >= 0 && (c.p || []).includes(i);
   /* sem comparação: só existe um retrato, ou o anterior não tinha as vagas do robô e o atual tem (primeiro retrato completo) */
@@ -40,8 +52,9 @@ function movimento(hist, campo){
   return {
     semComparacao,
     retrato: hist.semanas[u],
+    de: a >= 0 ? hist.semanas[a] : null,
     agora: itens.filter(c => tem(c, u)),
-    novos: itens.filter(c => tem(c, u) && Math.min(...c.p) === u),
+    novos: itens.filter(c => tem(c, u) && Math.min(...c.p) > a),   // apareceram depois do retrato de comparação
     sairam: a >= 0 ? itens.filter(c => tem(c, a) && !tem(c, u)) : []
   };
 }
@@ -74,22 +87,30 @@ function montar(){
     const buscas = ev("viu_resultados") + ev("busca_sem_resultado");
     const semBusca = municipios.filter(m => !(semana.cidades || {})[m]);
     bloco(`Uso do portal (${dataBR(semana.inicio)} a ${dataBR(semana.fim)})`, tabela([
-      ["Sessões", fmt(semana.sessoes)], ["Buscas", fmt(buscas)], ["Buscas sem resultado", fmt(ev("busca_sem_resultado")), true],
+      ...(semana.pessoasLogin != null ? [["Pessoas que fizeram login", fmt(semana.pessoasLogin)]] : []), ["Buscas", fmt(buscas)], ["Buscas sem resultado", fmt(ev("busca_sem_resultado")), true],
       ["Cliques em cursos", fmt(Math.max(0, ev("clique_curso") - cliquesPrep))], ["Cliques em vagas", fmt(ev("clique_vaga"))],
       ["Cliques na preparação para o trabalho", fmt(cliquesPrep)],
       ["Municípios que buscaram", `${fmt(municipios.length - semBusca.length)} de ${municipios.length}`]
     ]) + (semBusca.length ? `<p style="margin:10px 0 0;font:15.5px Arial,sans-serif;color:#5C5B5F">Sem nenhuma busca na semana: <b style="color:#B06F0B">${esc(semBusca.join(", "))}</b></p>` : ""));
-    resumoTexto.push(`${fmt(semana.sessoes)} sessões, ${fmt(buscas)} buscas`);
+    resumoTexto.push((semana.pessoasLogin != null ? `${fmt(semana.pessoasLogin)} pessoas com login, ` : "") + `${fmt(buscas)} buscas`);
   }else{
     bloco("Uso do portal", `<p style="margin:0;font:15.5px Arial,sans-serif;color:#5C5B5F">Os números de uso entram aqui quando o Secret PAINEL_CHAVE estiver cadastrado no GitHub.</p>`);
   }
 
   /* cursos (um bloco só: números gerais e cobertura de cursos presenciais) */
   const presenciais = cob ? (() => {
-    const semNada = municipios.filter(m => !Object.values(cob.municipios[m] || {}).some(([n]) => n));
-    return `<p style="margin:14px 0 0;font:15.5px Arial,sans-serif;color:#002D4D">` + (semNada.length
-      ? `<b style="color:#B06F0B">${semNada.length} municípios</b> sem nenhum curso presencial na própria cidade: ${esc(semNada.join(", "))}.`
-      : "Todos os municípios têm pelo menos um curso presencial.") + "</p>";
+    const temPresencial = m => Object.values(cob.municipios[m] || {}).some(([n]) => n);
+    /* um parágrafo por grupo: verde se todos os municípios têm curso presencial na própria cidade, laranja se falta algum */
+    const grupo = (nome, lista) => {
+      const sem = lista.filter(m => !temPresencial(m)), ok = lista.length - sem.length;
+      const cor = sem.length ? "#B06F0B" : "#1B7F3B";
+      return `<p style="margin:14px 0 0;font:15.5px Arial,sans-serif;color:${cor}"><b>${esc(nome)}: ${ok}/${lista.length} municípios com curso presencial</b>` +
+        (sem.length ? `<br>Sem nenhum curso presencial na própria cidade: ${esc(sem.join(", "))}.` : "") + "</p>";
+    };
+    const dosBlocos = BLOCOS.map(([nome, lista]) => [nome, lista.filter(m => municipios.includes(m))]);
+    const usados = new Set(dosBlocos.flatMap(([, l]) => l));
+    const resto = municipios.filter(m => !usados.has(m));
+    return dosBlocos.map(([nome, lista]) => grupo(nome, lista)).join("") + (resto.length ? grupo("Demais municípios", resto) : "");
   })() : "";
   if(cursos){
     bloco(`Cursos (retrato de ${dataBR(cursos.retrato)})`, tabela([
@@ -137,16 +158,23 @@ ${linhas.join("\n")}
 function atualizarFeed(r){
   const arq = path.join(DADOS, "resumo-semanal.xml");
   const antigos = [];
+  let pubDate = new Date().toUTCString();
   if(fs.existsSync(arq)){
     for(const m of fs.readFileSync(arq, "utf8").matchAll(/<item>[\s\S]*?<\/item>/g)){
-      if(!m[0].includes(`<guid isPermaLink="false">${r.guid}</guid>`)) antigos.push(m[0]);   // refeito no mesmo dia: troca o item
+      if(!m[0].includes(`<guid isPermaLink="false">${r.guid}</guid>`)) antigos.push(m[0]);
+      else {
+        // refeito no mesmo dia: troca o conteúdo, mas mantém a data original. Se a data mudar, o gatilho do
+        // Power Automate (que vigia a data de publicação) entende como item novo e manda o e-mail de novo.
+        const d = m[0].match(/<pubDate>([^<]+)<\/pubDate>/);
+        if(d) pubDate = d[1];
+      }
     }
   }
   const item = `<item>
   <title>${esc(r.titulo)}</title>
   <link>${SITE}/dados/resumo-semanal.html</link>
   <guid isPermaLink="false">${r.guid}</guid>
-  <pubDate>${new Date().toUTCString()}</pubDate>
+  <pubDate>${pubDate}</pubDate>
   <description><![CDATA[${r.html.replace(/]]>/g, "]]]]><![CDATA[>")}]]></description>
 </item>`;
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -161,7 +189,9 @@ ${[item].concat(antigos).slice(0, 12).join("\n")}
   if(!SIMULAR) fs.writeFileSync(arq, xml, "utf8");
 }
 
-const r = montar();
-if(!SIMULAR) fs.writeFileSync(path.join(DADOS, "resumo-semanal.html"), r.html, "utf8");
-atualizarFeed(r);
-console.log(`${r.titulo}: ${r.resumo || "sem números de uso ainda"}${SIMULAR ? " (simulação: nada gravado)" : ""}`);
+(async () => {
+  const r = montar();
+  if(!SIMULAR) fs.writeFileSync(path.join(DADOS, "resumo-semanal.html"), r.html, "utf8");
+  atualizarFeed(r);
+  console.log(`${r.titulo}: ${r.resumo || "sem números de uso ainda"}${SIMULAR ? " (simulação: nada gravado)" : ""}`);
+})().catch(e => { console.error("ERRO:", e.message); process.exit(1); });

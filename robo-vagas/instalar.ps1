@@ -67,7 +67,7 @@ if ($SemTarefa) { Write-Host "Pronto (sem tarefa agendada)."; exit 0 }
 $script = Join-Path $PSScriptRoot "rodar-linkedin.ps1"
 $argumentos = "-NoProfile -ExecutionPolicy Bypass -File `"$script`"" + $(if ($Interativo) { " -Interativo" } else { "" })
 $acao = New-ScheduledTaskAction -Execute "powershell.exe" -Argument $argumentos -WorkingDirectory $Repo
-$gatilho = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday -At 9am
+$gatilho = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday -At 9:30am
 $config = New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Hours 2) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 Register-ScheduledTask -TaskName $NomeTarefa -Action $acao -Trigger $gatilho -Settings $config -Description "Robô de vagas do SuperAção SP: LinkedIn e Indeed pelo Claude Code; publica dados/vagas-robo.json" -Force | Out-Null
 Write-Host "OK  Tarefa '$NomeTarefa' agendada: toda segunda às 9h$(if ($Interativo) { ' (abre o Claude Code)' } else { ' (sem janela)' })."
