@@ -38,7 +38,7 @@ const PASTA_IMPORTAR = iImp >= 0 ? path.resolve(args[iImp + 1] || "") : "";
 const iRel = args.indexOf("--relatorio");
 const ARQ_RELATORIO = iRel >= 0 ? path.resolve(args[iRel + 1]) : "";
 const HOJE = new Date(Date.now() - 3 * 3600 * 1000).toISOString().slice(0, 10);   // data de Brasília
-const DIAS_GUARDAR_VAGA = 365;   // vaga que saiu do portal há mais que isso sai do histórico (o arquivo não cresce sem fim)
+const DIAS_GUARDAR_VAGA = 0;   // 0 = nunca apaga: o histórico de vagas fica para sempre, como o de cursos (decisão da equipe em 30/11/2026; antes era 365 dias)
 
 /* ---------- utilidades ---------- */
 const semAcento = s => String(s == null ? "" : s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
@@ -129,7 +129,7 @@ function atualizarVaga(c, l){
 }
 const acrescentarVagas = (hist, data, linhas) => acrescentar(hist, data, linhas.filter(l => l.cargo && l.fonte), chaveVaga, montarVaga, atualizarVaga);
 const ordemVagas = (a, b) => (b.ultima || "").localeCompare(a.ultima || "") || a.fonte.localeCompare(b.fonte, "pt-BR") || a.cargo.localeCompare(b.cargo, "pt-BR");
-const EXPL_VAGAS = "Histórico das vagas que passaram pelo portal (Trampolim SP, planilha da equipe e robô de vagas). Gerado por scripts/atualizar-historico.js: não edite à mão. p = índices em semanas dos retratos em que a vaga estava. Vaga que saiu há mais de 12 meses é removida.";
+const EXPL_VAGAS = "Histórico das vagas que passaram pelo portal (Trampolim SP, planilha da equipe e robô de vagas). Gerado por scripts/atualizar-historico.js: não edite à mão. p = índices em semanas dos retratos em que a vaga estava.";
 
 /* ---------- importação dos CSVs do "Catálogo completo" (só cursos) ---------- */
 function lerCsvPontoEVirgula(texto){
