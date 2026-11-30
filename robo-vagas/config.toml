@@ -79,9 +79,11 @@ palavras_boas = [
 ]
 
 [portal]
-# O portal mostra no máximo isto por município (as de maior nota, depois as mais recentes). As outras ficam guardadas
-# (vagas/ativas.json) e entram quando alguma fechar.
-max_por_municipio = 25
+# Quantas vagas o portal mostra por município (as de maior nota, depois as mais recentes). 0 = TODAS as aprovadas e abertas.
+# Era 25 até 30/11/2026: escondia ~70% das vagas (Campinas tinha 540 e o portal mostrava 25), e as escondidas são tão adequadas ao
+# público quanto as mostradas (80% cargos de entrada: auxiliar, ajudante, atendente, operador). Um número maior que 0 volta a limitar:
+# as demais ficam em vagas/ativas.json e entram quando alguma fechar.
+max_por_municipio = 0
 
 [conferir]
 # Vaga que passou disto no portal sai, mesmo sem aviso de encerramento (o anúncio pode ter ficado esquecido).

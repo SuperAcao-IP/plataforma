@@ -176,8 +176,8 @@ function montar(robos){
 
   /* o que o robô de vagas do GitHub leu em cada fonte na última busca (nível "por robô"; separado do quadro acima) */
   const ativasNaBase = (ler("dados/vagas-robo.json") || {}).no_robo || 0;
-  let maxPorMunicipio = 25;
-  try{ maxPorMunicipio = +(fs.readFileSync(path.join(RAIZ, "robo-vagas", "config.toml"), "utf8").match(/^max_por_municipio\s*=\s*(\d+)/m) || [])[1] || 25; }catch(_){}
+  let maxPorMunicipio = 0;
+  try{ maxPorMunicipio = +(fs.readFileSync(path.join(RAIZ, "robo-vagas", "config.toml"), "utf8").match(/^max_por_municipio\s*=\s*(\d+)/m) || [])[1] || 0; }catch(_){}
   let htmlBusca = "", txtBusca = "";
   if(busca){
     const linhas = Object.entries(busca.fontes);
@@ -197,7 +197,7 @@ function montar(robos){
     const entrou = n => vagas && vagas.fontes["Robô · " + n] ? (vagas.comparavel ? fmt(vagas.fontes["Robô · " + n].novos) : "–") : "–";
     htmlBusca = `<h2>Robô de vagas (GitHub) <small>· busca de ${dataBR(busca.dia)}; semana de ${esc(periodo)}</small></h2><table><tr><th>Fonte</th><th>Situação</th><th>Lidas na última busca</th><th>Aprovadas na última busca</th><th>Aprovadas na semana (${buscasSemana.length} busca${buscasSemana.length > 1 ? "s: " + esc(diasBuscas) : ""})</th><th>Entraram no portal na semana</th></tr>` +
       linhas.map(([n, s]) => `<tr><td>${esc(n)}</td><td>${s.status === "OK" ? "ok" : "<b>" + esc(s.status || "sem resposta") + "</b> " + esc(s.motivo || "")}</td><td>${fmt(s.vagas)}</td><td>${fmt(s.aprovadas)}</td><td><b>${fmt(aprovSemana(n))}</b></td><td><b>${entrou(n)}</b></td></tr>`).join("") + "</table>" +
-      `<p style="color:#5C5B5F">"Aprovadas" são as vagas novas que passaram no filtro e foram para a base do robô (${fmt(ativasNaBase)} vagas no total). O portal mostra só as <b>${maxPorMunicipio} melhores de cada município</b>, por isso entram menos do que foram aprovadas. As duas últimas colunas cobrem o mesmo período (${esc(periodo)}), incluindo todas as buscas dele.</p>`;
+      `<p style="color:#5C5B5F">"Aprovadas" são as vagas novas que passaram no filtro e foram para a base do robô (${fmt(ativasNaBase)} vagas no total). ${maxPorMunicipio > 0 ? `O portal mostra só as <b>${maxPorMunicipio} melhores de cada município</b>, por isso entram menos do que foram aprovadas.` : "O portal mostra todas as aprovadas que ainda estão abertas (a conferência semanal tira as que fecharam)."} As duas últimas colunas cobrem o mesmo período (${esc(periodo)}), incluindo todas as buscas dele.</p>`;
     txtBusca = `Robô de vagas (GitHub), busca de ${dataBR(busca.dia)}; semana de ${periodo} (${buscasSemana.length} busca(s): ${diasBuscas})\n` + linhas.map(([n, s]) => `  ${n}: ${s.status}, ${s.vagas} lidas e ${s.aprovadas} aprovadas na última busca; ${aprovSemana(n)} aprovadas na semana; ${entrou(n)} entraram no portal na semana`).join("\n") + "\n";
   }else lacunas.push("Sem registro da última busca do robô de vagas (robo-vagas/dados/fontes).");
 
