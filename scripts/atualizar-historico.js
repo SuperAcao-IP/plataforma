@@ -358,7 +358,14 @@ function gravarStatusTrampolim(tramp){
   try{ anterior = JSON.parse(fs.readFileSync(ARQ_STATUS_TRAMPOLIM, "utf8")); }catch(_){}
   const titulos = [...tramp.vistos.keys()].sort((a, b) => a.localeCompare(b, "pt-BR"));
   const aprovados = new Set([...tramp.vistos.entries()].filter(([, d]) => d.d === "manter").map(([n]) => n));
-  const antes = anterior && Array.isArray(anterior.titulos) ? new Set(anterior.titulos) : null;
+  /* guarda um retrato dos títulos por dia (os últimos 6) e compara com o mais recente que tenha PELO MENOS 6 dias: rodar mais de uma vez
+     na semana não pode zerar os novos. Arquivo da versão antiga (só "titulos") vira o primeiro retrato. */
+  let snaps = anterior && Array.isArray(anterior.snapshots) ? anterior.snapshots
+    : (anterior && Array.isArray(anterior.titulos) ? [{ data: anterior.atualizado, titulos: anterior.titulos }] : []);
+  snaps = snaps.filter(x => x.data !== HOJE).concat([{ data: HOJE, titulos }]).slice(-6);
+  const limite = new Date(Date.parse(HOJE + "T12:00:00Z") - 6 * 864e5).toISOString().slice(0, 10);
+  const base = snaps.filter(x => x.data <= limite).pop();
+  const antes = base ? new Set(base.titulos) : null;
   const novos = antes ? titulos.filter(t => !antes.has(t)) : null;
   const status = {
     atualizado: HOJE,
@@ -366,9 +373,12 @@ function gravarStatusTrampolim(tramp){
     falhas: tramp.falhas || 0,
     lidos: titulos.length,
     aprovados: aprovados.size,
+    janelaDias: 7,
+    comparadoCom: base ? base.data : null,
     novosLidos: novos ? novos.length : null,
     novosAprovados: novos ? novos.filter(t => aprovados.has(t)).length : null,
-    titulos
+    titulos,
+    snapshots: snaps
   };
   fs.writeFileSync(ARQ_STATUS_TRAMPOLIM, JSON.stringify(status) + "\n", "utf8");
   return status;
