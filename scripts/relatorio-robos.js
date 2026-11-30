@@ -115,21 +115,36 @@ function montar(robos){
     ? { nome: "Trampolim SP", rotulo: "API ao vivo, lida toda semana pelo histórico", sit: "sem registro ainda (entra no próximo histórico)", lidos: "–", aprov: "–", novosL: "–", novosA: "–", ruim: true }
     : { nome: "Trampolim SP", rotulo: "API ao vivo, lida toda semana pelo histórico", sit: stT.situacao === "ok" ? "ok" : `parcial (${stT.falhas} consulta(s) falharam)`, lidos: fmt(stT.lidos), aprov: fmt(stT.aprovados),
         novosL: stT.novosLidos == null ? "–" : fmt(stT.novosLidos), novosA: stT.novosAprovados == null ? "–" : fmt(stT.novosAprovados), ruim: stT.situacao !== "ok" });
+  /* Sebrae, Senai, Senac e Cadastro: "lidos" vem do registro da última coleta (quando existe); "aprovados" e "novos aprovados" vêm do retrato do portal
+     (histórico) e do que está no mapa; onde a fonte não registra, aparece "–" e a Situação diz o motivo. */
+  const fh = n => (cursos && cursos.fontes && cursos.fontes[n]) || null;
+  const novosDe = n => { const f = fh(n); return f && cursos.comparavel ? fmt(f.novos) : "–"; };
+  const sm = ler("dados/status-mapa.json") || {};
+  const linhaMapa = (nome, chave, como) => {
+    const m = sm[chave] || {}, f = fh(nome);
+    const oferta = m.ofertas != null ? `${fmt(m.ofertas)} ofertas em ${fmt(m.unidades)} unidades` : "";
+    const quando = m.coletadoEm ? `coleta de ${dataBR(m.coletadoEm)}` : "coleta ainda sem registro de lidos";
+    return { nome, rotulo: como, lidos: m.lidos != null ? fmt(m.lidos) : "–", aprov: m.aceitos != null ? fmt(m.aceitos) : (m.ofertas != null ? fmt(m.ofertas) : "–"),
+      novosL: "–", novosA: novosDe(nome), sit: `ok · ${quando}${oferta ? " · " + oferta : ""}`, ruim: !(m.ofertas > 0) };
+  };
+  linhasOrigem.push(
+    { nome: "Sebrae SP", rotulo: "loja do Sebrae, consultada ao vivo (só gratuitos); lida toda semana pelo histórico", lidos: stT && stT.sebrae ? fmt(stT.sebrae.lidos) : "–",
+      aprov: fh("Sebrae SP") ? fmt(fh("Sebrae SP").agora) : "–", novosL: "–", novosA: novosDe("Sebrae SP"), sit: fh("Sebrae SP") ? "ok" : "sem registro", ruim: !fh("Sebrae SP") },
+    linhaMapa("Senai", "senai", "robô do mapa no GitHub (domingo)"),
+    linhaMapa("Senac", "senac", "coleta no computador da equipe (domingo, 8h; o site bloqueia o GitHub)"),
+    { nome: "Cadastro do programa", rotulo: "planilha preenchida à mão pela equipe (não é robô)", lidos: "–", aprov: fh("Cadastro do programa") ? fmt(fh("Cadastro do programa").agora) : "–",
+      novosL: "–", novosA: novosDe("Cadastro do programa"), sit: "manual: a equipe decide o que entra", ruim: false });
+
   /* cursos presenciais do Senai e do Senac: vêm de dados/unidades.js (mapa), não dos catálogos online */
   let unid = [];
   try{ unid = new Function(fs.readFileSync(path.join(RAIZ, "dados", "unidades.js"), "utf8") + "\nreturn UNIDADES;")(); }catch(_){}
   const resumoUnid = inst => { const u = unid.filter(x => x.inst === inst); return { unidades: u.length, cursos: u.reduce((s, x) => s + (x.cursos || []).length, 0) }; };
   const senai = resumoUnid("Senai"), senac = resumoUnid("Senac");
-  const OUTRAS = [
-    ["Sebrae SP", "consulta ao vivo à loja do Sebrae (sem robô); só cursos gratuitos"],
-    ["Senai", `robô do mapa no GitHub (domingo): ${senai.unidades} unidades, ${senai.cursos} cursos presenciais gratuitos no mapa`],
-    ["Senac", `coleta feita no computador da equipe, todo domingo às 8h (o site do Senac bloqueia o GitHub): ${senac.unidades} unidades, ${senac.cursos} cursos com bolsa no mapa`],
-    ["Cadastro do programa", "planilha preenchida à mão pela equipe (não é robô)"]
-  ];
+  const OUTRAS = [];   // todas as fontes de curso agora são linhas da tabela acima
   if(unid.length && !senac.cursos) lacunas.push("Senac: nenhum curso do Senac está no portal (só as unidades). A coleta de cursos com bolsa do Senac roda no computador da equipe e precisa publicar neste repositório.");
   const dataSt = st ? dataBR(st.atualizado) : "?";
   const htmlOrigem = `<h2>De onde vêm os cursos <small>· última execução dos robôs de catálogo em ${esc(dataSt)}</small></h2>` +
-    `<p style="color:#5C5B5F"><b>Lidos</b> e <b>Aprovados</b> são o total de agora: o que a fonte tem e o que passou no filtro de público e aparece no portal. <b>Novos lidos</b> e <b>Novos aprovados</b> são só o que chegou nos <b>últimos 7 dias</b>. Por exemplo, 80 aprovados e 0 novos aprovados quer dizer que os 80 já estavam no portal e nada novo chegou na semana. Cursos cadastrados à mão pela equipe não entram na conta de novos. No Trampolim a contagem é de títulos de curso (o mesmo curso em várias cidades conta uma vez) e o número oscila muito de um dia para o outro (a API devolve de 10 a 50 cursos conforme o dia), então "novos" ali é só um indício.</p>` +
+    `<p style="color:#5C5B5F"><b>Lidos</b> e <b>Aprovados</b> são o total de agora: o que a fonte tem e o que passou no filtro de público e aparece no portal. <b>Novos lidos</b> e <b>Novos aprovados</b> são só o que chegou nos <b>últimos 7 dias</b>. Por exemplo, 80 aprovados e 0 novos aprovados quer dizer que os 80 já estavam no portal e nada novo chegou na semana. Cursos cadastrados à mão pela equipe não entram na conta de novos. No Trampolim a contagem é de títulos de curso (o mesmo curso em várias cidades conta uma vez) e o número oscila muito de um dia para o outro (a API devolve de 10 a 50 cursos conforme o dia), então "novos" ali é só um indício. Senac e Senai: lidos e aprovados são os cursos vistos nos sites e os aceitos pelas regras de público; o Sebrae só devolve gratuitos; no Cadastro a equipe decide o que entra, então não há "lidos".</p>` +
     `<table><tr><th>Fonte</th><th>Como chega</th><th>Lidos</th><th>Aprovados</th><th>Novos lidos</th><th>Novos aprovados</th><th>Situação</th></tr>` +
     linhasOrigem.map(l => `<tr><td>${esc(l.nome)}</td><td>${esc(l.rotulo)}</td><td>${l.lidos}</td><td><b>${l.aprov}</b></td><td>${l.novosL}</td><td>${l.novosA}</td><td${l.ruim ? ' class="lac"' : ""}>${esc(l.sit)}</td></tr>`).join("") +
     OUTRAS.map(([n, como]) => `<tr><td>${esc(n)}</td><td colspan="6">${esc(como)}</td></tr>`).join("") + "</table>";
@@ -138,7 +153,8 @@ function montar(robos){
     OUTRAS.map(([n, como]) => `  ${n}: ${como}`).join("\n") + "\n";
   if(!st) lacunas.push("Sem registro da última execução do robô de catálogos (dados/status-catalogos.json).");
   else linhasOrigem.filter(l => l.ruim).forEach(l => lacunas.push(`${l.nome}: ${l.sit}`));
-  lacunas.push("Sebrae SP é consultado ao vivo e ainda não tem registro de quantos cursos foram lidos e quantos o filtro aprovou: só o retrato semanal do que aparece no portal.");
+  if(!(stT && stT.sebrae)) lacunas.push("Sebrae SP: ainda sem registro de quantos cursos foram lidos (aparece depois do próximo histórico).");
+  if(!(sm.senac && sm.senac.coletadoEm) || !(sm.senai && sm.senai.coletadoEm)) lacunas.push("Senai e Senac: \"lidos\" e \"aprovados\" aparecem depois da próxima coleta de cada um (domingo); até lá a tabela mostra só o que está no mapa.");
 
   /* robôs: rodou? deu certo? Verde = rodou e está em dia; laranja = falhou, atrasado ou sem resultado. */
   const quandoBR = ms => { const d = new Date(ms - 3 * 3600 * 1000).toISOString(); return `${d.slice(8, 10)}/${d.slice(5, 7)} às ${d.slice(11, 13)}h${d.slice(14, 16)}`; };

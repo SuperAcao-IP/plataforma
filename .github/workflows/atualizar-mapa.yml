@@ -53,6 +53,18 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
 
+      # O status por fonte sai TODA semana, mesmo sem mudança nos dados (o passo acima só roda quando há mudança); o relatório dos robôs lê esse arquivo.
+      - name: Publicar o status do mapa (semana sem mudança)
+        if: ${{ steps.mapa.outcome == 'success' && steps.mapa.outputs.publicar != 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/status-mapa.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Status do mapa ($(date -u +%F))"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
       # só abre issue quando houve mudança publicada, falha de alguma fonte ou falha geral
       - name: Abrir issue com o resumo
         if: ${{ always() && (steps.mapa.outcome != 'success' || steps.mapa.outputs.publicar == 'true' || steps.mapa.outputs.parcial == 'true') }}

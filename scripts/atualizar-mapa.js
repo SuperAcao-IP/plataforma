@@ -114,6 +114,7 @@ async function main(){
       senac = lista; senacRes = `${lista.length} unidades do cadastro manual (coleta automática desligada)`;
     }catch(e){ relatorio.falhas.push({ nome: "Senac (cadastro manual)", motivo: e.message }); senacRes = "FALHOU, mantida a versão anterior (" + senac.length + " unidades)"; console.error("  FALHOU:", e.message); }
   }
+  const statusColeta = {};   // números lidos × aceitos desta execução, para dados/status-mapa.json (relatório dos robôs)
   if(COLETAR_SENAC && !IGNORAR.has("senac")){
     try{
       console.log("Senac: lista de unidades…");
@@ -122,6 +123,7 @@ async function main(){
       console.log("Senac: cursos com bolsa (API)…");
       const api = await coletarSenac(ctxFonte);
       console.log("  " + api.detalhe);
+      statusColeta.senac = { lidos: api.lidos, aceitos: api.aceitos };
       const porId = new Map(paginas.unidades.map(u => [u.id, u]));
       for(const a of api.unidades){
         if(porId.has(a.id)){ const p = porId.get(a.id); p.cursos = a.cursos; p.psg = true; if(p.lat == null){ p.lat = a.lat; p.lon = a.lon; } }
@@ -154,7 +156,7 @@ async function main(){
       let cursosRes = "";
       if(!IGNORAR.has("senai-cursos")){
         console.log("Senai: cursos presenciais gratuitos de cada unidade…");
-        try{ cursosRes = (await coletarSenaiCursos(r.unidades)).detalhe; console.log("  " + cursosRes); }
+        try{ const sc = await coletarSenaiCursos(r.unidades); cursosRes = sc.detalhe; statusColeta.senai = { lidos: sc.lidos, aceitos: sc.aceitos }; console.log("  " + cursosRes); }
         catch(e){
           relatorio.falhas.push({ nome: "Senai (cursos)", motivo: e.message });
           const ant = new Map(senai.map(u => [u.id, u.cursos || []]));
@@ -286,6 +288,18 @@ async function main(){
   gravarSeMudou("pontos-geocodificados.js",
     cab("Coordenadas calculadas pelo endereço para linhas das abas pontos_digitais e servicos sem latitude/longitude.", "Chave = \"rua, número, cidade\" normalizados (mesma regra de js/mapa-camadas.js).") +
     "const PONTOS_GEOCODIFICADOS = " + JSON.stringify(geo, null, 1) + ";\n", relatorio.mudancas);
+  /* dados/status-mapa.json: o que cada fonte leu e aceitou NA ÚLTIMA COLETA DELA (o Senac é coletado no computador da equipe e o Senai no GitHub, em
+     dias e lugares diferentes, então cada um só é atualizado quando foi coletado de fato) + o que está no mapa agora. */
+  if(!SIMULAR){
+    const arqStatus = path.join(DADOS, "status-mapa.json");
+    let st = {}; try{ st = JSON.parse(fs.readFileSync(arqStatus, "utf8")); }catch(_){}
+    const soma = inst => { const u = unidades.filter(x => x.inst === inst); return { unidades: u.length, ofertas: u.reduce((n, x) => n + (x.cursos || []).length, 0) }; };
+    for(const [k, inst] of [["senac", "Senac"], ["senai", "Senai"]]){
+      st[k] = Object.assign({}, st[k] || {}, soma(inst), statusColeta[k] ? { coletadoEm: HOJE, lidos: statusColeta[k].lidos, aceitos: statusColeta[k].aceitos } : {});
+    }
+    st.atualizado = HOJE;
+    fs.writeFileSync(arqStatus, JSON.stringify(st, null, 1) + "\n", "utf8");
+  }
   if(!SIMULAR) salvarCache(cache);
   const parcial = relatorio.falhas.length > 0;
   escrever(relatorio, { senacRes, senaiRes, biblRes, pontosRes }, semCoordenada, vinculos, unidades, bibl);
