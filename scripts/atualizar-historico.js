@@ -216,8 +216,9 @@ async function retratoCursos(p, nomeArea, falhas){
   for(const [lista, nome] of p.catalogos){
     (lista || []).forEach(c => { if(p.cursoAtingeCargaMinima(c.carga)) add(nome, { municipio: "Online", curso: c.titulo, inst: c.inst || nome, modalidade: "Online", carga: c.carga || "", area: nomeArea(p.areaDoCurso(c.titulo, c.area)), link: c.link || "" }); });
   }
+  let sebraeLidos = null;
   if(p.SEBRAE_ATIVO){
-    try{ (await p.buscarCursosSebrae()).forEach(c => add("Sebrae SP", { municipio: "Online", curso: c.nome, inst: c.inst || "Sebrae SP", modalidade: c.modalidade || "Online", carga: c.carga || "", area: nomeArea(p.classificar(c.nome)), link: c.link || "" })); }
+    try{ const listaSebrae = await p.buscarCursosSebrae(); sebraeLidos = listaSebrae.length; listaSebrae.forEach(c => add("Sebrae SP", { municipio: "Online", curso: c.nome, inst: c.inst || "Sebrae SP", modalidade: c.modalidade || "Online", carga: c.carga || "", area: nomeArea(p.classificar(c.nome)), link: c.link || "" })); }
     catch(e){ falhas.push("Sebrae SP: " + e.message); }
   }
   if(p.PLANILHA_ATIVA){
@@ -253,7 +254,7 @@ async function retratoCursos(p, nomeArea, falhas){
       await espera(250);
     }
   }
-  return { linhas, fontes, tramp };
+  return { linhas, fontes, tramp, sebraeLidos };
 }
 
 async function retratoVagas(p, nomeArea, falhas){
@@ -352,7 +353,7 @@ function relatorio(r){
 /* Resumo do Trampolim desta semana para o relatório dos robôs (dados/status-trampolim.json): quantos TÍTULOS o Trampolim trouxe (estado + municípios),
    quantos o filtro de perfil aprovou e quantos são novos desde a execução anterior. Guarda a lista de títulos para comparar na próxima.
    O Trampolim é consultado ao vivo, sem robô próprio; é este histórico que "lê" a API toda semana. */
-function gravarStatusTrampolim(tramp){
+function gravarStatusTrampolim(tramp, sebraeLidos){
   if(SIMULAR || !tramp || !tramp.vistos || !tramp.vistos.size) return null;
   let anterior = null;
   try{ anterior = JSON.parse(fs.readFileSync(ARQ_STATUS_TRAMPOLIM, "utf8")); }catch(_){}
@@ -377,6 +378,7 @@ function gravarStatusTrampolim(tramp){
     comparadoCom: base ? base.data : null,
     novosLidos: novos ? novos.length : null,
     novosAprovados: novos ? novos.filter(t => aprovados.has(t)).length : null,
+    sebrae: sebraeLidos == null ? null : { lidos: sebraeLidos },
     titulos,
     snapshots: snaps
   };
@@ -412,7 +414,7 @@ async function main(){
   console.log(`  ${rc.linhas.length} linhas · ${Object.entries(rc.fontes).map(([f, n]) => f + " " + n).join(" · ")}`);
   if(rc.linhas.length < 50) throw new Error(`o retrato dos cursos veio com só ${rc.linhas.length} linhas: provável falha das fontes; nada foi alterado`);
   const cursos = aplicar(ARQ_CURSOS, "cursos", rc.linhas, acrescentarCursos, EXPL_CURSOS, ordemCursos, 0);
-  const stTramp = gravarStatusTrampolim(rc.tramp);
+  const stTramp = gravarStatusTrampolim(rc.tramp, rc.sebraeLidos);
   if(stTramp) console.log(`  Trampolim: ${stTramp.lidos} títulos lidos, ${stTramp.aprovados} aprovados pelo filtro` + (stTramp.novosLidos == null ? " (primeiro registro: sem comparação)" : `, ${stTramp.novosLidos} novos lidos, ${stTramp.novosAprovados} novos aprovados`));
   console.log(`  cursos: ${cursos.total} no histórico, ${cursos.novos.length} novos, ${cursos.sairam.length} saíram (${kb(cursos.tamanho)})`);
 

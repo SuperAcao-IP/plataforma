@@ -27,7 +27,7 @@ $relatorio = Join-Path $pasta "relatorio-senac-$hoje.md"
 node scripts/atualizar-mapa.js --ignorar senai,bibliotecas,pontos --relatorio $relatorio 2>&1 | ForEach-Object { Write-Log "$_" }
 if ($LASTEXITCODE -ne 0) { Write-Log "A coleta terminou com erro ($LASTEXITCODE). Nada foi publicado."; exit 1 }
 
-git add dados/unidades.js dados/geocache.json dados/pontos-computador.js dados/pontos-geocodificados.js
+git add dados/unidades.js dados/geocache.json dados/pontos-computador.js dados/pontos-geocodificados.js dados/status-mapa.json
 git diff --cached --quiet
 if ($LASTEXITCODE -ne 0) {
     Write-Log "Publicando no GitHub..."

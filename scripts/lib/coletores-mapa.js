@@ -94,6 +94,7 @@ async function coletarSenac({ interessam, norm }){
   }));
   return {
     unidades,
+    lidos: cursos.length, aceitos: aceitos.length,
     detalhe: `${cursos.length} cursos com bolsa, ${aceitos.length} aceitos (presencial, livre, 15h+, tema ok), ${conhecidas.size} unidades conhecidas via ${chamadas} detalhes, ${unidades.length} nas cidades de interesse`
   };
 }
@@ -217,7 +218,7 @@ async function coletarSenaiCursos(unidades){
       .sort((x, y) => x.n.localeCompare(y.n, "pt-BR"));
   }
   const aceitos = unidades.reduce((a, u) => a + (u.cursos || []).length, 0);
-  return { detalhe: `${paginas} páginas de curso lidas, ${vistos} cursos presenciais gratuitos vistos, ${aceitos} aceitos (curso livre, 15h+, tema ok)` +
+  return { lidos: vistos, aceitos, detalhe: `${paginas} páginas de curso lidas, ${vistos} cursos presenciais gratuitos vistos, ${aceitos} aceitos (curso livre, 15h+, tema ok)` +
                     (semCodigo ? `, ${semCodigo} unidades sem o código da lista de cursos` : "") };
 }
 
