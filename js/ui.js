@@ -475,7 +475,8 @@ const cursosFiltrados = lista => (lista || []).filter(cursoPassaMod);
 const vagaEhRemota = v => /remot|home office|h[ií]brid/i.test(v.modalidade || "");
 /* vaga para pessoas com deficiência (PcD): o título costuma dizer "Exclusiva PcD", "Vaga afirmativa para Pessoas com Deficiência" etc. */
 const vagaEhPcd = v => /(\bp\.?c\.?ds?\b|pessoas?\s+com\s+defici|profissionais?\s+com\s+defici|\bcom\s+defici[eê]ncia)/i.test((v.cargo || "") + " " + (v.desc || ""));
-const vagaPassaMod = v => modVagas === "todas" || (modVagas === "pcd" ? vagaEhPcd(v) : (modVagas === "remoto" ? vagaEhRemota(v) : !vagaEhRemota(v)));
+/* "Presencial" e "Remoto ou híbrido" NÃO mostram as vagas para pessoas com deficiência: elas ficam só na aba própria (e em "Todas"). */
+const vagaPassaMod = v => modVagas === "todas" || (modVagas === "pcd" ? vagaEhPcd(v) : (!vagaEhPcd(v) && (modVagas === "remoto" ? vagaEhRemota(v) : !vagaEhRemota(v))));
 function chipsModalidade(tipo){
   const defs = tipo === "cursos" ? [["todos","Todos"],["online","Online"],["presencial","Presencial"]] : [["todas","Todas"],["presencial","Presencial"],["remoto","Remoto ou híbrido"],["pcd","Para pessoas com deficiência"]];
   return '<div class="filtros-vagas filtro-modalidade" role="group" aria-label="Filtrar por modalidade">' + defs.map(d =>
@@ -485,7 +486,7 @@ function atualizarChipsModalidade(){
   const cs = []; Object.keys(DADOS_CIDADE).forEach(id => { const c = DADOS_CIDADE[id]; if(c && c.cursos) c.cursos.forEach(x => cs.push(x)); });
   const vs = todasVagasDaCidade();
   const n = { "cursos:todos": cs.length, "cursos:online": cs.filter(cursoEhOnline).length, "cursos:presencial": cs.filter(cursoEhPresencial).length,
-              "vagas:todas": vs.length, "vagas:presencial": vs.filter(v => !vagaEhRemota(v)).length, "vagas:remoto": vs.filter(vagaEhRemota).length, "vagas:pcd": vs.filter(vagaEhPcd).length };
+              "vagas:todas": vs.length, "vagas:presencial": vs.filter(v => !vagaEhPcd(v) && !vagaEhRemota(v)).length, "vagas:remoto": vs.filter(v => !vagaEhPcd(v) && vagaEhRemota(v)).length, "vagas:pcd": vs.filter(vagaEhPcd).length };
   if(modVagas === "pcd" && !n["vagas:pcd"]) modVagas = "todas";   // mudou de cidade e esta não tem vaga para PcD
   document.querySelectorAll('[data-mod-tipo="vagas"][data-mod="pcd"]').forEach(b => { b.hidden = !n["vagas:pcd"]; });
   document.querySelectorAll("[data-mod-conta]").forEach(el => { el.textContent = n[el.dataset.modConta]; });
