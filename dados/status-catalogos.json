@@ -1,0 +1,70 @@
+{
+ "atualizado": "2026-11-30",
+ "fontes": [
+  {
+   "chave": "aprendaMais",
+   "nome": "Aprenda Mais (MEC)",
+   "antes": 421,
+   "status": "ok",
+   "lidos": 421,
+   "novosLidos": 0,
+   "novosAprovados": 0,
+   "novosReprovados": 0,
+   "motivosReprovados": {},
+   "sairam": 0,
+   "visiveis": 80
+  },
+  {
+   "chave": "ifmg",
+   "nome": "+IFMG",
+   "antes": 151,
+   "status": "ok",
+   "lidos": 151,
+   "novosLidos": 0,
+   "novosAprovados": 0,
+   "novosReprovados": 0,
+   "motivosReprovados": {},
+   "sairam": 0,
+   "visiveis": 14
+  },
+  {
+   "chave": "mundi",
+   "nome": "Mundi (IFSul)",
+   "antes": 152,
+   "status": "ok",
+   "lidos": 152,
+   "novosLidos": 0,
+   "novosAprovados": 0,
+   "novosReprovados": 0,
+   "motivosReprovados": {},
+   "sairam": 0,
+   "visiveis": 23
+  },
+  {
+   "chave": "bradesco",
+   "nome": "Fundação Bradesco",
+   "antes": 46,
+   "status": "ok",
+   "lidos": 46,
+   "novosLidos": 0,
+   "novosAprovados": 0,
+   "novosReprovados": 0,
+   "motivosReprovados": {},
+   "sairam": 0,
+   "visiveis": 5
+  },
+  {
+   "chave": "evg",
+   "nome": "Escola Virtual de Governo (EVG)",
+   "antes": 1030,
+   "status": "ok",
+   "lidos": 1030,
+   "novosLidos": 0,
+   "novosAprovados": 0,
+   "novosReprovados": 0,
+   "motivosReprovados": {},
+   "sairam": 0,
+   "visiveis": 16
+  }
+ ]
+}
