@@ -70,6 +70,22 @@
    "motivosReprovados": {},
    "sairam": 0,
    "visiveis": 16
+  },
+  {
+   "chave": "kultivi",
+   "nome": "Kultivi",
+   "antes": 0,
+   "status": "ok",
+   "lidos": 5,
+   "janelaDias": 7,
+   "novosLidos": 5,
+   "novosAprovados": 1,
+   "novosReprovados": 4,
+   "motivosReprovados": {
+    "sem regra de manter (fora do perfil por padrão)": 4
+   },
+   "sairam": 0,
+   "visiveis": 1
   }
  ]
 }

@@ -1,7 +1,7 @@
 # Atualização dos catálogos fixos (automática)
 
 Catálogos, **na ordem de prioridade para repetidos**: **Aprenda Mais** (MEC), **+IFMG**,
-**Mundi** (IFSul), **Bradesco** (Escola Virtual da Fundação Bradesco) e **EVG**
+**Mundi** (IFSul), **Bradesco** (Escola Virtual da Fundação Bradesco), **EVG** e **Kultivi**
 (Escola Virtual de Governo). Arquivos em `dados/`.
 
 Um curso que aparece em mais de uma fonte fica **uma vez só**, na de maior prioridade
@@ -29,6 +29,10 @@ abre uma **issue** com o resumo.
      união que evita perder curso (tema Moove desde out/2026: cada curso é um cartão `data-course-id`);
      carga, "gratuito" e "certificado" em `course/info.php`.
    - *Mundi:* uma página HTML estática (`mundi.ifsul.edu.br/portal/`) com todos os cursos e a duração.
+   - *Kultivi* (desde 30/11/2026): lê o mapa do site (`public.kultivi.com/sitemap.xml`) e cada página `/curso/<slug>`
+     (3 por vez, com pausa; o `robots.txt` do Kultivi permite). Só entra o que cumpre as regras do programa: **curso e certificado
+     gratuitos, com o texto na própria página**, **15 a 60 h**, nível básico (fora "intermediário" e "avançado") e fora as
+     categorias Concursos, Enem e OAB. Depois ainda passa pelo filtro de público (`regras.js`). Hoje: 5 aceitos de 238 lidos.
    Das duas últimas só entram título, carga e link; o conteúdo fica na plataforma de origem.
 2. **Confere se a coleta é confiável, fonte por fonte.** Se uma fonte falhar, vier vazia, vier
    com mais de 30% a menos que a anterior, ou perder mais de 40% dos cursos que aparecem no
