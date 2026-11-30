@@ -14,19 +14,33 @@
   }
   window.PainelBloco = { lista: lista, atual: atual, municipios: municipios, nome: nome, definir: definir };
 
-  /* o seletor entra no cabeçalho, ao lado do período */
+  /* o seletor fica numa barra PRÓPRIA, logo acima das abas: o bloco de controles do período (#controlesUso) some fora de
+     "Visão geral" e "Uso do portal", e o filtro continuava valendo nas outras abas sem aparecer em lugar nenhum */
   function montarSeletor(){
-    var alvo = document.getElementById('controlesUso');
-    if(!alvo || document.getElementById('seletorBloco') || !lista().length) return;
+    if(document.getElementById('seletorBloco') || !lista().length) return;
+    var abas = document.querySelector('.abas');
+    var alvo = abas ? abas.parentNode : document.getElementById('controlesUso');
+    if(!alvo) return;
     var rot = document.createElement('label');
     rot.className = 'seletor-bloco';
-    rot.style.cssText = 'display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.92rem';
-    rot.innerHTML = 'Bloco <select id="seletorBloco" class="campo-sel" aria-label="Filtrar o painel por bloco"><option value="">Todos os blocos</option>' +
+    rot.style.cssText = 'display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem';
+    rot.innerHTML = 'Bloco <select id="seletorBloco" class="campo-sel" aria-label="Filtrar todas as abas do painel por bloco"><option value="">Todos os blocos</option>' +
       lista().map(function(b){ return '<option value="' + b.id + '">' + b.nome + ' (' + b.municipios.length + ')</option>'; }).join('') + '</select>';
-    alvo.insertBefore(rot, alvo.firstChild);
+    var barra = document.createElement('div');
+    barra.id = 'barraBloco';
+    barra.className = 'no-print';
+    barra.style.cssText = 'display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:8px 0 6px;flex-wrap:wrap';
+    var dica = document.createElement('span');
+    dica.className = 'status';
+    dica.id = 'blocoDica';
+    barra.appendChild(dica);
+    barra.appendChild(rot);
+    if(abas) alvo.insertBefore(barra, abas); else alvo.appendChild(barra);
     var sel = document.getElementById('seletorBloco');
     sel.value = atual();
-    sel.addEventListener('change', function(){ definir(sel.value); });
+    function dizer(){ dica.textContent = atual() ? 'Filtrando todas as abas: ' + nome() : 'Vale para todas as abas'; }
+    dizer();
+    sel.addEventListener('change', function(){ definir(sel.value); dizer(); });
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montarSeletor); else montarSeletor();
 })();

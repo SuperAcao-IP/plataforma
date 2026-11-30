@@ -137,7 +137,7 @@
 
   function desenhar(){
     var T = TIPOS[tipo], lista = filtrados();
-    $('hContagem').innerHTML = '<b>' + fmt(lista.length) + '</b> ' + T.nome + '(s) no recorte, de <b>' + fmt(itens().length) + '</b> no histórico' +
+    $('hContagem').innerHTML = '<b>' + fmt(lista.length) + '</b> ' + T.nome + '(s) no recorte, de <b>' + fmt(itens().length) + '</b> no histórico' + (window.PainelBloco && PainelBloco.nome() ? ' (' + PainelBloco.nome() + ')' : '') +
       (lista.length > 400 ? '. Exibindo os 400 primeiros (os mais recentes); o CSV traz todos.' : '.');
     var html = '<thead><tr>' + T.colunas.map(function(c){ return '<th>' + c + '</th>'; }).join('') + '<th>Entrou</th><th>Última vez</th><th>Semanas</th><th>Link</th></tr></thead><tbody>';
     lista.slice(0, 400).forEach(function(c){
