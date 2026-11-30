@@ -703,7 +703,7 @@ header.topo .container{ width:auto; max-width:none; padding:10px 18px; gap:12px;
 .pino-servico span{ background:#9B0A51; }                       /* vinho: serviços (CRAS, PAT, Sebrae Aqui) */
 .pino-vaga span{ background:#2B8671; color:#fff; }              /* turquesa escuro: vagas */
 .pino-escola span{ background:#0C63AA; }                        /* azul médio: cursos presenciais */
-.pino-escola.vazio span{ background:#73BFE8; color:#002D4D; }   /* azul celeste: escola sem curso listado */
+.pino-escola.vazio span{ background:#64707D; color:#fff; }   /* cinza ardósia: escola sem curso listado (era azul celeste, parecido demais com o "Só Wi-Fi"); texto branco 5,1:1, contra o mapa 3,9:1 */
 .pino-pc.pc span{ background:#78487F; }                         /* roxo escuro: tem computador */
 .pino-pc.wifi span{ background:#008BC9; }                       /* azul claro: só Wi-Fi */
 .camada-amostra.servico{ background:#9B0A51; }
