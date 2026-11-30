@@ -29,6 +29,7 @@ const RAIZ = path.join(__dirname, "..");
 const ARQ_CURSOS = path.join(RAIZ, "dados", "historico-cursos.json");
 const ARQ_VAGAS = path.join(RAIZ, "dados", "historico-vagas.json");
 const ARQ_COBERTURA = path.join(RAIZ, "dados", "cobertura.json");
+const ARQ_STATUS_TRAMPOLIM = path.join(RAIZ, "dados", "status-trampolim.json");
 const args = process.argv.slice(2);
 const SIMULAR = args.includes("--simular");
 const SEM_VAGAS = args.includes("--sem-vagas");
@@ -348,6 +349,31 @@ function relatorio(r){
   return L.join("\n") + "\n";
 }
 
+/* Resumo do Trampolim desta semana para o relatório dos robôs (dados/status-trampolim.json): quantos TÍTULOS o Trampolim trouxe (estado + municípios),
+   quantos o filtro de perfil aprovou e quantos são novos desde a execução anterior. Guarda a lista de títulos para comparar na próxima.
+   O Trampolim é consultado ao vivo, sem robô próprio; é este histórico que "lê" a API toda semana. */
+function gravarStatusTrampolim(tramp){
+  if(SIMULAR || !tramp || !tramp.vistos || !tramp.vistos.size) return null;
+  let anterior = null;
+  try{ anterior = JSON.parse(fs.readFileSync(ARQ_STATUS_TRAMPOLIM, "utf8")); }catch(_){}
+  const titulos = [...tramp.vistos.keys()].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  const aprovados = new Set([...tramp.vistos.entries()].filter(([, d]) => d.d === "manter").map(([n]) => n));
+  const antes = anterior && Array.isArray(anterior.titulos) ? new Set(anterior.titulos) : null;
+  const novos = antes ? titulos.filter(t => !antes.has(t)) : null;
+  const status = {
+    atualizado: HOJE,
+    situacao: tramp.falhas ? "parcial" : "ok",
+    falhas: tramp.falhas || 0,
+    lidos: titulos.length,
+    aprovados: aprovados.size,
+    novosLidos: novos ? novos.length : null,
+    novosAprovados: novos ? novos.filter(t => aprovados.has(t)).length : null,
+    titulos
+  };
+  fs.writeFileSync(ARQ_STATUS_TRAMPOLIM, JSON.stringify(status) + "\n", "utf8");
+  return status;
+}
+
 /* aplica o retrato de hoje a um histórico e devolve o resumo */
 function aplicar(arq, campo, linhas, acrescentarFn, explicacao, ordenar, podar){
   const hist = lerHistorico(arq, campo);
@@ -376,6 +402,8 @@ async function main(){
   console.log(`  ${rc.linhas.length} linhas · ${Object.entries(rc.fontes).map(([f, n]) => f + " " + n).join(" · ")}`);
   if(rc.linhas.length < 50) throw new Error(`o retrato dos cursos veio com só ${rc.linhas.length} linhas: provável falha das fontes; nada foi alterado`);
   const cursos = aplicar(ARQ_CURSOS, "cursos", rc.linhas, acrescentarCursos, EXPL_CURSOS, ordemCursos, 0);
+  const stTramp = gravarStatusTrampolim(rc.tramp);
+  if(stTramp) console.log(`  Trampolim: ${stTramp.lidos} títulos lidos, ${stTramp.aprovados} aprovados pelo filtro` + (stTramp.novosLidos == null ? " (primeiro registro: sem comparação)" : `, ${stTramp.novosLidos} novos lidos, ${stTramp.novosAprovados} novos aprovados`));
   console.log(`  cursos: ${cursos.total} no histórico, ${cursos.novos.length} novos, ${cursos.sairam.length} saíram (${kb(cursos.tamanho)})`);
 
   const cob = cobertura(p, rc.linhas, nomeArea);
@@ -399,7 +427,7 @@ async function main(){
   if(ARQ_RELATORIO) fs.writeFileSync(ARQ_RELATORIO, rel, "utf8");
   if(process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT,
     `novos=${cursos.novos.length}\nsairam=${cursos.sairam.length}\ntotal=${cursos.total}\nvagas_novas=${vagas ? vagas.novos.length : 0}\n`);
-  console.log(SIMULAR ? "Simulação: nada gravado." : "Gravado: dados/historico-cursos.json, dados/historico-vagas.json, dados/cobertura.json");
+  console.log(SIMULAR ? "Simulação: nada gravado." : "Gravado: dados/historico-cursos.json, dados/historico-vagas.json, dados/cobertura.json, dados/status-trampolim.json");
 }
 
 main().catch(e => { console.error("ERRO:", e.message); process.exit(1); });

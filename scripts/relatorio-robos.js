@@ -105,17 +105,22 @@ function montar(robos){
     ["mundi", "Mundi · IFSul", "página mundi.ifsul.edu.br"], ["bradesco", "Fundação Bradesco", "site ev.org.br"], ["evg", "Escola Virtual de Governo", "exportação oficial (CSV) do catálogo da EVG"]];
   const linhasOrigem = ROB.map(([k, nome, como]) => {
     const f = porNome[k];
-    if(!f) return { nome, como, robo: true, sit: "sem registro da última execução", lidos: "–", aprov: "–", novos: "–" };
-    if(f.status !== "ok") return { nome, como, robo: true, sit: f.status === "falhou" ? "FALHOU: " + (f.motivo || "") : "não coletada (vale a versão anterior)", lidos: "–", aprov: fmt(f.visiveis), novos: "–", ruim: true };
-    return { nome, como, robo: true, sit: "ok", lidos: fmt(f.lidos), aprov: fmt(f.visiveis), novos: `${fmt(f.novosLidos)} lidos → ${fmt(f.novosAprovados)} aprovados` };
+    if(!f) return { nome, rotulo: "robô · " + como, sit: "sem registro da última execução", lidos: "–", aprov: "–", novosL: "–", novosA: "–" };
+    if(f.status !== "ok") return { nome, rotulo: "robô · " + como, sit: f.status === "falhou" ? "FALHOU: " + (f.motivo || "") : "não coletada (vale a versão anterior)", lidos: "–", aprov: fmt(f.visiveis), novosL: "–", novosA: "–", ruim: true };
+    return { nome, rotulo: "robô · " + como, sit: "ok", lidos: fmt(f.lidos), aprov: fmt(f.visiveis), novosL: fmt(f.novosLidos), novosA: fmt(f.novosAprovados) };
   });
+  /* Trampolim: sem robô próprio (a API é consultada ao vivo); quem lê a API toda semana é o histórico, que grava dados/status-trampolim.json (em títulos de curso) */
+  const stT = ler("dados/status-trampolim.json");
+  linhasOrigem.push(!stT
+    ? { nome: "Trampolim SP", rotulo: "API ao vivo, lida toda semana pelo histórico", sit: "sem registro ainda (entra no próximo histórico)", lidos: "–", aprov: "–", novosL: "–", novosA: "–", ruim: true }
+    : { nome: "Trampolim SP", rotulo: "API ao vivo, lida toda semana pelo histórico", sit: stT.situacao === "ok" ? "ok" : `parcial (${stT.falhas} consulta(s) falharam)`, lidos: fmt(stT.lidos), aprov: fmt(stT.aprovados),
+        novosL: stT.novosLidos == null ? "–" : fmt(stT.novosLidos), novosA: stT.novosAprovados == null ? "–" : fmt(stT.novosAprovados), ruim: stT.situacao !== "ok" });
   /* cursos presenciais do Senai e do Senac: vêm de dados/unidades.js (mapa), não dos catálogos online */
   let unid = [];
   try{ unid = new Function(fs.readFileSync(path.join(RAIZ, "dados", "unidades.js"), "utf8") + "\nreturn UNIDADES;")(); }catch(_){}
   const resumoUnid = inst => { const u = unid.filter(x => x.inst === inst); return { unidades: u.length, cursos: u.reduce((s, x) => s + (x.cursos || []).length, 0) }; };
   const senai = resumoUnid("Senai"), senac = resumoUnid("Senac");
   const OUTRAS = [
-    ["Trampolim SP", "consulta ao vivo à API do Trampolim (sem robô); passa pelo filtro de perfil do programa"],
     ["Sebrae SP", "consulta ao vivo à loja do Sebrae (sem robô); só cursos gratuitos"],
     ["Senai", `robô do mapa no GitHub (domingo): ${senai.unidades} unidades, ${senai.cursos} cursos presenciais gratuitos no mapa`],
     ["Senac", `coleta feita no computador da equipe, todo domingo às 8h (o site do Senac bloqueia o GitHub): ${senac.unidades} unidades, ${senac.cursos} cursos com bolsa no mapa`],
@@ -123,17 +128,17 @@ function montar(robos){
   ];
   if(unid.length && !senac.cursos) lacunas.push("Senac: nenhum curso do Senac está no portal (só as unidades). A coleta de cursos com bolsa do Senac roda no computador da equipe e precisa publicar neste repositório.");
   const dataSt = st ? dataBR(st.atualizado) : "?";
-  const htmlOrigem = `<h2>De onde vêm os cursos <small>· robôs de catálogo, última execução em ${esc(dataSt)}</small></h2>` +
-    `<p style="color:#5C5B5F">"Lidos" = cursos que o robô encontrou no site de origem. "Aprovados" = os que o filtro de público deixou aparecer no portal. Os "novos" são os que apareceram desde a execução anterior.</p>` +
-    `<table><tr><th>Fonte</th><th>Como chega</th><th>Lidos</th><th>Aprovados</th><th>Novos</th><th>Situação</th></tr>` +
-    linhasOrigem.map(l => `<tr><td>${esc(l.nome)}</td><td>robô · ${esc(l.como)}</td><td>${l.lidos}</td><td><b>${l.aprov}</b></td><td>${esc(l.novos)}</td><td${l.ruim ? ' class="lac"' : ""}>${esc(l.sit)}</td></tr>`).join("") +
-    OUTRAS.map(([n, como]) => `<tr><td>${esc(n)}</td><td colspan="5">${esc(como)}</td></tr>`).join("") + "</table>";
-  const txtOrigem = `De onde vêm os cursos (robôs de catálogo, última execução em ${dataSt})\n` +
-    linhasOrigem.map(l => `  ${l.nome} [robô: ${l.como}]: ${l.lidos} lidos, ${l.aprov} aprovados, novos ${l.novos}, ${l.sit}`).join("\n") + "\n" +
+  const htmlOrigem = `<h2>De onde vêm os cursos <small>· última execução dos robôs de catálogo em ${esc(dataSt)}</small></h2>` +
+    `<p style="color:#5C5B5F"><b>Lidos</b> e <b>Aprovados</b> são o total de agora: o que a fonte tem e o que passou no filtro de público e aparece no portal. <b>Novos lidos</b> e <b>Novos aprovados</b> são só o que mudou desde a execução anterior. Por exemplo, 80 aprovados e 0 novos aprovados quer dizer que os 80 já estavam no portal e nada novo chegou. No Trampolim a contagem é de títulos de curso (o mesmo curso em várias cidades conta uma vez).</p>` +
+    `<table><tr><th>Fonte</th><th>Como chega</th><th>Lidos</th><th>Aprovados</th><th>Novos lidos</th><th>Novos aprovados</th><th>Situação</th></tr>` +
+    linhasOrigem.map(l => `<tr><td>${esc(l.nome)}</td><td>${esc(l.rotulo)}</td><td>${l.lidos}</td><td><b>${l.aprov}</b></td><td>${l.novosL}</td><td>${l.novosA}</td><td${l.ruim ? ' class="lac"' : ""}>${esc(l.sit)}</td></tr>`).join("") +
+    OUTRAS.map(([n, como]) => `<tr><td>${esc(n)}</td><td colspan="6">${esc(como)}</td></tr>`).join("") + "</table>";
+  const txtOrigem = `De onde vêm os cursos (última execução dos robôs de catálogo em ${dataSt})\n` +
+    linhasOrigem.map(l => `  ${l.nome} [${l.rotulo}]: ${l.lidos} lidos, ${l.aprov} aprovados, ${l.novosL} novos lidos, ${l.novosA} novos aprovados, ${l.sit}`).join("\n") + "\n" +
     OUTRAS.map(([n, como]) => `  ${n}: ${como}`).join("\n") + "\n";
   if(!st) lacunas.push("Sem registro da última execução do robô de catálogos (dados/status-catalogos.json).");
   else linhasOrigem.filter(l => l.ruim).forEach(l => lacunas.push(`${l.nome}: ${l.sit}`));
-  lacunas.push("Trampolim SP e Sebrae SP são consultados ao vivo: não há registro de quantos cursos foram lidos e quantos o filtro aprovou, só o retrato semanal do que aparece no portal.");
+  lacunas.push("Sebrae SP é consultado ao vivo e ainda não tem registro de quantos cursos foram lidos e quantos o filtro aprovou: só o retrato semanal do que aparece no portal.");
 
   /* robôs: rodou? deu certo? Verde = rodou e está em dia; laranja = falhou, atrasado ou sem resultado. */
   const quandoBR = ms => { const d = new Date(ms - 3 * 3600 * 1000).toISOString(); return `${d.slice(8, 10)}/${d.slice(5, 7)} às ${d.slice(11, 13)}h${d.slice(14, 16)}`; };
