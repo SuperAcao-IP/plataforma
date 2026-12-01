@@ -175,10 +175,10 @@
     var ult = hist.semanas.length - 1;
     return (hist[campo] || []).filter(function(c){ return c.p && c.p.indexOf(ult) >= 0; });
   }
-  function porSemana(hist, campo){
+  function porSemana(hist, campo, filtro){
     if(!hist) return [];
     var n = hist.semanas.map(function(){ return 0; });
-    (hist[campo] || []).forEach(function(c){ (c.p || []).forEach(function(i){ n[i]++; }); });
+    (hist[campo] || []).forEach(function(c){ if(filtro && !filtro(c)) return; (c.p || []).forEach(function(i){ n[i]++; }); });
     return hist.semanas.map(function(s, i){ return { x: s, y: n[i] }; });
   }
   function ultimaBusca(mun){
@@ -208,14 +208,15 @@
     var semBusca = MUNICIPIOS.filter(function(m){ return !buscasCidade[m]; });
     var tot = function(ev){ var r = (j && j.resumo || []).filter(function(x){ return x.ev === ev; })[0]; return r ? r.total : 0; };
     var ses = function(ev){ var r = (j && j.resumo || []).filter(function(x){ return x.ev === ev; })[0]; return r ? r.sessoes : 0; };
-    var cliquesPrep = (j && j.cursos || []).filter(function(c){ return c.fonte === 'preparacao'; }).reduce(function(s, c){ return s + (c.cliques || 0); }, 0);
+    var U = window.PainelMetricas.uso(j || {});   // definições únicas (js/metricas-painel.js): as mesmas do Copiar resumo
+    var cliquesPrep = U.preparacao;
     /* com um bloco escolhido: se o servidor já filtra por cidades (j.filtro_cidades), os cliques saem das listas filtradas;
        senão os totais de cliques e visitas são do portal todo e a tela avisa */
     var comBloco = !!(window.PainelBloco && PainelBloco.municipios());
     var servidorFiltra = !!(j && j.filtro_cidades === true);
     var somaLista = function(l, semPrep){ return (l || []).reduce(function(s, c){ return s + ((semPrep && c.fonte === 'preparacao') ? 0 : (c.cliques || 0)); }, 0); };
-    var cliquesCursos = (comBloco && servidorFiltra) ? somaLista(j.cursos, true) : Math.max(0, tot('clique_curso') - cliquesPrep);
-    var cliquesVagasTot = (comBloco && servidorFiltra) ? somaLista(j.vagas, false) : tot('clique_vaga');
+    var cliquesCursos = U.cliquesCursos;
+    var cliquesVagasTot = U.cliquesVagas;
     var portalTodo = (comBloco && !servidorFiltra) ? ' · portal todo' : '';
     var seloUso = comBloco;   // com bloco escolhido, os indicadores de uso (portal inteiro) levam o selo
     var cursosNoAr = presentes(estado.cursos, 'cursos'), vagasNoAr = presentes(estado.vagas, 'vagas');
@@ -227,25 +228,25 @@
     $('vgPeriodo').textContent = (j ? 'Uso dos últimos ' + dias + ' dias' : 'Uso do portal ainda carregando (ou indisponível: veja a aba Uso do portal)') +
       (estado.cursos ? ' · cursos e vagas do retrato de ' + dataBR(estado.cursos.atualizado) : '') + (window.PainelBloco && PainelBloco.nome() ? ' · ' + PainelBloco.nome() : '');
     $('vgKpis').innerHTML =
-      kpi('Visitas ao portal', j ? fmt(ses('visitou')) : '–', 'sessões; a mesma pessoa pode voltar', '', seloUso) +
+      kpi('Visitas ao portal', j ? fmt(U.visitas) : '–', 'sessões; a mesma pessoa pode voltar', '', seloUso) +
       kpi(comBloco ? 'Municípios do bloco que consultaram' : 'Municípios que consultaram', j ? fmt(alcancados.length) + ' <small>de ' + MUNICIPIOS.length + '</small>' : '–', 'consultaram o portal no período' + (comBloco ? ' · ' + PainelBloco.nome() : '')) +
       kpi('Cliques em cursos e vagas', j ? fmt(cliquesCursos + cliquesVagasTot) : '–', j ? fmt(cliquesCursos) + ' em cursos · ' + fmt(cliquesVagasTot) + ' em vagas' : 'encaminhamentos gerados', '', seloUso && !servidorFiltra) +
-      kpi('Preparação para o trabalho', j ? fmt((comBloco && servidorFiltra) ? somaLista((j.cursos || []).filter(function(c){ return c.fonte === 'preparacao'; }), false) : cliquesPrep) : '–', j ? 'cliques nos 4 passos' : '', '', seloUso && !servidorFiltra) +
+      kpi('Preparação para o trabalho', j ? fmt(cliquesPrep) : '–', j ? 'cliques nos 4 passos' + (U.preparacaoExata ? '' : ' · mínimo: só os itens mais clicados') : '', '', seloUso && !servidorFiltra) +
       kpi('Cursos no portal', estado.cursos ? fmt(cursosEscopo.length) : '–', estado.cursos ? 'no retrato de ' + dataBR(estado.cursos.atualizado) + (comBloco ? ' · ' + PainelBloco.nome() + ', inclui ' + fmt(onlineEscopo) + ' online (comuns a todos os blocos)' : '') : 'histórico não carregou') +
       kpi('Vagas no portal', estado.vagas ? fmt(vagasEscopo.length) : '–', estado.vagas ? 'no retrato de ' + dataBR(estado.vagas.atualizado) + (comBloco ? ' · ' + PainelBloco.nome() : '') : 'o histórico de vagas começa no próximo retrato') +
       kpi('Municípios sem curso presencial', estado.cobertura ? fmt(semPresencial.length) : '–', estado.cobertura ? 'em nenhuma área, na própria cidade' : '') +
       kpi('Semanas de histórico', estado.cursos ? fmt(estado.cursos.semanas.length) : '–', estado.cursos ? 'desde ' + dataBR(estado.cursos.semanas[0]) : '');
 
-    /* municípios sem busca */
+    /* municípios sem consulta */
     $('vgSemBusca').innerHTML = !j ? '<p class="vazio">Carregando o uso do período…</p>' : !semBusca.length
-      ? '<p class="vazio">Todos os ' + MUNICIPIOS.length + ' municípios do programa foram pesquisados nos últimos ' + dias + ' dias.</p>'
-      : '<p class="sub" style="margin:0 0 10px">' + semBusca.length + ' de ' + MUNICIPIOS.length + ' municípios do programa não tiveram nenhuma busca nos últimos ' + dias + ' dias' +
-        (estado.semanal ? ' (entre parênteses, a última semana em que alguém buscou):' : ':') + '</p><div class="vg-chips">' +
+      ? '<p class="vazio">Todos os ' + MUNICIPIOS.length + ' municípios do programa foram consultados nos últimos ' + dias + ' dias.</p>'
+      : '<p class="sub" style="margin:0 0 10px">' + semBusca.length + ' de ' + MUNICIPIOS.length + ' municípios do programa não foram consultados nenhuma vez nos últimos ' + dias + ' dias' +
+        (estado.semanal ? ' (entre parênteses, a última semana em que alguém os consultou):' : ':') + '</p><div class="vg-chips">' +
         semBusca.map(function(m){ var u = ultimaBusca(m); return '<span class="vg-chip">' + esc(m) + (estado.semanal ? ' <small>(' + (u ? dataBR(u) : 'nunca') + ')</small>' : '') + '</span>'; }).join('') + '</div>';
 
     /* barras */
     var topCidades = Object.keys(buscasCidade).filter(function(c){ return MUNICIPIOS.indexOf(c) !== -1; }).map(function(c){ return { rotulo: c, valor: buscasCidade[c] }; }).sort(function(a, b){ return b.valor - a.valor; }).slice(0, 15);
-    $('vgCidades').innerHTML = barras(topCidades, { unidade: 'buscas', vazio: 'Nenhuma busca no período.' });
+    $('vgCidades').innerHTML = barras(topCidades, { unidade: 'consultas', vazio: 'Nenhuma consulta a municípios no período.' });
     var porOrigem = function(lista, nomes, semPrep){
       var m = {};
       (lista || []).forEach(function(c){ if(semPrep && c.fonte === 'preparacao') return; var f = (nomes === FONTES_CURSO ? origemCurso(c.item, c.fonte) : (nomes[c.fonte] || c.fonte || 'Sem origem')); m[f] = (m[f] || 0) + (c.cliques || 0); });
@@ -259,17 +260,24 @@
 
     /* linhas do tempo */
     var sem = estado.semanal && estado.semanal.semanas || [];
-    var serie = function(f){ return sem.map(function(s){ return { x: s.fim, y: f(s), aproximado: s.aproximado }; }); };
-    var ev = function(s, e){ return (s.eventos || {})[e] || 0; };
+    /* aproximado só vale para as SESSÕES das semanas reconstruídas; eventos e cliques dessas semanas são totais exatos */
+    var serie = function(f, comAprox){ return sem.map(function(s){ return { x: s.fim, y: f(window.PainelMetricas.semana(s)), aproximado: !!(comAprox && s.aproximado) }; }); };
     var vazioUso = estado.semanal === null ? 'A linha do tempo do uso começa quando o Secret PAINEL_CHAVE for cadastrado no GitHub (veja o README).' : undefined;
-    $('vgTempoSessoes').innerHTML = linha(serie(function(s){ return s.sessoes; }), { unidade: 'sessões', titulo: 'Sessões por semana', vazio: vazioUso });
-    $('vgTempoBuscas').innerHTML = linha(serie(function(s){ return ev(s, 'viu_resultados') + ev(s, 'busca_sem_resultado'); }), { unidade: 'buscas', titulo: 'Buscas por semana', vazio: vazioUso });
-    var prepSem = function(s){ return (s.cursos || []).filter(function(c){ return c.fonte === 'preparacao'; }).reduce(function(n, c){ return n + (c.cliques || 0); }, 0); };
-    $('vgTempoCliquesCursos').innerHTML = linha(serie(function(s){ return Math.max(0, ev(s, 'clique_curso') - prepSem(s)); }), { unidade: 'cliques em cursos', titulo: 'Cliques em cursos por semana', vazio: vazioUso });
-    $('vgTempoCliquesVagas').innerHTML = linha(serie(function(s){ return ev(s, 'clique_vaga'); }), { unidade: 'cliques em vagas', titulo: 'Cliques em vagas por semana', vazio: vazioUso });
-    $('vgTempoCursos').innerHTML = linha(porSemana(estado.cursos, 'cursos'), { unidade: 'cursos', titulo: 'Cursos no portal por semana' });
-    $('vgTempoVagas').innerHTML = linha(porSemana(estado.vagas, 'vagas'), { unidade: 'vagas', titulo: 'Vagas no portal por semana', vazio: 'O histórico de vagas começou agora: a linha aparece a partir da segunda semana.' });
-    $('vgNotaAprox').classList.toggle('oculto', !sem.some(function(s){ return s.aproximado; }));
+    $('vgTempoSessoes').innerHTML = linha(serie(function(m){ return m.sessoes; }, true), { unidade: 'sessões', titulo: 'Sessões por semana', vazio: vazioUso });
+    $('vgTempoBuscas').innerHTML = linha(serie(function(m){ return m.resultadosVisualizados; }), { unidade: 'resultados visualizados', titulo: 'Resultados visualizados por semana', vazio: vazioUso });
+    $('vgTempoCliquesCursos').innerHTML = linha(serie(function(m){ return m.cliquesCursos; }), { unidade: 'cliques em cursos', titulo: 'Cliques em cursos por semana', vazio: vazioUso });
+    $('vgTempoCliquesVagas').innerHTML = linha(serie(function(m){ return m.cliquesVagas; }), { unidade: 'cliques em vagas', titulo: 'Cliques em vagas por semana', vazio: vazioUso });
+    $('vgTempoCursos').innerHTML = linha(porSemana(estado.cursos, 'cursos', noBlocoCurso), { unidade: 'cursos', titulo: 'Cursos no portal por semana' });
+    $('vgTempoVagas').innerHTML = linha(porSemana(estado.vagas, 'vagas', noBlocoVaga), { unidade: 'vagas', titulo: 'Vagas no portal por semana', vazio: 'O histórico de vagas começou agora: a linha aparece a partir da segunda semana.' });
+    /* abrangência de cada gráfico, escrita na tela */
+    var nSem = sem.length, aprox = sem.filter(function(s){ return s.aproximado; }).length;
+    var subUso = $('vgUsoSemSub');
+    if(subUso) subUso.textContent = nSem ? 'Cada ponto é uma semana (as últimas ' + nSem + ', até ' + dataBR(sem[nSem - 1].fim) + '). ' + SELO_GERAL + '; estes gráficos não mudam com o período nem com o bloco escolhidos. ' +
+      'Resultados e cliques são totais exatos de cada semana. ' + (aprox ? 'Só as sessões de ' + aprox + ' semanas foram reconstruídas e são aproximadas (pontos vazados no gráfico de sessões).' : 'Nenhuma semana é aproximada.') : '';
+    var nomeBlC = (window.PainelBloco && PainelBloco.nome()) ? ' · ' + PainelBloco.nome() + ' (inclui os online)' : '';
+    var nomeBlV = (window.PainelBloco && PainelBloco.nome()) ? ' · ' + PainelBloco.nome() : '';
+    var sc = $('vgTempoCursosSub'); if(sc) sc.textContent = 'Todos os cursos, de todas as origens, em cada retrato semanal (acumulado desde ' + (estado.cursos ? dataBR(estado.cursos.semanas[0]) : '') + ')' + nomeBlC + '.';
+    var sv = $('vgTempoVagasSub'); if(sv) sv.textContent = 'Trampolim SP, planilha da equipe e robô de vagas, em cada retrato semanal' + nomeBlV + '.';
 
     desenharBlocos(buscasCidade, cursosNoAr, vagasNoAr);
     desenharTabelaMunicipios(cursosNoAr, vagasNoAr, buscasCidade);
@@ -298,7 +306,7 @@
     var m = estado.munFiltro;
     if(!m){
       $('vgTabelaMun').innerHTML = '<thead><tr><th>Município</th><th class="direita">Cursos presenciais</th><th class="direita">Cursos online</th><th class="direita">Vagas</th>' +
-        '<th class="direita">Buscas (' + estado.dias + ' dias)</th></tr></thead><tbody>' +
+        '<th class="direita">Consultas (' + estado.dias + ' dias)</th></tr></thead><tbody>' +
         linhasMun.map(function(l){
           return '<tr><td>' + esc(l.m) + '</td><td class="direita num">' + fmt(l.pres) + '</td><td class="direita num">' + fmt(l.onl) + '</td><td class="direita num">' + (estado.vagas ? fmt(l.vag) : '–') + '</td>' +
             '<td class="direita num">' + (estado.uso ? fmt(l.buscas) : '–') + '</td></tr>';
@@ -335,7 +343,7 @@
         vag: vagasNoAr.filter(function(v){ return noBloco(v, ms); }).length,
         sem: nA ? ms.filter(function(m){ var linha = estado.cobertura.municipios[m] || {}; return estado.cobertura.areas.every(function(ar){ return !(linha[ar] && linha[ar][0]); }); }).length : null };
     });
-    t.innerHTML = '<thead><tr><th>Bloco</th><th class="direita">Municípios</th><th class="direita">Com busca (' + estado.dias + ' dias)</th><th class="direita">Buscas</th>' +
+    t.innerHTML = '<thead><tr><th>Bloco</th><th class="direita">Municípios</th><th class="direita">Com consulta (' + estado.dias + ' dias)</th><th class="direita">Consultas</th>' +
       '<th class="direita">Cursos presenciais</th><th class="direita">Vagas</th><th class="direita">Sem curso presencial</th></tr></thead><tbody>' +
       linhas.map(function(l){
         return '<tr><td>' + esc(l.nome) + '</td><td class="direita num">' + fmt(l.n) + '</td><td class="direita num">' + (estado.uso ? fmt(l.alc) + ' <small>de ' + fmt(l.n) + '</small>' : '–') + '</td>' +
@@ -368,7 +376,7 @@
       var raio = b ? 6 + Math.sqrt(b / max) * 16 : 6;
       L.circleMarker([CENTROS_MUNICIPIOS[m].lat, CENTROS_MUNICIPIOS[m].lon], {
         radius: raio, weight: semNenhum ? 3 : 2, color: semNenhum ? AMBAR : '#ffffff', fillColor: b ? COR : CINZA, fillOpacity: b ? 0.75 : 0.9
-      }).bindTooltip('<b>' + esc(m) + '</b><br>' + (estado.uso ? fmt(b) + ' buscas em ' + estado.dias + ' dias' : '') +
+      }).bindTooltip('<b>' + esc(m) + '</b><br>' + (estado.uso ? fmt(b) + ' consultas em ' + estado.dias + ' dias' : '') +
         (semNenhum ? '<br>nenhum curso presencial na cidade' : ''), { direction: 'top' }).addTo(estado.camada);
     });
     setTimeout(function(){ estado.mapa.invalidateSize(); }, 50);
@@ -448,8 +456,8 @@
         baixarCSV('superacao-' + norm(estado.munFiltro).replace(/[^a-z0-9]+/g, '-'), ['Area;Cursos presenciais;Cursos online;Vagas'].concat(linhasArea.map(function(l){ return [l.a, l.pres, l.onl, l.vag].map(campo).join(';'); })), estado.munFiltro + ' · cursos e vagas do último retrato');
         return;
       }
-      baixarCSV('superacao-municipios', ['Municipio;Cursos presenciais;Cursos online;Vagas;Buscas no periodo']
-        .concat(linhasMun.map(function(l){ return [l.m, l.pres, l.onl, l.vag, l.buscas].map(campo).join(';'); })), 'cursos e vagas do último retrato; buscas dos últimos ' + estado.dias + ' dias');
+      baixarCSV('superacao-municipios', ['Municipio;Cursos presenciais;Cursos online;Vagas;Consultas no periodo']
+        .concat(linhasMun.map(function(l){ return [l.m, l.pres, l.onl, l.vag, l.buscas].map(campo).join(';'); })), 'cursos e vagas do último retrato; consultas a municípios dos últimos ' + estado.dias + ' dias');
     });
     var fm = $('vgFiltroMun'); if(fm) fm.addEventListener('change', function(){ estado.munFiltro = fm.value; desenhar(); });
     var c1 = $('cobCsvMatriz'); if(c1) c1.addEventListener('click', function(){ csvCobertura(false); });
@@ -463,7 +471,7 @@
     var buscados = {}; (j.cidades || []).forEach(function(c){ buscados[c.cidade] = 1; });
     var sem = MUNICIPIOS.filter(function(m){ return !buscados[m]; });
     var out = [];
-    out.push(sem.length ? 'Municípios sem nenhuma busca no período (' + sem.length + '): ' + sem.join(', ') + '.' : 'Todos os municípios do programa foram pesquisados no período.');
+    out.push(sem.length ? 'Municípios sem nenhuma consulta no período (' + sem.length + '): ' + sem.join(', ') + '.' : 'Todos os municípios do programa foram consultados no período.');
     var nomeB = (window.PainelBloco && PainelBloco.nome()) ? ' · ' + PainelBloco.nome() : '';
     if(estado.cursos) out.push('Cursos no portal (retrato de ' + dataBR(estado.cursos.atualizado) + nomeB + '): ' + fmt(presentes(estado.cursos, 'cursos').filter(noBlocoCurso).length) + '.');
     if(estado.vagas) out.push('Vagas no portal (retrato de ' + dataBR(estado.vagas.atualizado) + nomeB + '): ' + fmt(presentes(estado.vagas, 'vagas').filter(noBlocoVaga).length) + '.');

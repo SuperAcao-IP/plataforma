@@ -371,21 +371,21 @@ window.addEventListener('load', function(){ window.__mostrarErros(); });
     </div>
 
     <div class="cartao fundo" style="margin-top:14px">
-      <h2 class="h-cartao">Municípios sem nenhuma busca</h2>
+      <h2 class="h-cartao">Municípios sem nenhuma consulta</h2>
       <div id="vgSemBusca"></div>
     </div>
 
     <div class="cartao fundo" style="margin-top:14px">
       <h2 class="h-cartao">Mapa dos municípios do programa</h2>
       <p class="sub">Passe o mouse para ver os números de cada cidade.</p>
-      <div id="vgMapa" role="img" aria-label="Mapa dos municípios do programa com o número de buscas"></div>
-      <p class="vg-legenda"><span><i style="background:#0C63AA"></i>buscas no período (tamanho = quantidade)</span>
-        <span><i style="background:#B7C0CB"></i>nenhuma busca</span>
+      <div id="vgMapa" role="img" aria-label="Mapa dos municípios do programa com o número de consultas"></div>
+      <p class="vg-legenda"><span><i style="background:#0C63AA"></i>consultas ao município no período (tamanho = quantidade)</span>
+        <span><i style="background:#B7C0CB"></i>nenhuma consulta</span>
         <span><i style="background:#fff;border:3px solid #C26A0B;width:8px;height:8px"></i>nenhum curso presencial na cidade</span></p>
     </div>
 
     <div class="vg-grade">
-      <div class="cartao fundo"><h2 class="h-cartao">Buscas por município</h2><p class="sub">Os 15 que mais buscaram no período.</p><div id="vgCidades"></div></div>
+      <div class="cartao fundo"><h2 class="h-cartao">Municípios mais consultados</h2><p class="sub">Os 15 com mais consultas no período: cada vez que alguém escolhe o município no portal.</p><div id="vgCidades"></div></div>
       <div class="cartao fundo"><h2 class="h-cartao">Cliques por origem</h2><p class="sub">De onde vieram os cursos e as vagas abertos no período.<span id="vgOrigemNota"></span></p>
         <h3 class="subtit" style="margin-top:6px">Cursos</h3><div id="vgFontesCursos"></div>
         <h3 class="subtit" style="margin-top:6px">Vagas</h3><div id="vgFontesVagas"></div>
@@ -394,10 +394,10 @@ window.addEventListener('load', function(){ window.__mostrarErros(); });
 
     <div class="cartao fundo" style="margin-top:14px">
       <h2 class="h-cartao">Uso por semana</h2>
-      <p class="sub">Cada ponto é uma semana. <span id="vgNotaAprox" class="oculto">Pontos vazados são semanas reconstruídas (aproximadas).</span></p>
+      <p class="sub" id="vgUsoSemSub">Cada ponto é uma semana.</p>
       <div class="vg-grade dois" style="margin-top:0">
-        <div><h3 class="subtit">Sessões</h3><div id="vgTempoSessoes"></div></div>
-        <div><h3 class="subtit">Buscas</h3><div id="vgTempoBuscas"></div></div>
+        <div><h3 class="subtit">Sessões (aproximadas nas semanas reconstruídas)</h3><div id="vgTempoSessoes"></div></div>
+        <div><h3 class="subtit">Resultados visualizados</h3><div id="vgTempoBuscas"></div></div>
       </div>
       <div class="vg-grade dois" style="margin-top:6px">
         <div><h3 class="subtit">Cliques em cursos</h3><div id="vgTempoCliquesCursos"></div></div>
@@ -406,8 +406,8 @@ window.addEventListener('load', function(){ window.__mostrarErros(); });
     </div>
 
     <div class="vg-grade">
-      <div class="cartao fundo"><h2 class="h-cartao">Cursos no portal por semana</h2><p class="sub">Todos os cursos, de todas as origens, em cada retrato semanal.</p><div id="vgTempoCursos"></div></div>
-      <div class="cartao fundo"><h2 class="h-cartao">Vagas no portal por semana</h2><p class="sub">Trampolim SP, planilha da equipe e robô de vagas.</p><div id="vgTempoVagas"></div></div>
+      <div class="cartao fundo"><h2 class="h-cartao">Cursos no portal por semana</h2><p class="sub" id="vgTempoCursosSub">Todos os cursos, de todas as origens, em cada retrato semanal.</p><div id="vgTempoCursos"></div></div>
+      <div class="cartao fundo"><h2 class="h-cartao">Vagas no portal por semana</h2><p class="sub" id="vgTempoVagasSub">Trampolim SP, planilha da equipe e robô de vagas.</p><div id="vgTempoVagas"></div></div>
     </div>
 
     <div class="cartao fundo" style="margin-top:14px">
@@ -438,10 +438,10 @@ window.addEventListener('load', function(){ window.__mostrarErros(); });
 
     <div class="colunas">
       <div class="cartao">
-        <h2 class="h-cartao">Cidades que mais buscaram</h2>
+        <h2 class="h-cartao">Municípios mais consultados</h2>
         <p class="sub" id="subCidadesUso">Município escolhido pelo visitante.</p>
         <div class="rolagem"><table class="simples">
-          <thead><tr><th>Município</th><th class="direita">Buscas</th></tr></thead>
+          <thead><tr><th>Município</th><th class="direita">Consultas</th></tr></thead>
           <tbody id="tb-cidades"></tbody>
         </table></div>
       </div>
@@ -735,6 +735,7 @@ window.addEventListener('load', function(){ window.__mostrarErros(); });
 <script src="js/blocos-painel.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="js/historico-painel.js"></script>
+<script src="js/metricas-painel.js"></script>
 <script src="js/visao-geral.js"></script>
 <script src="js/acessos-painel.js"></script>
 
@@ -823,9 +824,9 @@ window.addEventListener('load', function(){ window.__mostrarErros(); });
 
   var ROTULOS = {
     visitou:'Abriram o portal',
-    selecionou_municipio:'Escolheram a cidade',
+    selecionou_municipio:'Municípios consultados (escolheram a cidade)',
     selecionou_area:'Escolheram uma área',
-    viu_resultados:'Viram cursos e vagas',
+    viu_resultados:'Resultados visualizados (viram cursos e vagas)',
     busca_sem_resultado:'Não encontraram nada',
     clique_curso:'Clicaram em um curso',
     clique_vaga:'Clicaram em uma vaga',
@@ -931,12 +932,11 @@ window.addEventListener('load', function(){ window.__mostrarErros(); });
   }
 
   function desenharUso(j){
-    $('k-sessoes').textContent = fmt(sessoes(j, 'visitou'));
-    $('k-cidades').textContent = fmt((j.cidades || []).length);
-    var cliquesPrep = (j.cursos || []).filter(function(c){ return c.fonte === 'preparacao'; })
-      .reduce(function(s, c){ return s + (c.cliques || 0); }, 0);
-    $('k-cliques').textContent = fmt(Math.max(0, total(j, 'clique_curso') - cliquesPrep) + total(j, 'clique_vaga'));
-    $('k-pins').textContent = fmt(['clique_pin_vaga', 'clique_pin_escola', 'clique_pin_servico', 'clique_pin_computador'].reduce(function(s, e){ return s + total(j, e); }, 0));
+    var UM = window.PainelMetricas.uso(j);   // definições únicas (js/metricas-painel.js): as mesmas da Visão geral e do Copiar resumo
+    $('k-sessoes').textContent = fmt(UM.visitas);
+    $('k-cidades').textContent = fmt(UM.municipiosDiferentes);
+    $('k-cliques').textContent = fmt(UM.cliquesCursosEVagas);
+    $('k-pins').textContent = fmt(UM.pins);
 
     var munBlocoUso = window.PainelBloco && PainelBloco.municipios();
     /* com um bloco escolhido: a faixa avisa o que é do portal todo; a tabela de cidades é do bloco; os rankings seguem o servidor */
@@ -945,7 +945,7 @@ window.addEventListener('load', function(){ window.__mostrarErros(); });
     var SELO_GERAL_USO = 'Dados gerais do portal (todos os blocos)';
     var faixa = $('faixaGeralUso');
     if(faixa){
-      faixa.textContent = munBlocoUso ? SELO_GERAL_USO + ': visitas, municípios alcançados, cliques e pins abaixo não mudam com o bloco escolhido (' + nomeBlocoUso + '). Só a tabela "Cidades que mais buscaram"' + (servidorFiltraUso ? ' e os rankings de cliques' : '') + ' mostra o bloco.' : '';
+      faixa.textContent = munBlocoUso ? SELO_GERAL_USO + ': visitas, municípios consultados, cliques e pins abaixo não mudam com o bloco escolhido (' + nomeBlocoUso + '). Só a tabela "Municípios mais consultados"' + (servidorFiltraUso ? ' e os rankings de cliques' : '') + ' mostra o bloco.' : '';
       faixa.classList.toggle('oculto', !munBlocoUso);
     }
     var setSub = function(id, base, geralAviso){ var el = $(id); if(el) el.textContent = base + (munBlocoUso ? geralAviso : ''); };
@@ -957,7 +957,7 @@ window.addEventListener('load', function(){ window.__mostrarErros(); });
       ? cidadesUso.map(function(c){
           return '<tr><td>' + esc(c.cidade) + '</td><td class="direita num">' + fmt(c.buscas) + '</td></tr>';
         }).join('')
-      : '<tr><td colspan="2" class="vazio">Nenhuma cidade pesquisada no período.</td></tr>';
+      : '<tr><td colspan="2" class="vazio">Nenhum município consultado no período.</td></tr>';
 
     var cursosSemPrep = (j.cursos || []).filter(function(c){ return c.fonte !== 'preparacao'; });
     var PASSOS = ['Estratégia de inserção', 'Habilidades socioemocionais', 'Monte seu currículo', 'Treine a entrevista'];
@@ -1076,18 +1076,11 @@ window.addEventListener('load', function(){ window.__mostrarErros(); });
   $('copiar').addEventListener('click', function(){
     if(!dados){ return; }
     var j = dados;
-    var linhas = [
-      'SuperAção SP · portal de cursos e vagas · últimos ' + dias + ' dias (' +
-        new Date().toLocaleDateString('pt-BR') + ')',
-      '',
-      fmt(sessoes(j, 'visitou')) + ' sessões, ' + fmt((j.cidades || []).length) +
-        ' municípios pesquisados, ' + fmt(total(j, 'clique_curso') + total(j, 'clique_vaga')) +
-        ' cliques em cursos e vagas.',
-      ''
-    ];
-    if(window.VisaoGeral){ window.VisaoGeral.linhasResumo().forEach(function(l){ linhas.push(l); }); linhas.push(''); }
+    /* mesmos números dos KPIs: a conta está em js/metricas-painel.js */
+    var extras = window.VisaoGeral ? window.VisaoGeral.linhasResumo() : [];
+    var texto = window.PainelMetricas.textoResumo(j, dias, extras);
     var botao = this;
-    navigator.clipboard.writeText(linhas.join('\n')).then(function(){
+    navigator.clipboard.writeText(texto).then(function(){
       botao.textContent = 'Resumo copiado';
       setTimeout(function(){ botao.textContent = 'Copiar resumo para o relatório'; }, 2200);
     }).catch(function(){
