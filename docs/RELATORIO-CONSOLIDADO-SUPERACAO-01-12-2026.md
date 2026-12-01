@@ -18,7 +18,9 @@ Entre as vagas, o robô mantém as **25 melhores vagas por município** (Gupy, C
 
 ### 2.1. Bloco Piloto (8 municípios)
 
-**Cursos presenciais.** São **51 ofertas** (41 cursos diferentes, porque alguns são oferecidos em mais de um município): Campinas 26, Paulínia 10, Embu das Artes 5, Itaquaquecetuba 5, São Vicente 2, Barueri 1, Cabreúva 1 e São Roque 1. Por instituição: SENAI 16, Senac 14 e Fundo Social 12. Por área: Jovem Aprendiz 8, Tecnologia da Informação 7, Produção Alimentícia 7 e Gestão e Negócios 6. Construção Civil e Logística têm 1 oferta cada, e cinco áreas não têm nenhuma.
+**Cursos presenciais.** São **51 ofertas** (41 cursos diferentes, porque alguns são oferecidos em mais de um município): Campinas 26, Paulínia 10, Embu das Artes 5, Itaquaquecetuba 5, São Vicente 2, Barueri 1, Cabreúva 1 e São Roque 1. As contagens abaixo são de **ofertas** (município + curso + origem) e por isso somam 51, e não os 41 cursos diferentes.
+- **Por instituição (soma 51):** SENAI 16, Senac 14, Fundo Social 12, CIEE 4, NUBE 3, ESPRO 1 e Prefeitura de Hortolândia 1.
+- **Por área (soma 51):** Jovem Aprendiz 8, Tecnologia da Informação 7, Produção Alimentícia 7, Gestão e Negócios 6, Moda e Costura 5, Mecânica e Serviços Gerais 5, Outros 4, Artesanato e Design 3, Beleza e Estética 2, Saúde e Cuidados 2, Construção Civil 1 e Logística 1. Cinco áreas não têm nenhuma oferta (Desenvolvimento Educacional e Social, Empreendedorismo, Limpeza e Conservação, Segurança e Portaria, Atendimento e Vendas).
 
 **Jovem Aprendiz (área de cursos).** Além das 8 ofertas de programas, o bloco tem **10 vagas de aprendiz do robô** (3 em Embu das Artes, 3 em Paulínia e 3 em São Roque).
 
@@ -38,7 +40,9 @@ Entre as vagas, o robô mantém as **25 melhores vagas por município** (Gupy, C
 
 ### 2.2. Bloco 2 (12 municípios)
 
-**Cursos presenciais.** São **109 ofertas** (81 cursos diferentes): Guarulhos 27, Osasco 26, São Bernardo do Campo 18, Mauá e Santo André 8 cada, Taboão da Serra 7, Cotia 5, Santana de Parnaíba 4, Cajamar e Diadema 2 cada, Carapicuíba e Caieiras 1 cada. Por instituição: Senac 40, SENAI 28 e Fundo Social 20. Por área: Tecnologia da Informação 19, Produção Alimentícia 17, Beleza e Estética 15 e Jovem Aprendiz 13. Logística tem 1 oferta, e cinco áreas não têm nenhuma.
+**Cursos presenciais.** São **109 ofertas** (81 cursos diferentes): Guarulhos 27, Osasco 26, São Bernardo do Campo 18, Mauá e Santo André 8 cada, Taboão da Serra 7, Cotia 5, Santana de Parnaíba 4, Cajamar e Diadema 2 cada, Carapicuíba e Caieiras 1 cada. As contagens abaixo são de **ofertas** e somam 109, e não os 81 cursos diferentes.
+- **Por instituição (soma 109):** Senac 40, SENAI 28, Fundo Social 20, CIEE 5, Praça da Cidadania 5, Projov 3, ESPRO 3, Fundação Bradesco 2, NUBE 1, Prefeitura de Osasco 1 e Projeto Uirapuru 1.
+- **Por área (soma 109):** Tecnologia da Informação 19, Produção Alimentícia 17, Beleza e Estética 15, Jovem Aprendiz 13, Outros 10, Gestão e Negócios 9, Artesanato e Design 9, Moda e Costura 5, Saúde e Cuidados 4, Construção Civil 4, Mecânica e Serviços Gerais 3 e Logística 1. Cinco áreas não têm nenhuma oferta (as mesmas do Piloto).
 
 **Jovem Aprendiz (área de cursos).** Além das 13 ofertas de programas, são **24 vagas de aprendiz do robô** (6 em Carapicuíba, 5 em São Bernardo do Campo e 3 em Mauá).
 
@@ -62,7 +66,9 @@ Entre as vagas, o robô mantém as **25 melhores vagas por município** (Gupy, C
 
 ### 2.3. Bloco 3 (27 municípios)
 
-**Cursos presenciais.** São **67 ofertas** (41 cursos diferentes), concentradas em Limeira (13), Americana (12), Jaguariúna e Jundiaí (8 cada), Mairinque (7) e Santa Bárbara d'Oeste (5). **11 municípios não têm curso presencial**: Araras, Cordeirópolis, Elias Fausto, Holambra, Iracemápolis, Jarinu, Mogi Mirim, Nova Odessa, Pedreira, Santa Gertrudes e Santo Antônio de Posse. Por instituição: SENAI 30, Senac 16 e NUBE 12. Por área: Jovem Aprendiz 21, Tecnologia da Informação 9 e Mecânica e Serviços Gerais 8. Empreendedorismo, Beleza e Estética e Desenvolvimento Educacional e Social têm 1 oferta cada, e seis áreas não têm nenhuma.
+**Cursos presenciais.** São **67 ofertas** (41 cursos diferentes), concentradas em Limeira (13), Americana (12), Jaguariúna e Jundiaí (8 cada), Mairinque (7) e Santa Bárbara d'Oeste (5). **11 municípios não têm curso presencial**: Araras, Cordeirópolis, Elias Fausto, Holambra, Iracemápolis, Jarinu, Mogi Mirim, Nova Odessa, Pedreira, Santa Gertrudes e Santo Antônio de Posse. As contagens abaixo são de **ofertas** e somam 67, e não os 41 cursos diferentes.
+- **Por instituição (soma 67):** SENAI 30, Senac 16, NUBE 12, CIEE 7 e ESPRO 2.
+- **Por área (soma 67):** Jovem Aprendiz 21, Tecnologia da Informação 9, Mecânica e Serviços Gerais 8, Outros 7, Moda e Costura 7, Gestão e Negócios 5, Artesanato e Design 4, Construção Civil 3, e Empreendedorismo, Beleza e Estética e Desenvolvimento Educacional e Social com 1 cada. Seis áreas não têm nenhuma oferta (Saúde e Cuidados, Produção Alimentícia, Logística, Limpeza e Conservação, Segurança e Portaria, Atendimento e Vendas).
 
 **Jovem Aprendiz (área de cursos).** Além das 21 ofertas de programas, são **20 vagas de aprendiz do robô** (5 em Itu, 4 em Valinhos e 3 em Itupeva).
 
@@ -276,6 +282,7 @@ Uma vaga do Trampolim pode aparecer para cidades vizinhas, inclusive de blocos d
 - A comparação da seção 3.5 repete os valores de cursos presenciais e de vagas das seções 2.1 a 2.3.
 
 **Divergências encontradas**
+0. **Listas parciais por instituição e por área (apontado na revisão):** a versão anterior citava só as principais instituições e áreas de cada bloco, e a soma das citadas não fechava com o total (por exemplo, no Piloto: 16 + 14 + 12 = 42 ofertas por instituição e 8 + 7 + 7 + 6 + 1 + 1 = 30 por área, contra 51 ofertas; o "41" é o número de cursos diferentes, que é outra medida). As listas foram completadas e agora somam o total de ofertas de cada bloco (51, 109 e 67). Os números citados antes não mudaram.
 1. **Correção de texto (inconsistência comprovada):** a versão anterior dizia que "o Bloco 2 tem o maior total de vagas (310), seguido do Bloco 3 (338)". Pelos números, o maior total é o do **Bloco 3 (338)**, depois o Bloco 2 (310) e o Piloto (209). Os números não foram alterados; só a frase. A frase "os totais crescem com o número de municípios" foi trocada por médias por município (26, 26 e 13), calculadas com os mesmos números.
 2. **Ordem da tabela de consultas do Bloco 3:** na instrução, Iracemápolis (28) aparecia no fim da lista. Foi colocada na posição que seu valor tem na ordem decrescente. Os valores não mudaram.
 3. **Total de vagas do Trampolim por bloco × tabela por município:** o total do bloco conta cada vaga uma vez; a soma por município é maior, porque a mesma vaga é visível em cidades vizinhas. Está explicado nas fontes. O mesmo vale para a soma dos blocos no histórico (432 × 326).
