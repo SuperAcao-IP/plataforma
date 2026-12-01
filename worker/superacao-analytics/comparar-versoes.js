@@ -5,7 +5,7 @@
    · v2.1 (otimizada) index.v2.1-otimizada.js
    Confere (a) que a v2.1 devolve o MESMO que a v2, (b) que a v2 mantém tudo da v1, e (c) quantas leituras da tabela `eventos`
    cada versão faz por chamada ao /dash (cada leitura com filtro de data percorre as linhas da janela: é o que o D1 cobra).
-   Uso: node --no-warnings worker/superacao-analytics/comparar-versoes.js [quantidade-de-eventos]   (padrão 50000, o volume real de 01/12/2026) */
+   Uso: node --no-warnings worker/superacao-analytics/comparar-versoes.js [quantidade-de-eventos] [semente]   (padrão 50000, o volume real de 01/12/2026) */
 const { DatabaseSync } = require("node:sqlite");
 const path = require("path");
 const { pathToFileURL } = require("url");
@@ -16,7 +16,7 @@ const N = Math.max(1000, +process.argv[2] || 50000);
 
 const PROG = ["Barueri", "Cabreúva", "Campinas", "Embu das Artes", "Itaquaquecetuba", "Paulínia", "São Roque", "São Vicente", "Carapicuíba", "Guarulhos", "Osasco", "Santo André", "Americana", "Limeira", "Jundiaí", "Itu"];
 const BLOCO_A = ["Barueri", "Campinas", "Paulínia", "São Roque"], BLOCO_B = ["Guarulhos", "Osasco", "Santo André", "Carapicuíba"];
-let semente = 24680;
+let semente = +process.argv[3] || 24680;   // 2º argumento opcional: semente do gerador (para repetir com dados diferentes)
 const rnd = () => (semente = (semente * 1103515245 + 12345) % 2147483648) / 2147483648;
 const pick = a => a[Math.floor(rnd() * a.length)];
 const AGORA = Date.now(), D = 864e5;
@@ -78,6 +78,7 @@ const ordenaFixos = o => JSON.stringify(o, Object.keys(o).sort());
     const j = await r.json(); return { j, leituras: c.leituras, ms: performance.now() - ini };
   };
   const filtros = [null, BLOCO_A, BLOCO_B, PROG, Array.from({ length: 70 }, (_, i) => "Cidade" + i).concat(["Campinas"])];
+  const porPeriodo = {};
   let leituras = { v1: 0, v2: 0, v21: 0 }, tempos = { v1: [], v2: [], v21: [] }, n = 0;
 
   for(const dias of [7, 30, 90, 365]) for(const f of filtros){
@@ -89,12 +90,15 @@ const ordenaFixos = o => JSON.stringify(o, Object.keys(o).sort());
     const origens = ["origem_cursos", "origem_vagas"].every(k => ordenaFixos(Object.fromEntries(b.j[k].map(x => [x.fonte, x.cliques]))) === ordenaFixos(Object.fromEntries(c.j[k].map(x => [x.fonte, x.cliques]))));
     const listas = ["cidades", "lacunas", "cursos", "vagas", "preparacao", "manual_itens"].every(k => listaEquivalente(b.j[k], c.j[k]));
     t(`v2.1 = v2 (${rot}): campos exatos, origens e listas`, exatos && origens && listas, JSON.stringify({ exatos, origens, listas }));
+    (porPeriodo[dias] = porPeriodo[dias] || { ok: 0, n: 0 }).n++; if(exatos && origens && listas) porPeriodo[dias].ok++;
   }
   /* v2 preserva a v1 */
   for(const dias of [7, 30, 90, 365]){
     const a = await chamar(v1, dias, null), c = await chamar(v21, dias, null);
     t(`v2.1 preserva a v1 (${dias}d): resumo, lacunas e totais; listas equivalentes`, ["dias", "resumo"].every(k => JSON.stringify(a.j[k]) === JSON.stringify(c.j[k])) && ["cidades", "lacunas", "cursos", "vagas"].every(k => listaEquivalente(a.j[k], c.j[k])));
   }
+  console.log("\nEquivalência v2 × v2.1 por período (campos exatos + origens + listas, 5 filtros de cidades cada):");
+  for(const d of [7, 30, 90, 365]) console.log(`  ${String(d).padStart(3)} dias: ${porPeriodo[d].ok} de ${porPeriodo[d].n} combinações equivalentes`);
   t(`leituras da tabela por chamada ao /dash: v1 = ${leituras.v1}, v2 = ${leituras.v2}, v2.1 = ${leituras.v21}`, leituras.v1 === 5 && leituras.v2 === 11 && leituras.v21 === 2);
   const med = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)].toFixed(1); };
   console.log(`\nTempo local por chamada (mediana, SQLite em memória, só para comparar entre versões): v1 ${med(tempos.v1)} ms · v2 ${med(tempos.v2)} ms · v2.1 ${med(tempos.v21)} ms`);

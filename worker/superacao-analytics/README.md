@@ -9,7 +9,11 @@ o Worker em produção só muda quando alguém colar o `index.js` na Cloudflare,
 | `index.js` | Versão 2 proposta (11 leituras da tabela por chamada ao /dash). |
 | `index.v2.1-otimizada.js` | Versão 2.1, **recomendada**: mesma resposta da v2, lendo a tabela só 2 vezes por chamada. |
 | `comparar-versoes.js` | Compara v1, v2 e v2.1 sobre o mesmo banco de teste (equivalência e número de leituras). |
-| `auditoria-real-30d.sql`, `auditoria-real-365d.sql` | Só SELECT, para conferir a v2 sobre os eventos reais no D1 (gerados por `gerar-sql-auditoria.js`). |
+| `auditoria-real-7d.sql`, `-30d`, `-90d`, `-365d` | Só SELECT, um por período: conferem a v2/v2.1 sobre os eventos **reais** no D1 (gerados por `gerar-sql-auditoria.js`). Passo a passo em `INSTRUCOES-AUDITORIA-SQL.md`. |
+| `verificar-resultado-sql.js` | Confere o resultado dos SQL acima (APROVADO/REPROVADO por período) e gera o resumo para anexar como evidência. |
+| `testar-rollback.js` | Ensaio do rollback v1 → v2.1 → v1: nada se perde, o esquema não muda, a única escrita (/ev) é idêntica à da v1. |
+| `estimar-custo-d1.js` | Estimativa de linhas lidas por versão, com o volume real e os limites de plano do D1. |
+| `AUDITORIA-REAL-2026-12-01.md` | Relatório da auditoria com dados reais. |
 | `wrangler.toml` | Só com marcadores (`COLE_O_NOME_DO_BANCO`, `COLE_O_ID_DO_BANCO`): sem ids reais. |
 | `testar-worker.js` | Testes contra um SQLite em memória (Node 22+; sem Cloudflare, sem rede, sem chave). |
 
@@ -42,12 +46,15 @@ O painel chama o `/dash` ao abrir, ao trocar de período ou de bloco e ao clicar
 ```
 node --no-warnings worker/superacao-analytics/testar-worker.js                                   # v2
 node --no-warnings worker/superacao-analytics/testar-worker.js --worker index.v2.1-otimizada.js   # v2.1
-node --no-warnings worker/superacao-analytics/comparar-versoes.js 50000                           # v1 × v2 × v2.1, 50 mil eventos
+node --no-warnings worker/superacao-analytics/comparar-versoes.js 50000 [semente]                 # v1 × v2 × v2.1, 50 mil eventos
+node --no-warnings worker/superacao-analytics/testar-rollback.js                                  # ensaio do rollback
+node worker/superacao-analytics/estimar-custo-d1.js                                              # custo no D1
 ```
 58 testes: retrocompatibilidade com a v1, chave, totais por origem × eventos, preparação, fonte suja, `manual_itens`,
 cliques sem município, filtro por cidades (blocos disjuntos, resto do portal inteiro), injeção de SQL, limite de 60 cidades,
 período, `/ev` (grava, recusa evento desconhecido e origem estranha), desempenho. Passam 58/58 na v2 e 58/58 na v2.1;
-`comparar-versoes.js`: 25/25. O painel (80 combinações, 1.092 verificações) também passa 100% com a v2.1.
+`comparar-versoes.js`: 25/25 por conjunto de dados (5 conjuntos, 4 períodos × 5 filtros de cidades = 100 combinações equivalentes);
+`testar-rollback.js`: 13/13. O painel (80 combinações, 1.092 verificações) também passa 100% com a v2.1.
 
 ## Custo no D1 (medido com o volume real de 01/12/2026)
 
@@ -62,6 +69,12 @@ com 50.443 eventos em 365 dias, a janela de 365 dias é a tabela inteira).
 
 A v2.1 devolve exatamente o mesmo que a v2 (teste de equivalência em 20 combinações de período × filtro de cidades, mais a comparação com a v1),
 somando em JavaScript o que a v2 pedia em consultas separadas. Só a ordem entre itens **empatados** pode variar (a v1 também não a define).
+
+Limites do D1 (documentação da Cloudflare, https://developers.cloudflare.com/d1/platform/pricing/, consultada em 01/12/2026): **plano gratuito = 5 milhões de linhas
+lidas por dia, e ao atingir o limite as consultas ao D1 param até o dia seguinte**; Workers Paid = 25 bilhões de linhas lidas por mês incluídos. O plano contratado só
+a conta da Cloudflare informa. Cenários completos em `node worker/superacao-analytics/estimar-custo-d1.js`; resumo: no plano gratuito, a v2 comporta cerca de 32 aberturas
+do painel por dia no período de 30 dias, a v1 cerca de 71 e a v2.1 cerca de 178; a reconstrução de 52 semanas (`atualizar-uso.js --reconstruir`) custaria ~11 milhões de linhas na v1,
+~25 milhões na v2 e ~4,5 milhões na v2.1.
 
 ## Plano de rollback (voltar para a v1 em menos de 2 minutos)
 

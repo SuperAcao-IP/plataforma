@@ -10,7 +10,7 @@ O repositório é público: o log e o artefato trazem só números agregados (se
 |---|---|
 | Dados reais em modo somente leitura | **Feito** (`/dash` da v1 e planilha de acessos). |
 | Comparar Worker atual × v2 nos 4 períodos | **Parcial.** A v2 não pode rodar sobre o D1 real: o único acesso autorizado é a chave do painel, que só alcança o `/dash` da v1. A comparação foi feita (a) sobre dados reais da v1, medindo exatamente o que a v2 corrige, e (b) v1 × v2 × v2.1 sobre um banco de teste do **tamanho real** (50 mil eventos). |
-| Totais por origem, preparação, cliques manuais, sem município | **Não verificáveis com a v1** (ela não devolve esses números). Conferência pronta para quem tem acesso ao D1: `auditoria-real-30d.sql` e `auditoria-real-365d.sql` (só SELECT). |
+| Totais por origem, preparação, cliques manuais, sem município | **Não verificáveis com a v1** (ela não devolve esses números). Conferência pronta para quem tem acesso ao D1: `auditoria-real-7d.sql`, `30d`, `90d` e `365d` (só SELECT), com `INSTRUCOES-AUDITORIA-SQL.md` e `verificar-resultado-sql.js`. |
 | Rankings por bloco × contagem independente | **Idem.** A v1 não devolve cidade nos rankings. Mesmos arquivos SQL. |
 | Impacto das 11 consultas ao D1 | **Estimado** com o volume real (pior caso, sem índice). Linhas lidas reais exigem o console do D1. |
 | Rollback | **Documentado e ensaiado** (README, "Plano de rollback"). |
@@ -65,12 +65,31 @@ atual na Cloudflare) poucas aberturas do painel em 365 dias bastariam para esgot
 de período × filtro) lendo a tabela 2 vezes, ficando abaixo da própria v1.
 
 ## Limitações e riscos
-- A v2/v2.1 **ainda não rodaram sobre o D1 real.** Falta executar os dois arquivos SQL (só SELECT) e ver "ok" nas linhas de conferência. É barato (uma leitura da janela de cada período).
+- A v2/v2.1 **ainda não rodaram sobre o D1 real.** Falta executar os quatro arquivos SQL (só SELECT; 7, 30, 90 e 365 dias) e ver "ok" nas linhas de conferência. É barato (uma leitura da janela de cada período, ~110 mil a ~220 mil linhas no total).
 - Não foi possível verificar índices nem as linhas realmente lidas no D1 (exige acesso ao banco).
 - Eventos de teste sintéticos exercitam o código, mas não os padrões reais de `fonte`, `item` e `cidade`.
 - Itens empatados podem aparecer em ordem diferente na v2.1 (a v1 também não define).
 
 ## Recomendação
-**Publicar a v2.1, não a v2, e só depois de:** (1) rodar `auditoria-real-30d.sql` e `auditoria-real-365d.sql` no D1 e ver "ok" em todas as linhas de conferência;
+**Publicar a v2.1, não a v2, e só depois de:** (1) rodar os quatro `auditoria-real-<dias>d.sql` no D1 e ver "ok" em todas as linhas de conferência (`verificar-resultado-sql.js` gera o resumo);
 (2) conferir o plano do D1; (3) ter o rollback (README) à mão. Risco residual: baixo (mudança só de leitura, retrocompatível, reversível em minutos, painel já testado com as duas versões).
 A publicação continua dependendo de autorização expressa.
+
+## Cobertura dos 90 dias
+
+A primeira versão do pacote SQL trazia só 30 e 365 dias, para limitar o custo da conferência. Isso deixava o período de 90 dias sem conferência direta, e foi corrigido: agora há um arquivo
+para cada período (7, 30, 90 e 365 dias) e o verificador só dá "APROVADO" geral se os quatro estiverem presentes e aprovados. Além disso, os 90 dias estão cobertos assim:
+- **Dados reais (Worker atual):** medidos nesta auditoria (4.547 cliques em cursos, lista capturando 42%, preparação 0 na lista: o defeito aparece justamente aqui e nos 365 dias).
+- **Código:** o `/dash` usa o mesmo caminho para qualquer valor de `dias`; só a data de corte muda.
+- **Testes:** os testes do Worker (58 por versão), a comparação v2 × v2.1 (4 períodos × 5 filtros × 5 conjuntos de dados) e a bateria do painel (4 períodos × 4 blocos × 5 abas) incluem 90 dias.
+
+## Limite do plano e custo estimado
+
+Limites do D1 (https://developers.cloudflare.com/d1/platform/pricing/): plano gratuito = 5 milhões de linhas lidas/dia (acima disso, as consultas ao D1 param até o dia seguinte); Workers Paid = 25 bilhões/mês incluídos.
+O plano contratado precisa ser confirmado na conta (Workers & Pages → Plans). Estimativa (`estimar-custo-d1.js`, pior caso): no plano gratuito, a v2 comporta ~32 aberturas/dia (30 dias), a v1 ~71 e a v2.1 ~178.
+**Atenção:** estourar o limite no plano gratuito paralisa também a gravação de eventos (as consultas ao D1 param), por isso a v2 não deve ser publicada. A reconstrução de 52 semanas custaria ~11 milhões de linhas na v1 (já acima do limite diário), ~25 milhões na v2 e ~4,5 milhões na v2.1.
+
+## Rollback ensaiado
+
+`testar-rollback.js` (13/13): a única escrita do Worker (/ev) é idêntica na v1 e na v2.1; o /dash da v2.1 só faz SELECT; eventos gravados com a v2.1 no ar aparecem na v1 depois do rollback;
+o esquema da tabela não muda; nenhuma linha se perde; a v1 volta a gravar normalmente e a v2.1 republicada lê esses eventos.

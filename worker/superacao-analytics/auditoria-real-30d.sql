@@ -6,7 +6,7 @@
 --   ou:  npx wrangler d1 execute NOME_DO_BANCO --remote --file=worker/superacao-analytics/auditoria-real-30d.sql
 -- Como ler: "resultado" = ok quando as duas colunas (a e b) são iguais; linhas sem b são só informação.
 -- Custo: lê a janela de 30 dias uma vez (CTE materializada) e trabalha sobre o resultado; o console do D1 mostra "rows read".
---   Para 30 dias foram ~14 mil eventos e para 365 dias ~50 mil em 01/12/2026. Rode um período por vez.
+--   Para 30 dias foram ~14 mil eventos e para 365 dias ~50 mil em 01/12/2026. Rode um período por vez (os de 7 e 30 dias são os mais baratos).
 WITH e AS MATERIALIZED (
   SELECT ev, cidade, fonte, item FROM eventos
    WHERE ts >= (CAST(strftime('%s', 'now') AS INTEGER) * 1000 - 30 * 86400000)
