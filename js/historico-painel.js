@@ -62,6 +62,11 @@
     el.innerHTML = primeira + valores.map(function(v){ return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
     if(valores.indexOf(atual) >= 0) el.value = atual;
   }
+  /* a lista de municípios do filtro mostra só os do bloco escolhido no alto do painel (ou todos) */
+  function opcoesMunicipio(){
+    var BL = window.PainelBloco ? PainelBloco.municipios() : null;
+    opcoes('hMunicipio', unicos(function(c){ return c.municipios; }).filter(function(m){ return m !== 'Online' && (!BL || BL.indexOf(m) !== -1); }));
+  }
   function unicos(f){
     var s = {};
     itens().forEach(function(c){ [].concat(f(c)).forEach(function(v){ if(v) s[v] = 1; }); });
@@ -80,7 +85,7 @@
     $('hTitulo').textContent = tipo === 'cursos' ? 'Cursos' : 'Vagas';
     Array.prototype.forEach.call(document.querySelectorAll('#aba-historico .so-cursos'), function(el){ el.classList.toggle('oculto', tipo !== 'cursos'); });
     Array.prototype.forEach.call(document.querySelectorAll('#aba-historico .so-vagas'), function(el){ el.classList.toggle('oculto', tipo !== 'vagas'); });
-    opcoes('hMunicipio', unicos(function(c){ return c.municipios; }).filter(function(m){ return m !== 'Online'; }));
+    opcoesMunicipio();
     opcoes('hArea', unicos(function(c){ return c.area; }));
     opcoes('hFonte', unicos(function(c){ return c.fonte; }));
     if(tipo === 'vagas') opcoes('hContrato', unicos(function(c){ return c.tipo; }));
@@ -137,7 +142,12 @@
 
   function desenhar(){
     var T = TIPOS[tipo], lista = filtrados();
-    $('hContagem').innerHTML = '<b>' + fmt(lista.length) + '</b> ' + T.nome + '(s) no recorte, de <b>' + fmt(itens().length) + '</b> no histórico' + (window.PainelBloco && PainelBloco.nome() ? ' (' + PainelBloco.nome() + ')' : '') +
+    var BLc = window.PainelBloco ? PainelBloco.municipios() : null, detalheBloco = '';
+    if(BLc && tipo === 'cursos' && $('hComOnline').checked){   // explica de onde vem o total: cursos do bloco + os online (valem para todos)
+      var doBloco = lista.filter(function(c){ return c.municipios.some(function(m){ return BLc.indexOf(m) !== -1; }); }).length;
+      detalheBloco = ': <b>' + fmt(doBloco) + '</b> do ' + PainelBloco.nome() + ' + <b>' + fmt(lista.length - doBloco) + '</b> online, que valem para todos os blocos (desmarque a caixa abaixo para ver só os do bloco)';
+    }
+    $('hContagem').innerHTML = '<b>' + fmt(lista.length) + '</b> ' + T.nome + '(s) no recorte' + detalheBloco + ', de <b>' + fmt(itens().length) + '</b> no histórico' + (window.PainelBloco && PainelBloco.nome() ? ' (' + PainelBloco.nome() + ')' : '') +
       (lista.length > 400 ? '. Exibindo os 400 primeiros (os mais recentes); o CSV traz todos.' : '.');
     var html = '<thead><tr>' + T.colunas.map(function(c){ return '<th>' + c + '</th>'; }).join('') + '<th>Entrou</th><th>Última vez</th><th>Semanas</th><th>Link</th></tr></thead><tbody>';
     lista.slice(0, 400).forEach(function(c){
@@ -193,5 +203,5 @@
 
   window.HistoricoCursos = { abrir: abrir };
   /* quando o bloco muda no alto do painel, refaz a lista (se a aba já foi aberta) */
-  window.addEventListener('painel:bloco', function(){ try{ if($('hTabela') && $('hTabela').innerHTML) desenhar(); }catch(e){} });
+  window.addEventListener('painel:bloco', function(){ try{ if($('hTabela') && $('hTabela').innerHTML){ opcoesMunicipio(); desenhar(); } }catch(e){} });
 })();

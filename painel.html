@@ -384,7 +384,7 @@ window.addEventListener('load', function(){ window.__mostrarErros(); });
 
     <div class="vg-grade">
       <div class="cartao fundo"><h2 class="h-cartao">Buscas por município</h2><p class="sub">Os 15 que mais buscaram no período.</p><div id="vgCidades"></div></div>
-      <div class="cartao fundo"><h2 class="h-cartao">Cliques por origem</h2><p class="sub">De onde vieram os cursos e as vagas abertos no período.</p>
+      <div class="cartao fundo"><h2 class="h-cartao">Cliques por origem</h2><p class="sub">De onde vieram os cursos e as vagas abertos no período.<span id="vgOrigemNota"></span></p>
         <h3 class="subtit" style="margin-top:6px">Cursos</h3><div id="vgFontesCursos"></div>
         <h3 class="subtit" style="margin-top:6px">Vagas</h3><div id="vgFontesVagas"></div>
       </div>
@@ -663,7 +663,7 @@ window.addEventListener('load', function(){ window.__mostrarErros(); });
         </div>
       </div>
       <label class="so-cursos" style="display:inline-flex;gap:6px;align-items:center;margin:4px 0 10px;font-size:13px">
-        <input type="checkbox" id="hComOnline" checked> Ao filtrar por município, incluir os cursos online (valem para todos)
+        <input type="checkbox" id="hComOnline" checked> Ao filtrar por município ou por bloco, incluir os cursos online (valem para todos)
       </label>
       <label class="so-vagas oculto" style="display:inline-flex;gap:6px;align-items:center;margin:4px 0 10px;font-size:13px">
         <input type="checkbox" id="hSemExp"> Só vagas que aceitam sem experiência
@@ -922,8 +922,10 @@ window.addEventListener('load', function(){ window.__mostrarErros(); });
     $('k-cliques').textContent = fmt(Math.max(0, total(j, 'clique_curso') - cliquesPrep) + total(j, 'clique_vaga'));
     $('k-pins').textContent = fmt(['clique_pin_vaga', 'clique_pin_escola', 'clique_pin_servico', 'clique_pin_computador'].reduce(function(s, e){ return s + total(j, e); }, 0));
 
-    $('tb-cidades').innerHTML = (j.cidades || []).length
-      ? j.cidades.map(function(c){
+    var munBlocoUso = window.PainelBloco && PainelBloco.municipios();
+    var cidadesUso = (j.cidades || []).filter(function(c){ return !munBlocoUso || munBlocoUso.indexOf(c.cidade) !== -1; });   // só as cidades do bloco escolhido
+    $('tb-cidades').innerHTML = cidadesUso.length
+      ? cidadesUso.map(function(c){
           return '<tr><td>' + esc(c.cidade) + '</td><td class="direita num">' + fmt(c.buscas) + '</td></tr>';
         }).join('')
       : '<tr><td colspan="2" class="vazio">Nenhuma cidade pesquisada no período.</td></tr>';

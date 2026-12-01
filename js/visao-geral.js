@@ -197,7 +197,14 @@
     var tot = function(ev){ var r = (j && j.resumo || []).filter(function(x){ return x.ev === ev; })[0]; return r ? r.total : 0; };
     var ses = function(ev){ var r = (j && j.resumo || []).filter(function(x){ return x.ev === ev; })[0]; return r ? r.sessoes : 0; };
     var cliquesPrep = (j && j.cursos || []).filter(function(c){ return c.fonte === 'preparacao'; }).reduce(function(s, c){ return s + (c.cliques || 0); }, 0);
-    var cliquesCursos = Math.max(0, tot('clique_curso') - cliquesPrep);
+    /* com um bloco escolhido: se o servidor já filtra por cidades (j.filtro_cidades), os cliques saem das listas filtradas;
+       senão os totais de cliques e visitas são do portal todo e a tela avisa */
+    var comBloco = !!(window.PainelBloco && PainelBloco.municipios());
+    var servidorFiltra = !!(j && j.filtro_cidades === true);
+    var somaLista = function(l, semPrep){ return (l || []).reduce(function(s, c){ return s + ((semPrep && c.fonte === 'preparacao') ? 0 : (c.cliques || 0)); }, 0); };
+    var cliquesCursos = (comBloco && servidorFiltra) ? somaLista(j.cursos, true) : Math.max(0, tot('clique_curso') - cliquesPrep);
+    var cliquesVagasTot = (comBloco && servidorFiltra) ? somaLista(j.vagas, false) : tot('clique_vaga');
+    var portalTodo = (comBloco && !servidorFiltra) ? ' · portal todo' : '';
     var cursosNoAr = presentes(estado.cursos, 'cursos'), vagasNoAr = presentes(estado.vagas, 'vagas');
     var vazios = municipiosComVazio();
     var semPresencial = Object.keys(vazios).filter(function(m){ return estado.cobertura && vazios[m] === estado.cobertura.areas.length; });
@@ -205,10 +212,10 @@
     $('vgPeriodo').textContent = (j ? 'Uso dos últimos ' + dias + ' dias' : 'Uso do portal ainda carregando (ou indisponível: veja a aba Uso do portal)') +
       (estado.cursos ? ' · cursos e vagas do retrato de ' + dataBR(estado.cursos.atualizado) : '') + (window.PainelBloco && PainelBloco.nome() ? ' · ' + PainelBloco.nome() : '');
     $('vgKpis').innerHTML =
-      kpi('Visitas ao portal', j ? fmt(ses('visitou')) : '–', 'sessões; a mesma pessoa pode voltar') +
+      kpi('Visitas ao portal', j ? fmt(ses('visitou')) : '–', 'sessões; a mesma pessoa pode voltar' + (comBloco ? ' · portal todo' : '')) +
       kpi('Municípios alcançados', j ? fmt(alcancados.length) + ' <small>de ' + MUNICIPIOS.length + '</small>' : '–', 'pesquisaram no período') +
-      kpi('Cliques em cursos e vagas', j ? fmt(cliquesCursos + tot('clique_vaga')) : '–', j ? fmt(cliquesCursos) + ' em cursos · ' + fmt(tot('clique_vaga')) + ' em vagas' : 'encaminhamentos gerados') +
-      kpi('Preparação para o trabalho', j ? fmt(cliquesPrep) : '–', j ? 'cliques nos 4 passos' : '') +
+      kpi('Cliques em cursos e vagas', j ? fmt(cliquesCursos + cliquesVagasTot) : '–', j ? fmt(cliquesCursos) + ' em cursos · ' + fmt(cliquesVagasTot) + ' em vagas' + portalTodo : 'encaminhamentos gerados') +
+      kpi('Preparação para o trabalho', j ? fmt((comBloco && servidorFiltra) ? somaLista((j.cursos || []).filter(function(c){ return c.fonte === 'preparacao'; }), false) : cliquesPrep) : '–', j ? 'cliques nos 4 passos' + portalTodo : '') +
       kpi('Cursos no portal', estado.cursos ? fmt(cursosNoAr.length) : '–', estado.cursos ? 'no retrato de ' + dataBR(estado.cursos.atualizado) : 'histórico não carregou') +
       kpi('Vagas no portal', estado.vagas ? fmt(vagasNoAr.length) : '–', estado.vagas ? 'no retrato de ' + dataBR(estado.vagas.atualizado) : 'o histórico de vagas começa no próximo retrato') +
       kpi('Municípios sem curso presencial', estado.cobertura ? fmt(semPresencial.length) : '–', estado.cobertura ? 'em nenhuma área, na própria cidade' : '') +
@@ -222,16 +229,17 @@
         semBusca.map(function(m){ var u = ultimaBusca(m); return '<span class="vg-chip">' + esc(m) + (estado.semanal ? ' <small>(' + (u ? dataBR(u) : 'nunca') + ')</small>' : '') + '</span>'; }).join('') + '</div>';
 
     /* barras */
-    var topCidades = Object.keys(buscasCidade).map(function(c){ return { rotulo: c, valor: buscasCidade[c] }; }).sort(function(a, b){ return b.valor - a.valor; }).slice(0, 15);
+    var topCidades = Object.keys(buscasCidade).filter(function(c){ return MUNICIPIOS.indexOf(c) !== -1; }).map(function(c){ return { rotulo: c, valor: buscasCidade[c] }; }).sort(function(a, b){ return b.valor - a.valor; }).slice(0, 15);
     $('vgCidades').innerHTML = barras(topCidades, { unidade: 'buscas', vazio: 'Nenhuma busca no período.' });
     var porOrigem = function(lista, nomes, semPrep){
       var m = {};
       (lista || []).forEach(function(c){ if(semPrep && c.fonte === 'preparacao') return; var f = (nomes === FONTES_CURSO ? origemCurso(c.item, c.fonte) : (nomes[c.fonte] || c.fonte || 'Sem origem')); m[f] = (m[f] || 0) + (c.cliques || 0); });
       return Object.keys(m).map(function(f){ return { rotulo: f, valor: m[f] }; }).sort(function(a, b){ return b.valor - a.valor; });
     };
-    $('vgFontesCursos').innerHTML = rosca(porOrigem(j && j.cursos, FONTES_CURSO, true), { unidade: 'cliques', titulo: 'Cliques em cursos por origem', vazio: 'Nenhum clique em curso no período.' });
+    if($('vgOrigemNota')) $('vgOrigemNota').textContent = portalTodo ? ' Com um bloco escolhido, estes cliques ainda são do portal todo (o servidor de estatísticas não filtra por bloco).' : '';
+    $('vgFontesCursos').innerHTML = rosca(porOrigem(j && j.cursos, FONTES_CURSO, true), { unidade: 'cliques', titulo: 'Cliques em cursos por origem' + portalTodo, vazio: 'Nenhum clique em curso no período.' });
     $('vgFontesVagas').innerHTML = (j && j.vagas)
-      ? rosca(porOrigem(j.vagas, FONTES_VAGA, false), { unidade: 'cliques', titulo: 'Cliques em vagas por origem', vazio: 'Nenhum clique em vaga no período.' })
+      ? rosca(porOrigem(j.vagas, FONTES_VAGA, false), { unidade: 'cliques', titulo: 'Cliques em vagas por origem' + portalTodo, vazio: 'Nenhum clique em vaga no período.' })
       : '<p class="vazio">A origem de cada vaga clicada ainda não chega do servidor de estatísticas (veja docs/PEDIDO-WORKER.md). Total de cliques em vagas no período: <b>' + fmt(tot('clique_vaga')) + '</b>.</p>';
 
     /* linhas do tempo */
