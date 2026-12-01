@@ -706,7 +706,7 @@ window.addEventListener('load', function(){ window.__mostrarErros(); });
         </div>
         <div class="filtros">
           <div class="campo-f"><label for="acFMunicipio">Município</label><select id="acFMunicipio"><option value="">Todos</option></select></div>
-          <div class="campo-f"><label for="acFSituacao">Situação</label><select id="acFSituacao"><option value="">Todas</option><option value="ativos">Entraram nos últimos 30 dias</option><option value="sumiu">Sem entrar há mais de 30 dias</option></select></div>
+          <div class="campo-f"><label for="acFSituacao">Situação</label><select id="acFSituacao"><option value="">Todas</option><option value="ativos">Entraram nos últimos 30 dias</option><option value="sumiu">Sem entrar nos últimos 30 dias</option></select></div>
           <div class="campo-f"><label for="acFBusca">Buscar e-mail</label><input type="search" id="acFBusca" placeholder="ex.: nome@fgv.br"></div>
         </div>
         <p class="contagem" id="acContagem"></p>
@@ -862,7 +862,20 @@ window.addEventListener('load', function(){ window.__mostrarErros(); });
       carregar();
     });
   });
-  $('atualizar').addEventListener('click', carregar);
+  /* Atualizar: refaz o /dash com o período e o bloco atuais, revalida os arquivos de dados e, se a aba já foi aberta,
+     a planilha de Acessos. Um clique por vez (o botão fica travado uns segundos), para não sobrecarregar o servidor. */
+  var atualizandoTudo = false;
+  $('atualizar').addEventListener('click', function(){
+    if(atualizandoTudo) return;
+    atualizandoTudo = true;
+    var btn = $('atualizar'), txt = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Atualizando…';
+    try{ if(window.HistoricoCursos && HistoricoCursos.recarregar) HistoricoCursos.recarregar(); }catch(e){ console.error('[painel] histórico:', e); }
+    try{ if(window.AcessosPainel && AcessosPainel.recarregar) AcessosPainel.recarregar(); }catch(e){ console.error('[painel] acessos:', e); }
+    try{ if(window.VisaoGeral && VisaoGeral.recarregar) VisaoGeral.recarregar(); }catch(e){ console.error('[painel] visão geral:', e); }
+    carregar();
+    setTimeout(function(){ atualizandoTudo = false; btn.disabled = false; btn.textContent = txt; }, 3000);
+  });
   window.addEventListener('painel:bloco', function(){ if(dados) carregar(); });   // trocar o bloco refaz a consulta com as cidades dele
 
   function carregar(){
