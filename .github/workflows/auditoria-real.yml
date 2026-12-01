@@ -1,0 +1,45 @@
+name: Auditoria com dados reais (somente leitura)
+
+# Lê o /dash do Worker em produção (GET) e a planilha de acessos (Apps Script, ação que só lê) e imprime SÓ números
+# agregados. Nada é gravado, migrado nem reclassificado; nenhum evento é enviado. Não faz commit nem publica nada.
+# Este repositório é PÚBLICO: o log e o artefato não trazem chave, e-mail, identificador de sessão nem contagem por
+# município de pessoas cadastradas.
+# Roda pelo botão "Run workflow" ou ao dar push na branch painel-etapa6-auditoria-real (sem precisar de merge).
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - painel-etapa6-auditoria-real
+
+permissions:
+  contents: read
+
+concurrency:
+  group: auditoria-real
+  cancel-in-progress: false
+
+jobs:
+  auditar:
+    if: ${{ !github.event.repository.fork }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Auditar (somente leitura)
+        env:
+          PAINEL_CHAVE: ${{ secrets.PAINEL_CHAVE }}
+        run: node scripts/auditar-dados-reais.js --saida auditoria-real.json
+
+      - name: Guardar o resultado agregado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: auditoria-real
+          path: auditoria-real.json
+          retention-days: 14
+          if-no-files-found: ignore
