@@ -79,11 +79,12 @@ palavras_boas = [
 ]
 
 [portal]
-# Quantas vagas o portal mostra por município (as de maior nota, depois as mais recentes). 0 = TODAS as aprovadas e abertas.
-# Era 25 até 30/11/2026: escondia ~70% das vagas (Campinas tinha 540 e o portal mostrava 25), e as escondidas são tão adequadas ao
-# público quanto as mostradas (80% cargos de entrada: auxiliar, ajudante, atendente, operador). Um número maior que 0 volta a limitar:
-# as demais ficam em vagas/ativas.json e entram quando alguma fechar.
-max_por_municipio = 0
+# Quantas vagas do ROBÔ o portal mostra por município (as de maior nota, depois as mais recentes). 0 = TODAS as aprovadas e abertas.
+# Valores: era 25 até 30/11/2026; foi 0 (todas) de 30/11 a 01/12/2026; voltou a 25 em 01/12/2026 por decisão da equipe (havia vagas demais).
+# O limite vale só para as vagas do robô (Gupy, Catho, InfoJobs, vagas.com). As vagas do Trampolim SP NÃO passam por aqui: chegam ao vivo
+# e aparecem TODAS. As vagas do robô acima do limite ficam em vagas/ativas.json e entram quando alguma fechar. As remotas valem para todos
+# os municípios e têm limite quatro vezes maior.
+max_por_municipio = 25
 
 [conferir]
 # Vaga que passou disto no portal sai, mesmo sem aviso de encerramento (o anúncio pode ter ficado esquecido).
