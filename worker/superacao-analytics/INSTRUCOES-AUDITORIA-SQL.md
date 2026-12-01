@@ -1,5 +1,7 @@
 # Instruções para executar a auditoria SQL no D1 (Bia, ou quem tiver acesso autorizado ao banco)
 
+> Versão técnica. **Para a Bia (não desenvolvedora), use o `GUIA-BIA-AUDITORIA.md`**, que tem o passo a passo completo, inclusive a Parte B (plano e consumo na aba Metrics).
+
 Objetivo: conferir, sobre os **eventos reais**, que o que o Worker v2.1 vai devolver fecha com contagens independentes: totais por origem,
 preparação, cliques de origem "manual", cliques sem município e rankings por bloco. **Todas** as linhas de conferência precisam dar `ok`.
 
@@ -12,8 +14,9 @@ O resultado são só números agregados, sem nome de pessoa, e-mail, sessão nem
 2. **Executar um período por vez, do mais barato ao mais caro:** `auditoria-real-7d.sql`, `30d`, `90d`, `365d` (esta pasta). Abra o arquivo, copie todo o conteúdo,
    cole no Console e execute. (Alternativa em linha de comando:
    `npx wrangler d1 execute NOME_DO_BANCO --remote --json --file=worker/superacao-analytics/auditoria-real-30d.sql > resultado-30d.json`.)
-3. **Guardar o resultado de cada período**: exporte como CSV/JSON no Console, ou use o `> resultado-<dias>d.json` acima. Anote também o valor de **"rows read"**
-   que o Console mostra depois de cada execução.
+3. **Guardar o resultado de cada período**: se o Console tiver botão de exportar (CSV/JSON), use-o; senão, selecione a tabela de resultado (com a linha de títulos),
+   copie e cole num arquivo de texto (o verificador entende texto separado por tabulação); ou use o `> resultado-<dias>d.json` acima. O `wrangler` informa `rows_read` na
+   resposta JSON; **não está confirmado** que o Console do painel mostre "rows read" por consulta (use a aba **Metrics** para o consumo).
 4. **Conferir automaticamente** (precisa de Node 22+; o comando só lê os arquivos, não acessa a rede nem o banco):
    ```
    node worker/superacao-analytics/verificar-resultado-sql.js resultado-7d.json resultado-30d.json resultado-90d.json resultado-365d.json --saida resumo.md
