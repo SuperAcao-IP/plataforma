@@ -16,14 +16,14 @@
 
   var TIPOS = {
     cursos: { arquivo: 'dados/historico-cursos.json', campo: 'cursos', nome: 'curso', nomes: 'cursos', titulo: function(c){ return c.curso; },
-              colunas: ['Curso', 'Origem', 'Modalidade', 'Carga', 'Área', 'Onde'],
+              colunas: ['Curso', 'Origem', 'Modalidade', 'Carga', 'Área', 'Já esteve em'],
               celulas: function(c){ return [esc(c.fonte), '<span class="tag ' + (c.classe === 'presencial' ? 'pres' : 'onl') + '">' + esc(c.modalidade || c.classe) + '</span>', esc(c.carga), esc(c.area), municipiosTxt(c)]; },
-              csvCab: 'Curso;Instituicao;Origem;Modalidade;Carga;Area;Municipios;Entrou no portal;Ultima vez no portal;Semanas no portal;Situacao;Link',
+              csvCab: 'Curso;Instituicao;Origem;Modalidade;Carga;Area;Municipios onde ja esteve;Entrou no portal;Ultima vez no portal;Semanas no portal;Situacao;Link',
               csvLinha: function(c){ return [c.curso, c.inst, c.fonte, c.modalidade || c.classe, c.carga, c.area, c.municipios.join(', ')]; } },
     vagas:  { arquivo: 'dados/historico-vagas.json', campo: 'vagas', nome: 'vaga', nomes: 'vagas', titulo: function(v){ return v.cargo; },
-              colunas: ['Vaga', 'Empresa', 'Origem', 'Contrato', 'Área', 'Onde'],
+              colunas: ['Vaga', 'Empresa', 'Origem', 'Contrato', 'Área', 'Já esteve em'],
               celulas: function(v){ return [esc(v.empresa), esc(v.fonte), esc(v.tipo || '–') + (/^sem experi/i.test(v.experiencia || '') ? ' <span class="tag pres">sem experiência</span>' : ''), esc(v.area), municipiosTxt(v)]; },
-              csvCab: 'Vaga;Empresa;Origem;Cidade da vaga;Contrato;Experiencia;Escolaridade;Area;Municipios;Entrou no portal;Ultima vez no portal;Semanas no portal;Situacao;Link',
+              csvCab: 'Vaga;Empresa;Origem;Cidade da vaga;Contrato;Experiencia;Escolaridade;Area;Municipios onde ja esteve;Entrou no portal;Ultima vez no portal;Semanas no portal;Situacao;Link',
               csvLinha: function(v){ return [v.cargo, v.empresa, v.fonte, v.cidade, v.tipo, v.experiencia, v.escolaridade, v.area, v.municipios.join(', ')]; } }
   };
   var dados = {}, tipo = 'cursos', ligado = false, carregando = {};
@@ -79,13 +79,21 @@
     var BLk = window.PainelBloco ? PainelBloco.municipios() : null;
     if(BLk) lista = lista.filter(function(c){ return c.municipios.some(function(m){ return BLk.indexOf(m) !== -1; }) || (tipo === 'cursos' && c.municipios.indexOf('Online') !== -1); });
     var escopo = BLk ? ' · ' + PainelBloco.nome() + (tipo === 'cursos' ? ' (inclui os online)' : '') : '';
-    var novos = lista.filter(function(c){ return c.primeira === ult; }).length, agora = lista.filter(noAr).length;
-    $('hStatus').textContent = 'Histórico de ' + T.nomes + ' de ' + dataBR(h.semanas[0]) + ' a ' + dataBR(ult) + ' · ' + h.semanas.length + ' retrato(s) semanal(is).';
+    var novos = lista.filter(function(c){ return c.primeira === ult; }).length;
+    /* "no portal agora": presencial com bloco escolhido vale pela OFERTA ATUAL (onde o curso está hoje); o resto, pelo acumulado */
+    var usaOferta = !!(BLk && tipo === 'cursos' && window.PainelOferta && PainelOferta.disponivel());
+    var agoraNoBloco = function(c){
+      if(!usaOferta || c.classe !== 'presencial') return true;
+      var o = PainelOferta.porChave(c.k);
+      return !!(o && o.municipios.some(function(m){ return BLk.indexOf(m) !== -1; }));
+    };
+    var agora = lista.filter(function(c){ return noAr(c) && agoraNoBloco(c); }).length;
+    $('hStatus').textContent = 'Histórico de ' + T.nomes + ' de ' + dataBR(h.semanas[0]) + ' a ' + dataBR(ult) + ' · ' + h.semanas.length + ' retrato(s) semanal(is). Esta aba mostra o ACUMULADO: "Já esteve em" lista todo município em que o item apareceu alguma vez. A oferta de hoje, por município, está na aba Visão geral.';
     $('hKpis').innerHTML =
-      '<div class="kpi"><p class="rotulo">' + (tipo === 'cursos' ? 'Cursos' : 'Vagas') + ' que já passaram</p><p class="valor num">' + fmt(lista.length) + '</p><p class="nota">sem repetir' + esc(escopo) + '</p></div>' +
-      '<div class="kpi"><p class="rotulo">No portal agora</p><p class="valor num">' + fmt(agora) + '</p><p class="nota">no retrato de ' + dataBR(ult) + esc(escopo) + '</p></div>' +
+      '<div class="kpi"><p class="rotulo">' + (tipo === 'cursos' ? 'Cursos' : 'Vagas') + ' que já passaram</p><p class="valor num">' + fmt(lista.length) + '</p><p class="nota">sem repetir' + esc(escopo ? escopo + ', onde já esteve' : '') + '</p></div>' +
+      '<div class="kpi"><p class="rotulo">No portal agora</p><p class="valor num">' + fmt(agora) + '</p><p class="nota">no retrato de ' + dataBR(ult) + esc(escopo) + (usaOferta ? ', pela oferta atual' : '') + '</p></div>' +
       '<div class="kpi"><p class="rotulo">' + (tipo === 'cursos' ? 'Novos' : 'Novas') + ' na última semana</p><p class="valor num" style="color:var(--verde)">' + fmt(novos) + '</p><p class="nota">entraram em ' + dataBR(ult) + '</p></div>' +
-      '<div class="kpi"><p class="rotulo">Já ' + (tipo === 'cursos' ? 'saíram' : 'fecharam ou saíram') + '</p><p class="valor num">' + fmt(lista.length - agora) + '</p><p class="nota">não estão mais no portal</p></div>';
+      '<div class="kpi"><p class="rotulo">Já ' + (tipo === 'cursos' ? 'saíram' : 'fecharam ou saíram') + '</p><p class="valor num">' + fmt(lista.filter(function(c){ return !noAr(c); }).length) + '</p><p class="nota">não estão mais no portal</p></div>';
     $('hTitulo').textContent = tipo === 'cursos' ? 'Cursos' : 'Vagas';
     Array.prototype.forEach.call(document.querySelectorAll('#aba-historico .so-cursos'), function(el){ el.classList.toggle('oculto', tipo !== 'cursos'); });
     Array.prototype.forEach.call(document.querySelectorAll('#aba-historico .so-vagas'), function(el){ el.classList.toggle('oculto', tipo !== 'vagas'); });
@@ -209,5 +217,9 @@
   function recarregar(){ var abertoAntes = !!($('hTabela') && $('hTabela').innerHTML); dados = {}; carregando = {}; if(abertoAntes) carregar(tipo); }
   window.HistoricoCursos = { abrir: abrir, recarregar: recarregar };
   /* quando o bloco muda no alto do painel, refaz a lista (se a aba já foi aberta) */
-  window.addEventListener('painel:bloco', function(){ try{ if($('hTabela') && $('hTabela').innerHTML) montar(); }catch(e){} });
+  window.addEventListener('painel:bloco', function(){ try{ if($('hTabela') && $('hTabela').innerHTML) montar(); }catch(e){}
+  });
+  /* a oferta atual pode chegar depois do histórico: refaz os números do topo */
+  window.addEventListener('painel:oferta', function(){
+    try{ if($('hTabela') && $('hTabela').innerHTML) montar(); }catch(e){} });
 })();

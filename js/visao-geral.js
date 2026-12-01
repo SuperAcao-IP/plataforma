@@ -45,7 +45,8 @@
   var promessaArquivos = null;
   function carregarArquivos(){
     if(!promessaArquivos){
-      promessaArquivos = Promise.all([json('dados/uso-semanal.json'), json('dados/historico-cursos.json'), json('dados/historico-vagas.json'), json('dados/cobertura.json')])
+      promessaArquivos = Promise.all([json('dados/uso-semanal.json'), json('dados/historico-cursos.json'), json('dados/historico-vagas.json'), json('dados/cobertura.json'),
+                                      window.PainelOferta ? PainelOferta.carregar() : null])
         .then(function(r){ estado.semanal = r[0]; estado.cursos = r[1]; estado.vagas = r[2]; estado.cobertura = r[3]; });
     }
     return promessaArquivos;
@@ -164,6 +165,17 @@
     var B = window.PainelBloco && PainelBloco.municipios();
     return !B || c.municipios.indexOf('Online') >= 0 || c.municipios.some(function(m){ return B.indexOf(m) !== -1; });
   }
+  /* Cursos no portal (bloco ou todos): presenciais pela OFERTA ATUAL (cursos distintos = título + origem) + online (valem para todos).
+     Sem o arquivo de oferta atual, cai para o histórico acumulado e a tela avisa. */
+  function contarCursosEscopo(cursosNoAr){
+    var oferta = !!(window.PainelOferta && PainelOferta.disponivel());
+    var B = window.PainelBloco && PainelBloco.municipios();
+    var onl = cursosNoAr.filter(function(c){ return c.classe === 'online' && noBlocoCurso(c); }).length;
+    var pres = oferta ? (B ? PainelOferta.distintosEm(B).length : PainelOferta.todos().length)
+                      : cursosNoAr.filter(function(c){ return c.classe === 'presencial' && noBlocoCurso(c); }).length;
+    var viz = (oferta && !B) ? PainelOferta.todos().filter(function(o){ return !o.municipios.some(function(m){ return TODOS_MUNICIPIOS.indexOf(m) !== -1; }); }).length : 0;
+    return { total: onl + pres, pres: pres, onl: onl, viz: viz, oferta: oferta };
+  }
   function noBlocoVaga(v){
     var B = window.PainelBloco && PainelBloco.municipios();
     return !B || (v.municipios || []).some(function(m){ return B.indexOf(m) !== -1; });
@@ -220,8 +232,11 @@
     var portalTodo = (comBloco && !servidorFiltra) ? ' · portal todo' : '';
     var seloUso = comBloco;   // com bloco escolhido, os indicadores de uso (portal inteiro) levam o selo
     var cursosNoAr = presentes(estado.cursos, 'cursos'), vagasNoAr = presentes(estado.vagas, 'vagas');
-    var cursosEscopo = cursosNoAr.filter(noBlocoCurso), vagasEscopo = vagasNoAr.filter(noBlocoVaga);
-    var onlineEscopo = cursosEscopo.filter(function(c){ return c.municipios.indexOf('Online') >= 0; }).length;
+    var cc = contarCursosEscopo(cursosNoAr), vagasEscopo = vagasNoAr.filter(noBlocoVaga);
+    var notaCursos = !estado.cursos ? 'histórico não carregou'
+      : !cc.oferta ? 'retrato de ' + dataBR(estado.cursos.atualizado) + ' · contagem pelo histórico acumulado (a oferta atual por município ainda não foi gerada)'
+      : 'oferta de ' + dataBR(PainelOferta.atualizado()) + ': ' + fmt(cc.pres) + ' presenciais + ' + fmt(cc.onl) + ' online' +
+        (comBloco ? ' · ' + PainelBloco.nome() + ' (os online valem para todos os blocos)' : (cc.viz ? ', inclui ' + fmt(cc.viz) + ' presenciais em municípios vizinhos, fora dos blocos' : ''));
     var vazios = municipiosComVazio();
     var semPresencial = Object.keys(vazios).filter(function(m){ return estado.cobertura && vazios[m] === estado.cobertura.areas.length; });
 
@@ -232,7 +247,7 @@
       kpi(comBloco ? 'Municípios do bloco que consultaram' : 'Municípios que consultaram', j ? fmt(alcancados.length) + ' <small>de ' + MUNICIPIOS.length + '</small>' : '–', 'consultaram o portal no período' + (comBloco ? ' · ' + PainelBloco.nome() : '')) +
       kpi('Cliques em cursos e vagas', j ? fmt(cliquesCursos + cliquesVagasTot) : '–', j ? fmt(cliquesCursos) + ' em cursos · ' + fmt(cliquesVagasTot) + ' em vagas' : 'encaminhamentos gerados', '', seloUso && !servidorFiltra) +
       kpi('Preparação para o trabalho', j ? fmt(cliquesPrep) : '–', j ? 'cliques nos 4 passos' + (U.preparacaoExata ? '' : ' · mínimo: só os itens mais clicados') : '', '', seloUso && !servidorFiltra) +
-      kpi('Cursos no portal', estado.cursos ? fmt(cursosEscopo.length) : '–', estado.cursos ? 'no retrato de ' + dataBR(estado.cursos.atualizado) + (comBloco ? ' · ' + PainelBloco.nome() + ', inclui ' + fmt(onlineEscopo) + ' online (comuns a todos os blocos)' : '') : 'histórico não carregou') +
+      kpi('Cursos no portal', estado.cursos ? fmt(cc.total) : '–', notaCursos) +
       kpi('Vagas no portal', estado.vagas ? fmt(vagasEscopo.length) : '–', estado.vagas ? 'no retrato de ' + dataBR(estado.vagas.atualizado) + (comBloco ? ' · ' + PainelBloco.nome() : '') : 'o histórico de vagas começa no próximo retrato') +
       kpi('Municípios sem curso presencial', estado.cobertura ? fmt(semPresencial.length) : '–', estado.cobertura ? 'em nenhuma área, na própria cidade' : '') +
       kpi('Semanas de histórico', estado.cursos ? fmt(estado.cursos.semanas.length) : '–', estado.cursos ? 'desde ' + dataBR(estado.cursos.semanas[0]) : '');
@@ -267,16 +282,16 @@
     $('vgTempoBuscas').innerHTML = linha(serie(function(m){ return m.resultadosVisualizados; }), { unidade: 'resultados visualizados', titulo: 'Resultados visualizados por semana', vazio: vazioUso });
     $('vgTempoCliquesCursos').innerHTML = linha(serie(function(m){ return m.cliquesCursos; }), { unidade: 'cliques em cursos', titulo: 'Cliques em cursos por semana', vazio: vazioUso });
     $('vgTempoCliquesVagas').innerHTML = linha(serie(function(m){ return m.cliquesVagas; }), { unidade: 'cliques em vagas', titulo: 'Cliques em vagas por semana', vazio: vazioUso });
-    $('vgTempoCursos').innerHTML = linha(porSemana(estado.cursos, 'cursos', noBlocoCurso), { unidade: 'cursos', titulo: 'Cursos no portal por semana' });
+    $('vgTempoCursos').innerHTML = linha(porSemana(estado.cursos, 'cursos'), { unidade: 'cursos', titulo: 'Cursos no portal por semana' });
     $('vgTempoVagas').innerHTML = linha(porSemana(estado.vagas, 'vagas', noBlocoVaga), { unidade: 'vagas', titulo: 'Vagas no portal por semana', vazio: 'O histórico de vagas começou agora: a linha aparece a partir da segunda semana.' });
     /* abrangência de cada gráfico, escrita na tela */
     var nSem = sem.length, aprox = sem.filter(function(s){ return s.aproximado; }).length;
     var subUso = $('vgUsoSemSub');
     if(subUso) subUso.textContent = nSem ? 'Cada ponto é uma semana (as últimas ' + nSem + ', até ' + dataBR(sem[nSem - 1].fim) + '). ' + SELO_GERAL + '; estes gráficos não mudam com o período nem com o bloco escolhidos. ' +
       'Resultados e cliques são totais exatos de cada semana. ' + (aprox ? 'Só as sessões de ' + aprox + ' semanas foram reconstruídas e são aproximadas (pontos vazados no gráfico de sessões).' : 'Nenhuma semana é aproximada.') : '';
-    var nomeBlC = (window.PainelBloco && PainelBloco.nome()) ? ' · ' + PainelBloco.nome() + ' (inclui os online)' : '';
+    var nomeBlC = (window.PainelBloco && PainelBloco.nome()) ? ' ' + SELO_GERAL + ': o histórico semanal não guarda a oferta por município, então este gráfico não separa por bloco.' : '';
     var nomeBlV = (window.PainelBloco && PainelBloco.nome()) ? ' · ' + PainelBloco.nome() : '';
-    var sc = $('vgTempoCursosSub'); if(sc) sc.textContent = 'Todos os cursos, de todas as origens, em cada retrato semanal (acumulado desde ' + (estado.cursos ? dataBR(estado.cursos.semanas[0]) : '') + ')' + nomeBlC + '.';
+    var sc = $('vgTempoCursosSub'); if(sc) sc.textContent = 'Todos os cursos, de todas as origens, em cada retrato semanal (desde ' + (estado.cursos ? dataBR(estado.cursos.semanas[0]) : '') + ').' + nomeBlC;
     var sv = $('vgTempoVagasSub'); if(sv) sv.textContent = 'Trampolim SP, planilha da equipe e robô de vagas, em cada retrato semanal' + nomeBlV + '.';
 
     desenharBlocos(buscasCidade, cursosNoAr, vagasNoAr);
@@ -298,14 +313,17 @@
     var temOnline = function(c){ return c.municipios.indexOf('Online') >= 0; };
     var onlineTodos = cursosNoAr.filter(function(c){ return c.classe === 'online' && temOnline(c); });
     var doMun = function(lista, m){ return lista.filter(function(x){ return x.municipios.indexOf(m) >= 0; }); };
-    var presDe = function(m){ return cursosNoAr.filter(function(c){ return c.classe === 'presencial' && c.municipios.indexOf(m) >= 0; }); };
+    var presDe = function(m){
+      if(window.PainelOferta && PainelOferta.disponivel()) return PainelOferta.doMunicipio(m).map(function(o){ return { curso: o.curso, fonte: o.fonte, area: o.area, classe: 'presencial', municipios: o.municipios }; });
+      return cursosNoAr.filter(function(c){ return c.classe === 'presencial' && c.municipios.indexOf(m) >= 0; });
+    };
     var onlDe = function(m){ return onlineTodos.concat(cursosNoAr.filter(function(c){ return c.classe === 'online' && !temOnline(c) && c.municipios.indexOf(m) >= 0; })); };
     linhasMun = MUNICIPIOS.map(function(m){
       return { m: m, pres: presDe(m).length, onl: onlDe(m).length, vag: doMun(vagasNoAr, m).length, buscas: buscasCidade[m] || 0 };
     });
     var m = estado.munFiltro;
     if(!m){
-      $('vgTabelaMun').innerHTML = '<thead><tr><th>Município</th><th class="direita">Cursos presenciais</th><th class="direita">Cursos online</th><th class="direita">Vagas</th>' +
+      $('vgTabelaMun').innerHTML = '<thead><tr><th>Município</th><th class="direita" title="Cursos presenciais oferecidos hoje no município (município + título + origem)">Cursos presenciais (hoje)</th><th class="direita">Cursos online</th><th class="direita">Vagas</th>' +
         '<th class="direita">Consultas (' + estado.dias + ' dias)</th></tr></thead><tbody>' +
         linhasMun.map(function(l){
           return '<tr><td>' + esc(l.m) + '</td><td class="direita num">' + fmt(l.pres) + '</td><td class="direita num">' + fmt(l.onl) + '</td><td class="direita num">' + (estado.vagas ? fmt(l.vag) : '–') + '</td>' +
@@ -334,26 +352,36 @@
     var nA = estado.cobertura ? estado.cobertura.areas.length : 0;
     var noBloco = function(x, ms){ return (x.municipios || []).some(function(m){ return ms.indexOf(m) !== -1; }); };
     var onlineTodos = cursosNoAr.filter(function(c){ return c.classe === 'online' && (c.municipios || []).indexOf('Online') >= 0; }).length;
-    var linhas = blocos.map(function(b){
-      var ms = b.municipios.filter(function(m){ return TODOS_MUNICIPIOS.indexOf(m) !== -1; });
-      return { nome: b.nome, n: ms.length,
+    /* ofertas = município + título + origem (soma por município); distintos = título + origem, uma vez só no conjunto */
+    var oferta = !!(window.PainelOferta && PainelOferta.disponivel());
+    var linhaDe = function(nome, ms){
+      return { nome: nome, n: ms.length,
         alc: ms.filter(function(m){ return buscasCidade[m]; }).length,
         bus: ms.reduce(function(s, m){ return s + (buscasCidade[m] || 0); }, 0),
-        pres: cursosNoAr.filter(function(c){ return c.classe === 'presencial' && noBloco(c, ms); }).length,
+        of: oferta ? PainelOferta.totalOfertas(ms) : null,
+        dist: oferta ? PainelOferta.distintosEm(ms).length : cursosNoAr.filter(function(c){ return c.classe === 'presencial' && noBloco(c, ms); }).length,
         vag: vagasNoAr.filter(function(v){ return noBloco(v, ms); }).length,
         sem: nA ? ms.filter(function(m){ var linha = estado.cobertura.municipios[m] || {}; return estado.cobertura.areas.every(function(ar){ return !(linha[ar] && linha[ar][0]); }); }).length : null };
-    });
+    };
+    var msDe = function(b){ return b.municipios.filter(function(m){ return TODOS_MUNICIPIOS.indexOf(m) !== -1; }); };
+    var linhas = blocos.map(function(b){ return linhaDe(b.nome, msDe(b)); });
+    var ms47 = blocos.reduce(function(a, b){ return a.concat(msDe(b)); }, []);
+    var programa = linhaDe('Programa (3 blocos)', ms47);
+    programa.total = true;
+    var somaDist = linhas.reduce(function(s, l){ return s + l.dist; }, 0);
     t.innerHTML = '<thead><tr><th>Bloco</th><th class="direita">Municípios</th><th class="direita">Com consulta (' + estado.dias + ' dias)</th><th class="direita">Consultas</th>' +
-      '<th class="direita">Cursos presenciais</th><th class="direita">Vagas</th><th class="direita">Sem curso presencial</th></tr></thead><tbody>' +
-      linhas.map(function(l){
-        return '<tr><td>' + esc(l.nome) + '</td><td class="direita num">' + fmt(l.n) + '</td><td class="direita num">' + (estado.uso ? fmt(l.alc) + ' <small>de ' + fmt(l.n) + '</small>' : '–') + '</td>' +
-          '<td class="direita num">' + (estado.uso ? fmt(l.bus) : '–') + '</td><td class="direita num">' + fmt(l.pres) + '</td><td class="direita num">' + (estado.vagas ? fmt(l.vag) : '–') + '</td>' +
+      '<th class="direita" title="Ofertas hoje: município + título + origem. Um curso em 3 municípios = 3 ofertas.">Ofertas presenciais (hoje)</th>' +
+      '<th class="direita" title="Cursos distintos hoje: título + origem, contados uma vez no bloco.">Cursos presenciais distintos (hoje)</th><th class="direita">Vagas</th><th class="direita">Sem curso presencial</th></tr></thead><tbody>' +
+      linhas.concat([programa]).map(function(l){
+        return '<tr' + (l.total ? ' class="total"' : '') + '><td>' + (l.total ? '<b>' + esc(l.nome) + '</b>' : esc(l.nome)) + '</td><td class="direita num">' + fmt(l.n) + '</td><td class="direita num">' + (estado.uso ? fmt(l.alc) + ' <small>de ' + fmt(l.n) + '</small>' : '–') + '</td>' +
+          '<td class="direita num">' + (estado.uso ? fmt(l.bus) : '–') + '</td><td class="direita num">' + (l.of == null ? '–' : fmt(l.of)) + '</td><td class="direita num">' + fmt(l.dist) + '</td><td class="direita num">' + (estado.vagas ? fmt(l.vag) : '–') + '</td>' +
           '<td class="direita num">' + (l.sem == null ? '–' : (l.sem ? '<b style="color:' + AMBAR + '">' + fmt(l.sem) + '</b>' : '0')) + '</td></tr>';
       }).join('') + '</tbody>';
     var nota = $('vgBlocosNota');
-    var ms47 = blocos.reduce(function(a, b){ return a.concat(b.municipios); }, []);
-    var unicosPrograma = cursosNoAr.filter(function(c){ return c.classe === 'presencial' && noBloco(c, ms47); }).length;
-    if(nota) nota.textContent = 'Os ' + fmt(onlineTodos) + ' cursos online valem para todos os blocos e não entram na coluna de presenciais. Um curso presencial oferecido em mais de um bloco conta em cada um deles (ofertas por bloco); cursos presenciais distintos no programa: ' + fmt(unicosPrograma) + '. "Sem curso presencial" = municípios sem nenhum curso presencial na própria cidade.';
+    if(nota) nota.textContent = (oferta ? 'Oferta de ' + dataBR(PainelOferta.atualizado()) + '. Oferta presencial = município + título + origem: o mesmo curso em 3 municípios conta 3 ofertas. Cursos distintos = título + origem, contados uma vez. ' +
+        'Um curso oferecido em municípios de mais de um bloco entra nos distintos de cada bloco: a soma dos distintos dos blocos (' + fmt(somaDist) + ') pode ser maior que os distintos do programa (' + fmt(programa.dist) + '), e a linha "Programa" conta cada curso uma vez. '
+        : 'A oferta atual por município ainda não foi gerada: as colunas de cursos usam o histórico acumulado (cursos que já passaram por municípios do bloco) e a coluna de ofertas fica vazia até o próximo retrato semanal. ') +
+      'Os ' + fmt(onlineTodos) + ' cursos online valem para todos os blocos e não entram nas colunas de presenciais. "Sem curso presencial" = municípios sem nenhum curso presencial na própria cidade.';
   }
 
   /* mapa: bolha = buscas no período; cinza = ninguém buscou; contorno âmbar = nenhum curso presencial na cidade */
@@ -473,7 +501,7 @@
     var out = [];
     out.push(sem.length ? 'Municípios sem nenhuma consulta no período (' + sem.length + '): ' + sem.join(', ') + '.' : 'Todos os municípios do programa foram consultados no período.');
     var nomeB = (window.PainelBloco && PainelBloco.nome()) ? ' · ' + PainelBloco.nome() : '';
-    if(estado.cursos) out.push('Cursos no portal (retrato de ' + dataBR(estado.cursos.atualizado) + nomeB + '): ' + fmt(presentes(estado.cursos, 'cursos').filter(noBlocoCurso).length) + '.');
+    if(estado.cursos){ var cr = contarCursosEscopo(presentes(estado.cursos, 'cursos')); out.push('Cursos no portal (' + (cr.oferta ? 'oferta de ' + dataBR(PainelOferta.atualizado()) : 'retrato de ' + dataBR(estado.cursos.atualizado) + ', histórico acumulado') + nomeB + '): ' + fmt(cr.total) + (cr.oferta ? ' (' + fmt(cr.pres) + ' presenciais + ' + fmt(cr.onl) + ' online)' : '') + '.'); }
     if(estado.vagas) out.push('Vagas no portal (retrato de ' + dataBR(estado.vagas.atualizado) + nomeB + '): ' + fmt(presentes(estado.vagas, 'vagas').filter(noBlocoVaga).length) + '.');
     if(estado.cobertura){
       var v = municipiosComVazio(), nA = estado.cobertura.areas.length;
@@ -490,6 +518,7 @@
 
   /* botão Atualizar: relê os arquivos de dados e redesenha o que já está montado; os filtros ficam como estão */
   function recarregar(){
+    if(window.PainelOferta) PainelOferta.recarregar();
     promessaArquivos = null; INDICE_CURSOS = null;
     return carregarArquivos().then(function(){
       if($('aba-visao')) desenhar();
