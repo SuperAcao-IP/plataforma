@@ -75,11 +75,15 @@
 
   function montar(){
     var T = TIPOS[tipo], h = H(), lista = itens(), ult = ultima();
+    /* com um bloco escolhido, os números do topo contam só o que é do bloco (cursos: mais os online, que valem para todos) */
+    var BLk = window.PainelBloco ? PainelBloco.municipios() : null;
+    if(BLk) lista = lista.filter(function(c){ return c.municipios.some(function(m){ return BLk.indexOf(m) !== -1; }) || (tipo === 'cursos' && c.municipios.indexOf('Online') !== -1); });
+    var escopo = BLk ? ' · ' + PainelBloco.nome() + (tipo === 'cursos' ? ' (inclui os online)' : '') : '';
     var novos = lista.filter(function(c){ return c.primeira === ult; }).length, agora = lista.filter(noAr).length;
     $('hStatus').textContent = 'Histórico de ' + T.nomes + ' de ' + dataBR(h.semanas[0]) + ' a ' + dataBR(ult) + ' · ' + h.semanas.length + ' retrato(s) semanal(is).';
     $('hKpis').innerHTML =
-      '<div class="kpi"><p class="rotulo">' + (tipo === 'cursos' ? 'Cursos' : 'Vagas') + ' que já passaram</p><p class="valor num">' + fmt(lista.length) + '</p><p class="nota">sem repetir</p></div>' +
-      '<div class="kpi"><p class="rotulo">No portal agora</p><p class="valor num">' + fmt(agora) + '</p><p class="nota">no retrato de ' + dataBR(ult) + '</p></div>' +
+      '<div class="kpi"><p class="rotulo">' + (tipo === 'cursos' ? 'Cursos' : 'Vagas') + ' que já passaram</p><p class="valor num">' + fmt(lista.length) + '</p><p class="nota">sem repetir' + esc(escopo) + '</p></div>' +
+      '<div class="kpi"><p class="rotulo">No portal agora</p><p class="valor num">' + fmt(agora) + '</p><p class="nota">no retrato de ' + dataBR(ult) + esc(escopo) + '</p></div>' +
       '<div class="kpi"><p class="rotulo">' + (tipo === 'cursos' ? 'Novos' : 'Novas') + ' na última semana</p><p class="valor num" style="color:var(--verde)">' + fmt(novos) + '</p><p class="nota">entraram em ' + dataBR(ult) + '</p></div>' +
       '<div class="kpi"><p class="rotulo">Já ' + (tipo === 'cursos' ? 'saíram' : 'fecharam ou saíram') + '</p><p class="valor num">' + fmt(lista.length - agora) + '</p><p class="nota">não estão mais no portal</p></div>';
     $('hTitulo').textContent = tipo === 'cursos' ? 'Cursos' : 'Vagas';
@@ -203,5 +207,5 @@
 
   window.HistoricoCursos = { abrir: abrir };
   /* quando o bloco muda no alto do painel, refaz a lista (se a aba já foi aberta) */
-  window.addEventListener('painel:bloco', function(){ try{ if($('hTabela') && $('hTabela').innerHTML){ opcoesMunicipio(); desenhar(); } }catch(e){} });
+  window.addEventListener('painel:bloco', function(){ try{ if($('hTabela') && $('hTabela').innerHTML) montar(); }catch(e){} });
 })();
