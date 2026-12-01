@@ -29,10 +29,12 @@ const RAIZ = path.join(__dirname, "..");
 const ARQ_CURSOS = path.join(RAIZ, "dados", "historico-cursos.json");
 const ARQ_VAGAS = path.join(RAIZ, "dados", "historico-vagas.json");
 const ARQ_COBERTURA = path.join(RAIZ, "dados", "cobertura.json");
+const ARQ_OFERTA = path.join(RAIZ, "dados", "oferta-atual.json");
 const ARQ_STATUS_TRAMPOLIM = path.join(RAIZ, "dados", "status-trampolim.json");
 const args = process.argv.slice(2);
 const SIMULAR = args.includes("--simular");
 const SEM_VAGAS = args.includes("--sem-vagas");
+const SO_OFERTA = args.includes("--so-oferta-atual");   // só (re)gera dados/oferta-atual.json: não mexe em nenhum histórico nem na cobertura
 const iImp = args.indexOf("--importar");
 const PASTA_IMPORTAR = iImp >= 0 ? path.resolve(args[iImp + 1] || "") : "";
 const iRel = args.indexOf("--relatorio");
@@ -50,6 +52,38 @@ const chaveVaga = r => [semAcento(r.fonte), r.id != null && r.id !== "" ? String
 function cargaH(c){ const m = String(c || "").match(/\d+(?:[.,]\d+)?/); return m ? parseFloat(m[0].replace(",", ".")) : null; }
 const kb = n => Math.round(n / 1024) + " KB";
 
+/* ---------- municípios: grafia canônica ----------
+   Compara sem acento, sem maiúsculas e com qualquer apóstrofo (' ´ ` ’) igual. Se o nome bate com um município do programa
+   (dados/municipios.js), vira a grafia oficial; senão fica como veio (cidades vizinhas fora do programa). */
+let OFICIAIS = new Map();
+const normMun = s => semAcento(s).replace(/[´`’‘]/g, "'").replace(/\s+/g, " ").trim();
+const definirMunicipiosOficiais = lista => { OFICIAIS = new Map((lista || []).map(m => [normMun(m), m])); };
+const municipioCanonico = nome => { const t = String(nome == null ? "" : nome).trim(); return t ? (OFICIAIS.get(normMun(t)) || t) : t; };
+
+/* ---------- oferta ATUAL de cursos presenciais ----------
+   Regra de contagem: a unidade é município + título + origem (fonte). A mesma oferta não se repete no mesmo município;
+   o mesmo curso em municípios diferentes conta em cada um. Só entram as linhas do retrato de hoje: curso que saiu de um
+   município não aparece aqui (ele continua no histórico acumulado, em dados/historico-cursos.json). */
+function ofertaAtual(linhasCursos){
+  const por = new Map();
+  for(const l of linhasCursos){
+    if(!l.curso || !l.fonte || classe(l.modalidade) !== "presencial") continue;
+    const mun = municipioCanonico((l.municipio || "").trim());
+    if(!mun || mun === "Online") continue;
+    const k = chaveCurso(l);
+    let o = por.get(k);
+    if(!o){ o = { k, curso: String(l.curso).trim(), fonte: l.fonte, area: l.area || "Outros", municipios: new Set() }; por.set(k, o); }
+    o.municipios.add(mun);
+  }
+  return [...por.values()].map(o => Object.assign({}, o, { municipios: [...o.municipios].sort((a, b) => a.localeCompare(b, "pt-BR")) }))
+    .sort((a, b) => a.fonte.localeCompare(b.fonte, "pt-BR") || a.curso.localeCompare(b.curso, "pt-BR"));
+}
+function textoOferta(ofertas){
+  return "{\n" + ` "atualizado": ${JSON.stringify(HOJE)},\n` +
+    ` "explicacao": ${JSON.stringify("Oferta ATUAL de cursos presenciais (retrato mais recente): para cada curso (origem + título), os municípios em que ele está sendo oferecido agora. Unidade de contagem: município + título + origem. Curso que saiu de um município não aparece aqui; o que já esteve em cada lugar fica em historico-cursos.json. Gerado por scripts/atualizar-historico.js: não edite à mão.")},\n` +
+    ` "ofertas": [\n` + ofertas.map(o => "  " + JSON.stringify(o)).join(",\n") + "\n ]\n}\n";
+}
+
 /* ---------- arquivo de histórico (genérico: cursos ou vagas) ----------
    No arquivo, "p" são índices em "semanas"; em memória viram um Set de datas (_d), para semanas novas ou importadas fora
    de ordem não bagunçarem os índices. primeira, ultima e semanas saem sempre de _d. */
@@ -61,6 +95,8 @@ function lerHistorico(arq, campo){
     if(Array.isArray(c.p)) c._d = new Set(c.p.map(i => j.semanas[i]).filter(Boolean));
     else c._d = new Set(j.semanas.filter(s => s >= c.primeira && s <= c.ultima));   // arquivo antigo, sem "p": estima pelo intervalo
     delete c.p;
+    /* só corrige a grafia (ex.: "d´Oeste" → "d'Oeste") e junta duplicatas de grafia; nenhum município ou semana é apagado */
+    if(Array.isArray(c.municipios)) c.municipios = [...new Set(c.municipios.map(municipioCanonico))];
   }
   return { atualizado: j.atualizado || "", semanas: j.semanas || [], itens };
 }
@@ -100,7 +136,7 @@ function acrescentar(hist, data, linhas, chave, montar, atualizar){
     const maisRecente = !c._d.size || data >= [...c._d].sort().pop();
     if(maisRecente) atualizar(c, l);
     c._d.add(data);
-    const mun = (l.municipio || "").trim() || "Online";
+    const mun = municipioCanonico((l.municipio || "").trim()) || "Online";
     if(!c.municipios.includes(mun)) c.municipios.push(mun);
   }
   if(!hist.semanas.includes(data)) hist.semanas.push(data);
@@ -406,6 +442,7 @@ function aplicar(arq, campo, linhas, acrescentarFn, explicacao, ordenar, podar){
 async function main(){
   if(PASTA_IMPORTAR){ console.log("Importando " + PASTA_IMPORTAR); importar(PASTA_IMPORTAR); return; }
   const { p } = carregarPortal();
+  definirMunicipiosOficiais(p.municipios);
   const nomeArea = id => (p.todasAreas().find(a => a.id === id) || {}).nome || "Outros";
   const falhas = [];
 
@@ -413,6 +450,13 @@ async function main(){
   const rc = await retratoCursos(p, nomeArea, falhas);
   console.log(`  ${rc.linhas.length} linhas · ${Object.entries(rc.fontes).map(([f, n]) => f + " " + n).join(" · ")}`);
   if(rc.linhas.length < 50) throw new Error(`o retrato dos cursos veio com só ${rc.linhas.length} linhas: provável falha das fontes; nada foi alterado`);
+  rc.linhas.forEach(l => { if(l.municipio) l.municipio = municipioCanonico(l.municipio); });   // grafia canônica antes de qualquer contagem
+  if(SO_OFERTA){
+    const of = ofertaAtual(rc.linhas);
+    fs.writeFileSync(ARQ_OFERTA, textoOferta(of), "utf8");
+    console.log(`Gravado só dados/oferta-atual.json: ${of.length} cursos presenciais, ${of.reduce((s, o) => s + o.municipios.length, 0)} ofertas (município + título + origem). Nenhum histórico foi tocado.`);
+    return;
+  }
   const cursos = aplicar(ARQ_CURSOS, "cursos", rc.linhas, acrescentarCursos, EXPL_CURSOS, ordemCursos, 0);
   const stTramp = gravarStatusTrampolim(rc.tramp, rc.sebraeLidos);
   if(stTramp) console.log(`  Trampolim: ${stTramp.lidos} títulos lidos, ${stTramp.aprovados} aprovados pelo filtro` + (stTramp.novosLidos == null ? " (primeiro registro: sem comparação)" : `, ${stTramp.novosLidos} novos lidos, ${stTramp.novosAprovados} novos aprovados`));
@@ -424,6 +468,7 @@ async function main(){
     ` "areas": ${JSON.stringify(cob.areas)},\n "municipios": {\n` +
     Object.entries(cob.municipios).map(([m, l]) => `  ${JSON.stringify(m)}: ${JSON.stringify(l)}`).join(",\n") + "\n }\n}\n";
   if(!SIMULAR) fs.writeFileSync(ARQ_COBERTURA, textoCob, "utf8");
+  if(!SIMULAR) fs.writeFileSync(ARQ_OFERTA, textoOferta(ofertaAtual(rc.linhas)), "utf8");
 
   let vagas = null, rv = null;
   if(!SEM_VAGAS){
@@ -442,4 +487,5 @@ async function main(){
   console.log(SIMULAR ? "Simulação: nada gravado." : "Gravado: dados/historico-cursos.json, dados/historico-vagas.json, dados/cobertura.json, dados/status-trampolim.json");
 }
 
-main().catch(e => { console.error("ERRO:", e.message); process.exit(1); });
+if(require.main === module) main().catch(e => { console.error("ERRO:", e.message); process.exit(1); });
+else module.exports = { acrescentar, acrescentarCursos, chaveCurso, cobertura, ofertaAtual, textoOferta, lerHistorico, gravarHistorico, definirMunicipiosOficiais, municipioCanonico, carregarPortal, retratoCursos };
