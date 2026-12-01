@@ -6,7 +6,7 @@ Versão consolidada de 01/12/2026
 
 ## 1. Panorama geral
 
-A plataforma oferece **220 cursos online gratuitos**, válidos para os 47 municípios, independentemente do bloco. Os principais provedores são o Aprenda Mais (MEC), com 86 cursos, o SENAI, com 25, o Mundi/IFSul, com 23, o Sebrae SP, com 17, e o +IFMG, com 14. O Trampolim SP contribui com **10 cursos online**, menos que os 35 (21 online e 14 presenciais) de 25/11, e o Cate, da Prefeitura de São Paulo, entrou como fonte nova, com 9 cursos.
+A plataforma oferece **221 cursos online gratuitos**, válidos para os 47 municípios, independentemente do bloco. Os principais provedores são o Aprenda Mais (MEC), com 86 cursos, o SENAI, com 26, o Mundi/IFSul, com 23, o Sebrae SP, com 17, e o +IFMG, com 14. O Trampolim SP contribui com **10 cursos online**, menos que os 35 (21 online e 14 presenciais) de 25/11, e o Cate, da Prefeitura de São Paulo, entrou como fonte nova, com 9 cursos.
 
 Entre as vagas, o portal mostra as **25 melhores vagas por município**, enquanto as vagas do **Trampolim SP aparecem todas**. Há **21 oportunidades remotas ou híbridas** entre essas vagas: as **19 integralmente remotas valem para todos os municípios**, e as 2 híbridas ficam ligadas ao local da vaga.
 
@@ -294,6 +294,7 @@ Uma vaga do Trampolim pode aparecer para cidades vizinhas, inclusive de blocos d
    - Listas de Jovem Aprendiz por município: completada no Piloto e marcada como "principalmente" no Bloco 2 e no Bloco 3.
    - Tabelas de vagas por município: incluída a linha com o total distinto do Trampolim por bloco.
    - Jovem Aprendiz: as vagas de aprendiz passaram a entrar na área "Jovem Aprendiz" da lista por área de cada bloco (Piloto 8+10=18, Bloco 2 13+24=37, Bloco 3 21+20=41), de modo que a lista por área soma 61, 133 e 87 ofertas. A lista por instituição continua somando 51, 109 e 67, porque as vagas de aprendiz são de empresas e não de instituições de curso. As vagas presenciais (209, 310 e 338) seguem sem Jovem Aprendiz.
+   - Cursos online: 221 (e não 220). O portal conta cada título por fonte e modalidade, e um curso do SENAI com o mesmo título em duas modalidades conta duas vezes; por isso o SENAI passou de 25 para 26. Soma por provedor: Aprenda Mais 86, SENAI 26, Mundi/IFSul 23, Sebrae SP 17, +IFMG 14, Trampolim 10, Cate 9 e outros 36 = 221.
    Além disso: a versão anterior dizia que "o Bloco 2 tem o maior total de vagas (310), seguido do Bloco 3 (338)". Pelos números, o maior total é o do **Bloco 3 (338)**, depois o Bloco 2 (310) e o Piloto (209). Os números não foram alterados; só a frase. A frase "os totais crescem com o número de municípios" foi trocada por médias por município (26, 26 e 13), calculadas com os mesmos números.
 2. **Ordem da tabela de consultas do Bloco 3:** na instrução, Iracemápolis (28) aparecia no fim da lista. Foi colocada na posição que seu valor tem na ordem decrescente. Os valores não mudaram.
 3. **Total de vagas do Trampolim por bloco × tabela por município:** o total do bloco conta cada vaga uma vez; a soma por município é maior, porque a mesma vaga é visível em cidades vizinhas. Está explicado nas fontes. O mesmo vale para a soma dos blocos no histórico (432 × 326).
