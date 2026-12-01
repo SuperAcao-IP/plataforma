@@ -157,11 +157,22 @@ async function auditarAcessos(){
   /* a planilha real tem coluna "bloco"? compara com o bloco calculado pelo município (só contagens) */
   const colBloco = cabP.find(c => /^bloco$/.test(norm(c).replace(/[^a-z0-9]/g, "")));
   if(colBloco){
-    const rotulo = x => String(x[colBloco] == null ? "" : x[colBloco]).trim();
-    const doMun = mun => { const b = BLOCOS.find(b => b.municipios.some(m => norm(m) === norm(mun))); return b ? b.nome : ""; };
-    const dist = {}; let diverge = 0, comparaveis = 0;
-    r.pessoas.forEach((x, i) => { const rot = rotulo(x), calc = doMun(pessoas[i].mun); dist[rot || "(vazio)"] = (dist[rot || "(vazio)"] || 0) + 1; if(pessoas[i].email){ comparaveis++; if(norm(rot) !== norm(calc) && !(rot === "" && calc === "")) diverge++; } });
-    a.coluna_bloco = { valores: dist, divergentes_do_calculo_por_municipio: diverge, comparadas: comparaveis };
+    /* o rótulo da planilha vem como "Piloto", "Bloco 2", "bloco 3", "Administrativo"...: normaliza antes de comparar */
+    const canon = t => { const n = norm(t); return /piloto/.test(n) ? "piloto" : /bloco\s*2/.test(n) ? "bloco2" : /bloco\s*3/.test(n) ? "bloco3" : n === "" ? "" : n; };
+    const canonCalc = b => b ? (/piloto/i.test(b.nome) ? "piloto" : /2/.test(b.nome) ? "bloco2" : "bloco3") : "";
+    const doMun = mun => canonCalc(BLOCOS.find(b => b.municipios.some(m => norm(m) === norm(mun))));
+    const dist = {}, cruz = { igual: 0, planilha_vazia_municipio_de_bloco: 0, planilha_com_bloco_municipio_fora: 0, bloco_diferente: 0, administrativo: 0, administrativo_com_municipio_de_bloco: 0 };
+    r.pessoas.forEach((x, i) => {
+      const rot = canon(String(x[colBloco] == null ? "" : x[colBloco]).trim()), calc = doMun(pessoas[i].mun);
+      dist[rot || "(vazio)"] = (dist[rot || "(vazio)"] || 0) + 1;
+      if(!pessoas[i].email) return;
+      if(rot === "administrativo"){ cruz.administrativo++; if(calc) cruz.administrativo_com_municipio_de_bloco++; return; }
+      if(rot === calc) cruz.igual++;
+      else if(!rot && calc) cruz.planilha_vazia_municipio_de_bloco++;
+      else if(rot && !calc) cruz.planilha_com_bloco_municipio_fora++;
+      else cruz.bloco_diferente++;
+    });
+    a.coluna_bloco = { valores_normalizados: dist, comparacao: cruz };
   }
   R.acessos = a;
   p(`- pessoas: ${num(a.pessoas_linhas)} linhas, ${num(comEmail.length)} com e-mail reconhecido (${a.linhas_sem_email_ignoradas} sem e-mail) · logins: ${num(a.logins_linhas)} linhas`);
@@ -169,7 +180,11 @@ async function auditarAcessos(){
   p(`- colunas reconhecidas: município ${a.reconhece_municipio ? "sim" : "NÃO"}, primeiro acesso ${a.reconhece_primeiro ? "sim" : "NÃO"}, último acesso ${a.reconhece_ultimo ? "sim" : "NÃO"}`);
   p(`- classificação: em algum bloco ${num(a.pessoas_em_algum_bloco)} (${BLOCOS.map(b => b.nome + " " + a.pessoas_por_bloco[b.nome]).join(", ")}) · sem município ${num(a.pessoas_sem_municipio)} · com município fora dos blocos ${num(a.pessoas_fora_dos_blocos_com_municipio)}`);
   p(`- janelas: ativas em 30 dias ${num(a.ativas_30_dias_regra_nova)} (regra nova) × ${num(a.ativas_30_dias_regra_antiga)} (regra antiga, 31 dias) · novas em 7 dias ${num(a.novas_7_dias_regra_nova)} × ${num(a.novas_7_dias_regra_antiga)} (regra antiga, 8 dias)`);
-  if(a.coluna_bloco) p(`- a planilha tem coluna "bloco": valores ${Object.entries(a.coluna_bloco.valores).map(([k, v]) => `${k} ${v}`).join(", ")} · divergem do bloco calculado pelo município em ${num(a.coluna_bloco.divergentes_do_calculo_por_municipio)} de ${num(a.coluna_bloco.comparadas)} pessoas`);
+  if(a.coluna_bloco){ const c = a.coluna_bloco.comparacao;
+    p(`- a planilha tem coluna "bloco" (rótulos normalizados): ${Object.entries(a.coluna_bloco.valores_normalizados).map(([k, v]) => `${k} ${v}`).join(", ")}`);
+    p(`  · confronto com o bloco calculado pelo município: iguais ${num(c.igual)} · planilha sem bloco mas município de bloco ${num(c.planilha_vazia_municipio_de_bloco)} · planilha com bloco mas município fora dos blocos ${num(c.planilha_com_bloco_municipio_fora)} · blocos diferentes ${num(c.bloco_diferente)}`);
+    p(`  · rótulo "administrativo": ${num(c.administrativo)} pessoas, das quais ${num(c.administrativo_com_municipio_de_bloco)} têm município de algum bloco e HOJE entram na contagem desse bloco no painel`);
+  }
   if(!a.reconhece_email) R.avisos.push("a planilha real não tem coluna de e-mail reconhecível");
 }
 
