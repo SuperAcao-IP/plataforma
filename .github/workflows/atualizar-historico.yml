@@ -49,7 +49,14 @@ jobs:
       - name: Montar o retrato da semana e atualizar o histórico
         id: hist
         continue-on-error: true
-        run: node scripts/atualizar-historico.js --relatorio relatorio-historico.md
+        run: |
+          # guarda a versão anterior do histórico para conferir, no fim, que nada se perdeu
+          mkdir -p /tmp/anterior/dados
+          cp dados/historico-cursos.json /tmp/anterior/dados/historico-cursos.json
+          node scripts/atualizar-historico.js --relatorio relatorio-historico.md
+          # confere que histórico, oferta atual e cobertura são da MESMA coleta e que o histórico foi preservado;
+          # se falhar, o passo falha e nada é publicado na main
+          node scripts/verificar-coerencia-dados.js . --anterior /tmp/anterior
 
       - name: Publicar na main
         if: ${{ steps.hist.outcome == 'success' }}

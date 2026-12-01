@@ -951,8 +951,9 @@ window.addEventListener('load', function(){ window.__mostrarErros(); });
     }
     var setSub = function(id, base, geralAviso){ var el = $(id); if(el) el.textContent = base + (munBlocoUso ? geralAviso : ''); };
     setSub('subCidadesUso', 'Município escolhido pelo visitante.', ' Só os municípios do ' + nomeBlocoUso + '.');
-    setSub('subCursosUso', 'Cliques para abrir o curso na plataforma de origem.', servidorFiltraUso ? ' Cliques de visitantes com município do ' + nomeBlocoUso + '.' : ' ' + SELO_GERAL_USO + ' (o servidor ainda não separa por bloco).');
-    setSub('subVagasUso', 'Cliques para abrir a vaga no site de origem.', servidorFiltraUso ? ' Cliques de visitantes com município do ' + nomeBlocoUso + '.' : ' ' + SELO_GERAL_USO + ' (o servidor ainda não separa por bloco).');
+    var semMun = j && j.sem_municipio;
+    setSub('subCursosUso', 'Cliques para abrir o curso na plataforma de origem.', servidorFiltraUso ? ' Cliques de visitantes com município do ' + nomeBlocoUso + (semMun ? '; ' + fmt(semMun.cursos) + ' cliques sem município identificado não entram em nenhum bloco' : '') + '.' : ' ' + SELO_GERAL_USO + ' (o servidor ainda não separa por bloco).');
+    setSub('subVagasUso', 'Cliques para abrir a vaga no site de origem.', servidorFiltraUso ? ' Cliques de visitantes com município do ' + nomeBlocoUso + (semMun ? '; ' + fmt(semMun.vagas) + ' cliques sem município identificado não entram em nenhum bloco' : '') + '.' : ' ' + SELO_GERAL_USO + ' (o servidor ainda não separa por bloco).');
     var cidadesUso = (j.cidades || []).filter(function(c){ return !munBlocoUso || munBlocoUso.indexOf(c.cidade) !== -1; });   // só as cidades do bloco escolhido
     $('tb-cidades').innerHTML = cidadesUso.length
       ? cidadesUso.map(function(c){

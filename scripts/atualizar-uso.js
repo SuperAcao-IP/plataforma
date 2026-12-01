@@ -43,20 +43,32 @@ function janela(j){
   const lacunas = {}; (j.lacunas || []).forEach(x => { const k = (x.cidade || "?") + "|" + (x.area || "?"); lacunas[k] = (lacunas[k] || 0) + (x.vezes || 0); });
   const cursos = {}; (j.cursos || []).forEach(x => { const k = (x.item || "Sem nome") + "|" + (x.fonte || ""); cursos[k] = (cursos[k] || 0) + (x.cliques || 0); });
   const vagas = {}; (j.vagas || []).forEach(x => { const k = (x.item || "Sem nome") + "|" + (x.fonte || ""); vagas[k] = (vagas[k] || 0) + (x.cliques || 0); });   // só existe se o Worker enviar (docs/PEDIDO-WORKER.md)
-  return { sessoes: sessoesPorEv.visitou || 0, eventos, cidades, lacunas, cursos, vagas };
+  /* Worker v2: totais completos por origem e preparação (null quando o Worker ainda é o atual) */
+  const origemC = Array.isArray(j.origem_cursos) ? {} : null; (j.origem_cursos || []).forEach(x => { origemC[x.fonte || "?"] = (origemC[x.fonte || "?"] || 0) + (x.cliques || 0); });
+  const origemV = Array.isArray(j.origem_vagas) ? {} : null; (j.origem_vagas || []).forEach(x => { origemV[x.fonte || "?"] = (origemV[x.fonte || "?"] || 0) + (x.cliques || 0); });
+  const prepTotal = typeof j.preparacao_total === "number" ? j.preparacao_total : null;
+  return { sessoes: sessoesPorEv.visitou || 0, eventos, cidades, lacunas, cursos, vagas, origemC, origemV, prepTotal };
 }
 /* a − b, campo a campo, sem negativos */
 const menos = (a, b) => { const o = {}; Object.keys(a).forEach(k => { const v = (a[k] || 0) - ((b && b[k]) || 0); if(v > 0) o[k] = v; }); return o; };
 function semana(fimMs, atual, anterior, aproximado){
   const d = anterior ? {
     sessoes: Math.max(0, atual.sessoes - anterior.sessoes), eventos: menos(atual.eventos, anterior.eventos),
-    cidades: menos(atual.cidades, anterior.cidades), lacunas: menos(atual.lacunas, anterior.lacunas), cursos: menos(atual.cursos, anterior.cursos), vagas: menos(atual.vagas, anterior.vagas)
+    cidades: menos(atual.cidades, anterior.cidades), lacunas: menos(atual.lacunas, anterior.lacunas), cursos: menos(atual.cursos, anterior.cursos), vagas: menos(atual.vagas, anterior.vagas),
+    origemC: atual.origemC && anterior.origemC ? menos(atual.origemC, anterior.origemC) : null,
+    origemV: atual.origemV && anterior.origemV ? menos(atual.origemV, anterior.origemV) : null,
+    prepTotal: atual.prepTotal != null && anterior.prepTotal != null ? Math.max(0, atual.prepTotal - anterior.prepTotal) : null
   } : atual;
   const lacunas = Object.entries(d.lacunas).map(([k, v]) => { const [cidade, area] = k.split("|"); return { cidade, area, vezes: v }; }).sort((x, y) => y.vezes - x.vezes);
-  const cursos = Object.entries(d.cursos).map(([k, v]) => { const [item, fonte] = k.split("|"); return { item, fonte, cliques: v }; }).sort((x, y) => y.cliques - x.cliques).slice(0, 20);
-  const vagas = Object.entries(d.vagas || {}).map(([k, v]) => { const [item, fonte] = k.split("|"); return { item, fonte, cliques: v }; }).sort((x, y) => y.cliques - x.cliques).slice(0, 20);
+  const cursos = Object.entries(d.cursos).map(([k, v]) => { const [item, fonte] = k.split("|"); return { item, fonte, cliques: v }; }).sort((x, y) => y.cliques - x.cliques).slice(0, 30);
+  const vagas = Object.entries(d.vagas || {}).map(([k, v]) => { const [item, fonte] = k.split("|"); return { item, fonte, cliques: v }; }).sort((x, y) => y.cliques - x.cliques).slice(0, 30);
   const o = { inicio: dataISO(fimMs - 6 * 864e5), fim: dataISO(fimMs), aproximado: !!aproximado, sessoes: d.sessoes, eventos: d.eventos, cidades: d.cidades, lacunas, cursos };
   if(vagas.length) o.vagas = vagas;
+  /* totais completos (exatos) da semana, só quando o Worker novo os informou */
+  const lista = m => Object.entries(m).map(([fonte, cliques]) => ({ fonte, cliques })).sort((x, y) => y.cliques - x.cliques);
+  if(d.origemC) o.origem_cursos = lista(d.origemC);
+  if(d.origemV) o.origem_vagas = lista(d.origemV);
+  if(d.prepTotal != null) o.preparacao_total = d.prepTotal;
   return o;
 }
 
