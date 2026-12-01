@@ -39,7 +39,8 @@
 
   /* ---------- carregamento dos arquivos (uma vez) ---------- */
   function json(arq){
-    return fetch(arq + '?t=' + Date.now()).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).catch(function(){ return null; });
+    /* cache: 'no-cache' = o navegador pergunta ao servidor se mudou (resposta 304 não baixa o arquivo de novo) */
+    return fetch(arq, { cache: 'no-cache' }).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).catch(function(){ return null; });
   }
   var promessaArquivos = null;
   function carregarArquivos(){
@@ -479,6 +480,14 @@
     if($('cobAuto')) carregarArquivos().then(desenharCobertura).catch(falhou('vazios'));
   });
 
-  window.VisaoGeral = { abrir: abrirVisao, abrirVazios: abrirVazios, linhasResumo: linhasResumo, carregarArquivos: carregarArquivos,
+  /* botão Atualizar: relê os arquivos de dados e redesenha o que já está montado; os filtros ficam como estão */
+  function recarregar(){
+    promessaArquivos = null; INDICE_CURSOS = null;
+    return carregarArquivos().then(function(){
+      if($('aba-visao')) desenhar();
+      if($('cobAuto') && $('cobAuto').innerHTML) desenharCobertura();
+    }).catch(falhou('visão geral'));
+  }
+  window.VisaoGeral = { recarregar: recarregar, abrir: abrirVisao, abrirVazios: abrirVazios, linhasResumo: linhasResumo, carregarArquivos: carregarArquivos,
                         origemCurso: origemCurso, historicos: function(){ return { cursos: estado.cursos, vagas: estado.vagas }; } };
 })();

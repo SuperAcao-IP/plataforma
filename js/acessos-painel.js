@@ -24,7 +24,11 @@
     var d = m ? new Date(+m[3], +m[2] - 1, +m[1]) : new Date(v);
     return isNaN(d.getTime()) ? null : d;
   }
-  function campo(obj, re){ var k = Object.keys(obj).filter(function(x){ return re.test(x); })[0]; return k ? obj[k] : ''; }
+  /* o cabeçalho é comparado sem maiúsculas, acentos, espaços nem hífens: "E-mail", "e-mail ", "EMAIL" e "Email" são o mesmo */
+  var chaveCab = function(s){ return norm(s).replace(/[^a-z0-9]/g, ''); };
+  function campo(obj, re){ var k = Object.keys(obj).filter(function(x){ return re.test(chaveCab(x)); })[0]; return k ? obj[k] : ''; }
+  /* janelas em dias corridos: "últimos 30 dias" = hoje e os 29 anteriores (e não 31 dias); "últimos 7" = hoje e os 6 anteriores */
+  var JANELA_ATIVAS = 30, JANELA_NOVAS = 7;
 
   function mensagem(html){ $('acStatus').innerHTML = html; $('acResultados').classList.add('oculto'); }
   var COMO_CONFIGURAR = 'Para ligar esta aba, atualize o Apps Script da planilha para a versão v8 e cadastre a propriedade <b>PAINEL_CHAVE</b> ' +
@@ -41,7 +45,14 @@
       .then(function(r){ return r.json(); })
       .then(function(r){
         carregando = false;
-        if(r.status === 200 && Array.isArray(r.pessoas)){ D = preparar(r); montar(); return; }
+        if(r.status === 200 && Array.isArray(r.pessoas)){
+          var prep = preparar(r);
+          if(r.pessoas.length && !prep.pessoas.length){
+            /* a planilha trouxe linhas, mas nenhuma com e-mail reconhecido: avisa em vez de mostrar "0 pessoas" */
+            return mensagem('A planilha trouxe ' + r.pessoas.length + ' linha(s), mas não encontrei a coluna de e-mail. Cabeçalhos recebidos: <b>' + esc(prep.cabecalhos.join(', ')) + '</b>. A coluna precisa se chamar "email" ou "e-mail" (maiúsculas e acentos não importam).');
+          }
+          D = prep; montar(); return;
+        }
         if(r.status === 401) return mensagem('A planilha respondeu que a chave do painel não confere com a propriedade <b>PAINEL_CHAVE</b> do Apps Script. Confira as duas.');
         if(r.status === 503) return mensagem('O Apps Script já está na versão nova, mas falta cadastrar a propriedade <b>PAINEL_CHAVE</b>. ' + COMO_CONFIGURAR);
         mensagem('O Apps Script da planilha ainda não tem a função de acessos. ' + COMO_CONFIGURAR);
@@ -51,7 +62,7 @@
 
   function preparar(r){
     var pessoas = r.pessoas.map(function(p){
-      var email = String(campo(p, /^e-?mail$/) || '').trim().toLowerCase();
+      var email = String(campo(p, /^e?mail/) || '').trim().toLowerCase();
       return {
         email: email,
         municipio: String(campo(p, /munic/) || '').trim(),
@@ -60,9 +71,9 @@
         acessos: Number(campo(p, /^acessos?$/)) || 0
       };
     }).filter(function(p){ return p.email; });
-    var logins = (r.logins || []).map(function(l){ return { email: String(campo(l, /e-?mail/) || '').toLowerCase(), quando: data(campo(l, /data|hora/)) }; })
+    var logins = (r.logins || []).map(function(l){ return { email: String(campo(l, /mail/) || '').trim().toLowerCase(), quando: data(campo(l, /data|hora/)) }; })
       .filter(function(l){ return l.email && l.quando; });
-    return { pessoas: pessoas, logins: logins, versao: r.versao || '' };
+    return { pessoas: pessoas, logins: logins, versao: r.versao || '', ignoradas: r.pessoas.length - pessoas.length, cabecalhos: r.pessoas.length ? Object.keys(r.pessoas[0]) : [] };
   }
 
   var hoje0 = function(){ var d = new Date(); d.setHours(0, 0, 0, 0); return d; };
@@ -117,16 +128,23 @@
   }
   function montarBase(){
     var P = D.pessoas, temMun = P.some(function(p){ return p.municipio; });
-    var ativos30 = P.filter(function(p){ var d = diasDesde(p.ultimo); return d != null && d <= 30; }).length;
-    var novos7 = P.filter(function(p){ var d = diasDesde(p.primeiro); return d != null && d <= 7; }).length;
+    var ativos30 = P.filter(function(p){ var d = diasDesde(p.ultimo); return d != null && d < JANELA_ATIVAS; }).length;
+    var novos7 = P.filter(function(p){ var d = diasDesde(p.primeiro); return d != null && d < JANELA_NOVAS; }).length;
     var munComAlguem = {};
     P.forEach(function(p){ if(p.municipio) munComAlguem[norm(p.municipio)] = 1; });
     var semNinguem = MUNICIPIOS.filter(function(m){ return !munComAlguem[norm(m)]; });
-    $('acStatus').textContent = P.length + ' pessoas na aba "emails"' + (D.logins.length ? ' · ' + D.logins.length + ' logins registrados na aba "acessos_log"' : '') + '.';
+    /* quem não é de nenhum bloco continua valendo em "Todos os blocos": aqui ele aparece classificado */
+    var BlSel = window.PainelBloco && PainelBloco.municipios();
+    var munDosBlocos = []; ((window.PainelBloco && PainelBloco.lista()) || []).forEach(function(b){ munDosBlocos = munDosBlocos.concat(b.municipios); });
+    var semMunicipio = P.filter(function(p){ return !p.municipio; }).length;
+    var foraDosBlocos = P.filter(function(p){ return p.municipio && munDosBlocos.length && !munDosBlocos.some(function(m){ return norm(m) === norm(p.municipio); }); }).length;
+    var classif = (!BlSel && (semMunicipio || foraDosBlocos)) ? ' · ' + semMunicipio + ' sem município e ' + foraDosBlocos + ' fora dos municípios do programa (contam só em "Todos os blocos")' : '';
+    $('acStatus').textContent = P.length + ' pessoas na aba "emails"' + (D.logins.length ? ' · ' + D.logins.length + ' logins registrados na aba "acessos_log"' : '') + classif +
+      (D.ignoradas ? ' · ' + D.ignoradas + ' linha(s) sem e-mail ignorada(s)' : '') + '.';
     $('acKpis').innerHTML =
       '<div class="kpi"><p class="rotulo">Pessoas que já entraram</p><p class="valor num">' + fmt(P.length) + '</p><p class="nota">e-mails diferentes</p></div>' +
-      '<div class="kpi"><p class="rotulo">Ativas nos últimos 30 dias</p><p class="valor num">' + fmt(ativos30) + '</p><p class="nota">último acesso no período</p></div>' +
-      '<div class="kpi"><p class="rotulo">Novas na última semana</p><p class="valor num" style="color:var(--verde)">' + fmt(novos7) + '</p><p class="nota">primeiro acesso nos últimos 7 dias</p></div>' +
+      '<div class="kpi"><p class="rotulo">Ativas nos últimos 30 dias</p><p class="valor num">' + fmt(ativos30) + '</p><p class="nota">último acesso nos últimos 30 dias corridos</p></div>' +
+      '<div class="kpi"><p class="rotulo">Novas na última semana</p><p class="valor num" style="color:var(--verde)">' + fmt(novos7) + '</p><p class="nota">primeiro acesso nos últimos 7 dias corridos</p></div>' +
       '<div class="kpi"><p class="rotulo">Municípios com alguém</p><p class="valor num">' + (temMun ? fmt(MUNICIPIOS.length - semNinguem.length) + ' <small>de ' + MUNICIPIOS.length + '</small>' : '–') + '</p><p class="nota">' + (temMun ? 'pela coluna município da planilha' : 'a aba "emails" não tem coluna de município') + '</p></div>';
 
     var novasPorSemana = {}, loginsPorSemana = {};
@@ -176,8 +194,8 @@
       if(!doBloco(p)) return false;
       var d = diasDesde(p.ultimo);
       if(mun && (p.municipio || 'Sem município') !== mun) return false;
-      if(sit === 'ativos' && !(d != null && d <= 30)) return false;
-      if(sit === 'sumiu' && !(d == null || d > 30)) return false;
+      if(sit === 'ativos' && !(d != null && d < JANELA_ATIVAS)) return false;
+      if(sit === 'sumiu' && !(d == null || d >= JANELA_ATIVAS)) return false;
       if(busca && norm(p.email).indexOf(busca) === -1) return false;
       return true;
     }).sort(function(a, b){ return (b.ultimo || 0) - (a.ultimo || 0); });
@@ -189,7 +207,7 @@
       l.map(function(p){
         var d = diasDesde(p.ultimo);
         return '<tr><td>' + esc(p.email) + '</td><td>' + esc(p.municipio || '–') + '</td><td>' + dataBR(p.primeiro) + '</td><td>' + dataBR(p.ultimo) + '</td>' +
-          '<td class="direita num">' + fmt(p.acessos) + '</td><td class="direita num"' + (d != null && d > 30 ? ' style="color:var(--ambar)"' : '') + '>' + (d == null ? '–' : d) + '</td></tr>';
+          '<td class="direita num">' + fmt(p.acessos) + '</td><td class="direita num"' + (d != null && d >= JANELA_ATIVAS ? ' style="color:var(--ambar)"' : '') + '>' + (d == null ? '–' : d) + '</td></tr>';
       }).join('') + '</tbody>';
   }
   function baixar(){
@@ -203,5 +221,7 @@
   }
 
   window.addEventListener('painel:bloco', function(){ try{ if(D && D.pessoas) montar(); }catch(e){ console.error('[painel] acessos por bloco:', e); } });
-  window.AcessosPainel = { abrir: abrir };
+  /* botão Atualizar: refaz a leitura da planilha se a aba já foi aberta alguma vez */
+  function recarregar(){ if(!D) return; D = null; carregando = false; abrir(); }
+  window.AcessosPainel = { abrir: abrir, recarregar: recarregar };
 })();

@@ -43,7 +43,7 @@
     if(carregando[t]) return;
     carregando[t] = true;
     $('hStatus').textContent = 'Carregando o histórico de ' + TIPOS[t].nomes + '…';
-    fetch(TIPOS[t].arquivo + '?t=' + Date.now())
+    fetch(TIPOS[t].arquivo, { cache: 'no-cache' })
       .then(function(r){ if(r.status === 404) return null; if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function(j){
         carregando[t] = false;
@@ -205,7 +205,9 @@
     });
   });
 
-  window.HistoricoCursos = { abrir: abrir };
+  /* botão Atualizar: descarta o que foi lido e relê o histórico aberto (a outra aba de histórico relê quando for aberta) */
+  function recarregar(){ var abertoAntes = !!($('hTabela') && $('hTabela').innerHTML); dados = {}; carregando = {}; if(abertoAntes) carregar(tipo); }
+  window.HistoricoCursos = { abrir: abrir, recarregar: recarregar };
   /* quando o bloco muda no alto do painel, refaz a lista (se a aba já foi aberta) */
   window.addEventListener('painel:bloco', function(){ try{ if($('hTabela') && $('hTabela').innerHTML) montar(); }catch(e){} });
 })();
