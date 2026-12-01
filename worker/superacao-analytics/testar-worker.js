@@ -2,7 +2,7 @@
 /* Testes do Worker v2 contra um banco SQLite em memória (sem Cloudflare, sem rede, sem chave de verdade).
    O banco de teste imita a tabela `eventos` do D1; os eventos são sintéticos e determinísticos.
    Cada resultado do Worker é conferido contra uma contagem feita em JavaScript sobre os mesmos eventos.
-   Uso: node worker/superacao-analytics/testar-worker.js */
+   Uso: node worker/superacao-analytics/testar-worker.js [--worker index.v2.1-otimizada.js] */
 const { DatabaseSync } = require("node:sqlite");
 const path = require("path");
 const { pathToFileURL } = require("url");
@@ -66,7 +66,9 @@ const soma = (m) => Object.values(m).reduce((s, v) => s + v, 0);
 
 (async () => {
   const dir = __dirname;
-  const v2 = (await import(pathToFileURL(path.join(dir, "index.js")).href)).default;
+  const iW = process.argv.indexOf("--worker"), arquivoV2 = iW >= 0 ? process.argv[iW + 1] : "index.js";   // por padrão a v2; --worker index.v2.1-otimizada.js testa a v2.1
+  console.log("Testando: " + arquivoV2);
+  const v2 = (await import(pathToFileURL(path.join(dir, arquivoV2)).href)).default;
   const v1 = (await import(pathToFileURL(path.join(dir, "index.v1-producao.js")).href)).default;
   const db = nova(), env = { DB: criarD1(db), PAINEL_CHAVE: "chave-de-teste" };
   const chamar = async (w, qs, extra) => { const r = await w.fetch(new Request("https://exemplo.test" + qs, extra), env); return r; };
@@ -75,8 +77,14 @@ const soma = (m) => Object.values(m).reduce((s, v) => s + v, 0);
   /* 1. retrocompatibilidade: campos antigos idênticos aos da versão em produção */
   for(const dias of [7, 30, 90, 365]){
     const a = await dash(v1, dias), b = await dash(v2, dias);
-    const igual = ["dias", "resumo", "cidades", "lacunas", "cursos", "vagas"].every(k => JSON.stringify(a[k]) === JSON.stringify(b[k]));
-    t("1. retrocompatível (" + dias + " dias): dias, resumo, cidades, lacunas, cursos e vagas idênticos à v1", igual);
+    /* v2: idêntico (mesmo SQL). v2.1: soma em JavaScript; só a ORDEM entre itens empatados pode mudar (a v1 também não a define) */
+    const val = l => l.cliques != null ? l.cliques : l.buscas != null ? l.buscas : l.vezes;
+    const chv = l => JSON.stringify([l.item, l.fonte, l.cidade, l.area]);
+    const eqLista = (x, y) => { if(x.length !== y.length || JSON.stringify(x.map(val)) !== JSON.stringify(y.map(val))) return false; const corte = x.length ? val(x[x.length - 1]) : 0; const ix = new Set(x.filter(l => val(l) > corte).map(chv)), iy = new Set(y.filter(l => val(l) > corte).map(chv)); return ix.size === iy.size && [...ix].every(k => iy.has(k)); };
+    const estrito = arquivoV2 === "index.js";
+    const igual = ["dias", "resumo"].every(k => JSON.stringify(a[k]) === JSON.stringify(b[k])) &&
+      ["cidades", "lacunas", "cursos", "vagas"].every(k => estrito ? JSON.stringify(a[k]) === JSON.stringify(b[k]) : eqLista(a[k], b[k]));
+    t("1. retrocompatível (" + dias + " dias): dias, resumo, cidades, lacunas, cursos e vagas " + (estrito ? "idênticos" : "equivalentes (empates podem mudar de ordem)") + " aos da v1", igual);
   }
   { const a = await dash(v1, 30), b = await dash(v2, 30); const novos = Object.keys(b).filter(k => !(k in a)).sort();
     t("1b. a v2 só ACRESCENTA campos: todos os da v1 continuam e os novos são " + novos.join(", "), Object.keys(a).every(k => k in b) && JSON.stringify(novos) === JSON.stringify(["filtro_cidades", "manual_itens", "origem_cursos", "origem_vagas", "preparacao", "preparacao_total", "sem_municipio", "versao"]), novos.join(",")); }
