@@ -8,7 +8,7 @@ Versão consolidada de 01/12/2026
 
 A plataforma oferece **220 cursos online gratuitos**, válidos para os 47 municípios, independentemente do bloco. Os principais provedores são o Aprenda Mais (MEC), com 86 cursos, o SENAI, com 25, o Mundi/IFSul, com 23, o Sebrae SP, com 17, e o +IFMG, com 14. O Trampolim SP contribui com **10 cursos online**, menos que os 35 (21 online e 14 presenciais) de 25/11, e o Cate, da Prefeitura de São Paulo, entrou como fonte nova, com 9 cursos.
 
-Entre as vagas, o robô mantém as **25 melhores vagas por município** (Gupy, Catho, InfoJobs e vagas.com), enquanto as vagas do **Trampolim SP aparecem todas**. Há **21 oportunidades remotas ou híbridas** do robô: as **19 integralmente remotas valem para todos os municípios**, e as 2 híbridas ficam ligadas ao local da vaga.
+Entre as vagas, o portal mostra as **25 melhores vagas por município**, enquanto as vagas do **Trampolim SP aparecem todas**. Há **21 oportunidades remotas ou híbridas** entre essas vagas: as **19 integralmente remotas valem para todos os municípios**, e as 2 híbridas ficam ligadas ao local da vaga.
 
 **Jovem Aprendiz é tratado como curso:** no portal, essas oportunidades aparecem na área de cursos "Jovem Aprendiz", e não em "Vagas disponíveis". Por isso ficam fora das contagens de vagas e são apresentadas junto dos cursos.
 
@@ -22,11 +22,11 @@ Entre as vagas, o robô mantém as **25 melhores vagas por município** (Gupy, C
 - **Por instituição (soma 51):** SENAI 16, Senac 14, Fundo Social 12, CIEE 4, NUBE 3, ESPRO 1 e Prefeitura de Hortolândia 1.
 - **Por área (soma 51):** Jovem Aprendiz 8, Tecnologia da Informação 7, Produção Alimentícia 7, Gestão e Negócios 6, Moda e Costura 5, Mecânica e Serviços Gerais 5, Outros 4, Artesanato e Design 3, Beleza e Estética 2, Saúde e Cuidados 2, Construção Civil 1 e Logística 1. Cinco áreas não têm nenhuma oferta (Desenvolvimento Educacional e Social, Empreendedorismo, Limpeza e Conservação, Segurança e Portaria, Atendimento e Vendas).
 
-**Jovem Aprendiz (área de cursos).** Além das 8 ofertas de programas, o bloco tem **10 vagas de aprendiz do robô** (3 em Embu das Artes, 3 em Paulínia, 3 em São Roque e 1 em Cabreúva).
+**Jovem Aprendiz (área de cursos).** Além das 8 ofertas de programas, o bloco tem **10 vagas de aprendiz** (3 em Embu das Artes, 3 em Paulínia, 3 em São Roque e 1 em Cabreúva).
 
-**Vagas presenciais: 209** (163 do robô + 46 do Trampolim). Origens do robô: Gupy 117, InfoJobs 29 e Catho 17.
+**Vagas presenciais: 209** (163 das 25 melhores por município + 46 do Trampolim).
 
-| Município | Robô (vagas na cidade) | Trampolim (visíveis na cidade) |
+| Município | Vagas (25 melhores por município) | Trampolim (visíveis na cidade) |
 |---|---:|---:|
 | Campinas | 25 | 14 |
 | Barueri | 25 | 7 |
@@ -44,11 +44,11 @@ Entre as vagas, o robô mantém as **25 melhores vagas por município** (Gupy, C
 - **Por instituição (soma 109):** Senac 40, SENAI 28, Fundo Social 20, CIEE 5, Praça da Cidadania 5, Projov 3, ESPRO 3, Fundação Bradesco 2, NUBE 1, Prefeitura de Osasco 1 e Projeto Uirapuru 1.
 - **Por área (soma 109):** Tecnologia da Informação 19, Produção Alimentícia 17, Beleza e Estética 15, Jovem Aprendiz 13, Outros 10, Gestão e Negócios 9, Artesanato e Design 9, Moda e Costura 5, Saúde e Cuidados 4, Construção Civil 4, Mecânica e Serviços Gerais 3 e Logística 1. Cinco áreas não têm nenhuma oferta (as mesmas do Piloto).
 
-**Jovem Aprendiz (área de cursos).** Além das 13 ofertas de programas, são **24 vagas de aprendiz do robô** (principalmente 6 em Carapicuíba, 5 em São Bernardo do Campo e 3 em Mauá).
+**Jovem Aprendiz (área de cursos).** Além das 13 ofertas de programas, são **24 vagas de aprendiz** (principalmente 6 em Carapicuíba, 5 em São Bernardo do Campo e 3 em Mauá).
 
-**Vagas presenciais: 310** (254 do robô + 56 do Trampolim). Origens do robô: Gupy 185, InfoJobs 39, Catho 24 e vagas.com 6.
+**Vagas presenciais: 310** (254 das 25 melhores por município + 56 do Trampolim).
 
-| Município | Robô (vagas na cidade) | Trampolim (visíveis na cidade) |
+| Município | Vagas (25 melhores por município) | Trampolim (visíveis na cidade) |
 |---|---:|---:|
 | Diadema | 25 | 10 |
 | Santana de Parnaíba | 25 | 0 |
@@ -70,11 +70,11 @@ Entre as vagas, o robô mantém as **25 melhores vagas por município** (Gupy, C
 - **Por instituição (soma 67):** SENAI 30, Senac 16, NUBE 12, CIEE 7 e ESPRO 2.
 - **Por área (soma 67):** Jovem Aprendiz 21, Tecnologia da Informação 9, Mecânica e Serviços Gerais 8, Outros 7, Moda e Costura 7, Gestão e Negócios 5, Artesanato e Design 4, Construção Civil 3, e Empreendedorismo, Beleza e Estética e Desenvolvimento Educacional e Social com 1 cada. Seis áreas não têm nenhuma oferta (Saúde e Cuidados, Produção Alimentícia, Logística, Limpeza e Conservação, Segurança e Portaria, Atendimento e Vendas).
 
-**Jovem Aprendiz (área de cursos).** Além das 21 ofertas de programas, são **20 vagas de aprendiz do robô** (principalmente 5 em Itu, 4 em Valinhos e 3 em Itupeva).
+**Jovem Aprendiz (área de cursos).** Além das 21 ofertas de programas, são **20 vagas de aprendiz** (principalmente 5 em Itu, 4 em Valinhos e 3 em Itupeva).
 
-**Vagas presenciais: 338** (288 do robô + 50 do Trampolim). Origens do robô: Gupy 176, Catho 61, InfoJobs 48 e vagas.com 3.
+**Vagas presenciais: 338** (288 das 25 melhores por município + 50 do Trampolim).
 
-| Município | Robô | Trampolim | | Município | Robô | Trampolim |
+| Município | Vagas (25 melhores) | Trampolim | | Município | Vagas (25 melhores) | Trampolim |
 |---|---:|---:|---|---|---:|---:|
 | Americana | 25 | 0 | | Jarinu | 9 | 3 |
 | Limeira | 24 | 15 | | Jaguariúna | 8 | 10 |
@@ -172,7 +172,7 @@ Todos os 47 municípios tiveram consultas desde agosto. Nas últimas quatro sema
 
 A comparação abaixo coloca os dez municípios mais consultados ao lado da disponibilidade de cursos presenciais e de vagas, e permite identificar diferenças entre a procura registrada no portal e a oferta presencial em cada território.
 
-| Município (bloco) | Consultas desde 04/08 (últimas 4 semanas) | Cursos presenciais | Vagas do robô | Vagas do Trampolim |
+| Município (bloco) | Consultas desde 04/08 (últimas 4 semanas) | Cursos presenciais | Vagas (25 melhores) | Vagas do Trampolim |
 |---|---:|---:|---:|---:|
 | Guarulhos (B2) | 817 (291) | 27 | 24 | 16 |
 | Carapicuíba (B2) | 472 (151) | 1 | 13 | 15 |
@@ -192,7 +192,7 @@ Destaques:
 - **São Roque** registra 203 consultas e uma oferta.
 - **Itu** registra 215 consultas e duas ofertas.
 - **Itaquaquecetuba** registra 308 consultas e cinco ofertas.
-- **Cordeirópolis** registra 121 consultas, nenhum curso presencial, uma vaga do robô e 14 vagas do Trampolim.
+- **Cordeirópolis** registra 121 consultas, nenhum curso presencial, uma vaga (entre as 25 melhores por município) e 14 vagas do Trampolim.
 - No Bloco 3, três municípios não tiveram consultas nas últimas quatro semanas.
 
 ---
@@ -233,10 +233,10 @@ Uma vaga do Trampolim pode aparecer para cidades vizinhas, inclusive de blocos d
 | Ofertas de cursos presenciais | 51 | 109 | 67 |
 | Cursos presenciais distintos | 41 | 81 | 41 |
 | Municípios sem curso presencial | 0 | 0 | 11 |
-| Vagas presenciais do robô (25 por município, sem Jovem Aprendiz) | 163 | 254 | 288 |
+| Vagas presenciais, 25 melhores por município (sem Jovem Aprendiz) | 163 | 254 | 288 |
 | Vagas presenciais do Trampolim (todas, ativas) | 46 | 56 | 50 |
 | **Vagas presenciais, total** | **209** | **310** | **338** |
-| Vagas de Jovem Aprendiz do robô (na área de cursos) | 10 | 24 | 20 |
+| Vagas de Jovem Aprendiz (na área de cursos) | 10 | 24 | 20 |
 | Cursos presenciais do Trampolim que já passaram | 35 | 33 | 23 |
 | Vagas do Trampolim que já passaram | 94 | 208 | 130 |
 | Consultas aos municípios, desde 04/08 | 1.378 | 2.489 | 1.619 |
@@ -248,8 +248,8 @@ Uma vaga do Trampolim pode aparecer para cidades vizinhas, inclusive de blocos d
 ## 6. Principais destaques territoriais
 
 **Cursos, vagas e instituições**
-- **Vagas:** com o limite de 25 por município, as vagas do robô ficam distribuídas entre os municípios: 23 dos 47 têm entre 20 e 25 vagas do robô (5 no Piloto, 10 no Bloco 2 e 8 no Bloco 3). O Bloco 3 tem o maior total de vagas (338), seguido do Bloco 2 (310) e do Piloto (209). Por município, a média de vagas (robô mais Trampolim) é de 26 no Piloto, 26 no Bloco 2 e 13 no Bloco 3, que tem mais municípios com poucas vagas do robô.
-- **Papel do Trampolim:** em 8 municípios do Bloco 3 o robô tem 2 vagas ou menos. Em 5 deles o Trampolim tem mais vagas que o robô (Santa Gertrudes 23, Iracemápolis 14, Cordeirópolis 14, Pedreira 10 e Holambra 4); nos outros 3 (Elias Fausto, Santo Antônio de Posse e Mairinque) as duas fontes somam no máximo 4 vagas. Em Taboão da Serra, Caieiras e Carapicuíba, o Trampolim também supera o robô.
+- **Vagas:** com o limite de 25 por município, as vagas ficam distribuídas entre os municípios: 23 dos 47 têm entre 20 e 25 vagas fora do Trampolim (5 no Piloto, 10 no Bloco 2 e 8 no Bloco 3). O Bloco 3 tem o maior total de vagas (338), seguido do Bloco 2 (310) e do Piloto (209). Por município, a média de vagas (25 melhores mais Trampolim) é de 26 no Piloto, 26 no Bloco 2 e 13 no Bloco 3, que tem mais municípios com poucas vagas fora do Trampolim.
+- **Papel do Trampolim:** em 8 municípios do Bloco 3 há 2 vagas ou menos fora do Trampolim. Em 5 deles o Trampolim tem mais vagas que as demais plataformas (Santa Gertrudes 23, Iracemápolis 14, Cordeirópolis 14, Pedreira 10 e Holambra 4); nos outros 3 (Elias Fausto, Santo Antônio de Posse e Mairinque) as duas fontes somam no máximo 4 vagas. Em Taboão da Serra, Caieiras e Carapicuíba, o Trampolim também supera as demais plataformas.
 - **Lacuna de cursos presenciais:** no Bloco 3, 11 dos 27 municípios não têm curso presencial.
 - **Queda do Trampolim:** os cursos caíram de 35 (25/11) para 10 (29/11). Nenhum curso presencial do Trampolim está ativo hoje, apesar de 58 já terem passado pela plataforma. As vagas caíram de 136 (25/11) para 107 (29/11) e ficaram estáveis em 108 (30/11).
 - **Instituições:** SENAI e Senac estão entre as principais ofertantes nos três blocos. O Fundo Social pesa no Piloto (12) e no Bloco 2 (20), e o NUBE aparece no Bloco 3 (12).
@@ -257,7 +257,7 @@ Uma vaga do Trampolim pode aparecer para cidades vizinhas, inclusive de blocos d
 **Consultas aos municípios**
 - **Procura concentrada no Bloco 2:** 45% das consultas desde agosto e 56% nas últimas quatro semanas, com Guarulhos e Carapicuíba na liderança.
 - **Procura em relação à oferta presencial:** Carapicuíba, São Roque e Itu apresentam volume expressivo de consultas em relação à quantidade de cursos presenciais disponíveis.
-- **Cordeirópolis:** 121 consultas, nenhum curso presencial, uma vaga do robô e 14 vagas do Trampolim.
+- **Cordeirópolis:** 121 consultas, nenhum curso presencial, uma vaga (entre as 25 melhores por município) e 14 vagas do Trampolim.
 - **Bloco 3:** procura distribuída entre diversos municípios, mas três deles não tiveram consultas nas últimas quatro semanas.
 
 ---
@@ -265,11 +265,11 @@ Uma vaga do Trampolim pode aparecer para cidades vizinhas, inclusive de blocos d
 ## 7. Fontes e critérios metodológicos
 
 - **Cursos:** coleta de 01/12/2026. A unidade de contagem é município + título + origem. Cursos distintos contam cada título + origem uma vez.
-- **Vagas do robô:** estimativa do que o portal mostra com o limite de 25 por município (Gupy, Catho, InfoJobs e vagas.com), calculada com o mesmo código do robô sobre as vagas abertas de 30/11/2026. As vagas presenciais incluem as que não informam modalidade e as para pessoas com deficiência, que têm aba própria. **O limite entra em vigor quando o robô de vagas rodar com a nova configuração.**
-- **Vagas do Trampolim:** retrato de 30/11/2026 (14h), todas as vagas ativas. Em cada município aparecem as vagas visíveis para quem escolhe a cidade, e por isso a tabela por município não deve ser somada: o total do bloco conta cada vaga uma vez. Não há remoção de vagas repetidas entre o Trampolim e o robô.
+- **Vagas (25 melhores por município):** estimativa do que o portal mostra com o limite de 25 por município, calculada sobre as vagas abertas de 30/11/2026. As vagas presenciais incluem as que não informam modalidade e as para pessoas com deficiência, que têm aba própria. **O limite entra em vigor quando a coleta de vagas rodar com a nova configuração.**
+- **Vagas do Trampolim:** retrato de 30/11/2026 (14h), todas as vagas ativas. Em cada município aparecem as vagas visíveis para quem escolhe a cidade, e por isso a tabela por município não deve ser somada: o total do bloco conta cada vaga uma vez. Não há remoção de vagas repetidas entre o Trampolim e as demais vagas.
 - **Histórico do Trampolim:** os municípios de cada item são os que ele já teve ao longo do histórico, de modo acumulado. O histórico de vagas começa em 19/11, e o de cursos, em 02/09.
 - **Consultas:** dados da contagem semanal do portal, registrados em `dados/uso-semanal.json`, referentes ao período de 04/08 a 30/11/2026. Cada escolha de município realizada no portal corresponde a uma consulta, e não representa necessariamente uma pessoa única. Os totais por município são exatos. As semanas anteriores a 24/11 foram reconstruídas por diferença de janelas, procedimento que afeta apenas a contagem de sessões, não a quantidade de consultas. Os dados de procura não vêm do registro de cliques, mas do registro de escolha de município. A auditoria real confirmou a consistência dessa informação: a soma das consultas por município corresponde ao total geral de consultas.
-- **Diferença em relação ao painel de acompanhamento:** o painel mostra o retrato de 30/11 às 14h11 (1.236 vagas no total, com cerca de 1.130 do robô, no limite antigo de 25 por município). Entre 30/11 e 01/12 o robô esteve sem limite (4.140 vagas) e volta a 25 com a nova configuração. Os números deste relatório batem com o painel depois do próximo retrato semanal (06/12/2026).
+- **Diferença em relação ao painel de acompanhamento:** o painel mostra o retrato de 30/11 às 14h11 (1.236 vagas no total, com cerca de 1.130 fora do Trampolim, no limite antigo de 25 por município). Entre 30/11 e 01/12 a coleta esteve sem limite (4.140 vagas) e volta a 25 com a nova configuração. Os números deste relatório batem com o painel depois do próximo retrato semanal (06/12/2026).
 - **Não incluído:** vagas do Emprega Brasil (SINE).
 
 ---
@@ -287,7 +287,7 @@ Uma vaga do Trampolim pode aparecer para cidades vizinhas, inclusive de blocos d
 1. **Correções de texto apontadas na revisão (números não alterados, só as frases):**
    - Listas parciais por instituição e por área: completadas, para somar o total de ofertas de cada bloco (51, 109 e 67). Antes, por exemplo, no Piloto: 16 + 14 + 12 = 42 por instituição e 30 por área, contra 51 ofertas; o "41" é o número de cursos diferentes, que é outra medida.
    - Lista de municípios com curso presencial do Bloco 3: completada (53 citadas de 67 ofertas).
-   - "A maioria entre 20 e 25 vagas do robô": eram 23 dos 47 municípios (49%), e a frase passou a dizer isso.
+   - "A maioria entre 20 e 25 vagas": eram 23 dos 47 municípios (49%), e a frase passou a dizer isso.
    - "Em 8 municípios do Bloco 3 o Trampolim sustenta a oferta": vale para 5; nos outros 3 as duas fontes somam no máximo 4 vagas.
    - "Vagas do Trampolim estáveis nas duas últimas semanas": os dois retratos são de 29 e 30/11, e antes houve queda (136 em 25/11 para 107).
    - Listas de Jovem Aprendiz por município: completada no Piloto e marcada como "principalmente" no Bloco 2 e no Bloco 3.
@@ -297,8 +297,8 @@ Uma vaga do Trampolim pode aparecer para cidades vizinhas, inclusive de blocos d
 3. **Total de vagas do Trampolim por bloco × tabela por município:** o total do bloco conta cada vaga uma vez; a soma por município é maior, porque a mesma vaga é visível em cidades vizinhas. Está explicado nas fontes. O mesmo vale para a soma dos blocos no histórico (432 × 326).
 
 **Pontos que precisam de validação**
-- **Limite de 25 por município (vagas do robô):** os números são uma estimativa. O portal só mostra essas vagas depois que a mudança de configuração (PR #62) for aprovada e o robô rodar. Até lá, o portal exibe as 4.140 vagas do robô.
-- **Períodos diferentes, cada um identificado:** cursos de 01/12; vagas do robô e do Trampolim de 30/11; consultas de 04/08 a 30/11; histórico do Trampolim de 02/09 (cursos) e 19/11 (vagas). Na seção 3.5, os números de consultas (até 30/11) ficam ao lado de cursos de 01/12; a diferença é de um dia.
+- **Limite de 25 por município (vagas):** os números são uma estimativa. O portal só mostra essas vagas depois que a mudança de configuração (PR #62) for aprovada e a coleta de vagas rodar. Até lá, o portal exibe as 4.140 vagas.
+- **Períodos diferentes, cada um identificado:** cursos de 01/12; vagas (25 melhores) e do Trampolim de 30/11; consultas de 04/08 a 30/11; histórico do Trampolim de 02/09 (cursos) e 19/11 (vagas). Na seção 3.5, os números de consultas (até 30/11) ficam ao lado de cursos de 01/12; a diferença é de um dia.
 - **Queda do Trampolim (35 para 10 cursos):** confirmada como mudança no catálogo do próprio Trampolim, segundo a conferência no site informada pela equipe.
 - **Emprega Brasil (SINE):** não incluído; o volume não foi levantado.
 - **Painel de acompanhamento:** até o retrato de 06/12, os números de vagas do painel diferem dos deste relatório pelo motivo descrito na seção 7.
