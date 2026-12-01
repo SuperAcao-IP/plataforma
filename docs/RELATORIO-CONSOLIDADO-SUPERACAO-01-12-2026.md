@@ -299,7 +299,7 @@ Uma vaga do Trampolim pode aparecer para cidades vizinhas, inclusive de blocos d
 3. **Total de vagas do Trampolim por bloco × tabela por município:** o total do bloco conta cada vaga uma vez; a soma por município é maior, porque a mesma vaga é visível em cidades vizinhas. Está explicado nas fontes. O mesmo vale para a soma dos blocos no histórico (432 × 326).
 
 **Pontos que precisam de validação**
-- **Limite de 25 por município (vagas):** os números são uma estimativa. O portal só mostra essas vagas depois que a mudança de configuração (PR #62) for aprovada e a coleta de vagas rodar. Até lá, o portal exibe as 4.140 vagas.
+- **Limite de 25 por município (vagas):** os números são uma estimativa. A mudança de configuração (PR #62) já foi aprovada e está no ar (01/12, 14h41), mas o portal só mostra essas vagas depois que a coleta de vagas terminar de rodar com ela. Até lá, o portal exibe as 4.140 vagas.
 - **Períodos diferentes, cada um identificado:** cursos de 01/12; vagas (25 melhores) e do Trampolim de 30/11; consultas de 04/08 a 30/11; histórico do Trampolim de 02/09 (cursos) e 19/11 (vagas). Na seção 3.5, os números de consultas (até 30/11) ficam ao lado de cursos de 01/12; a diferença é de um dia.
 - **Queda do Trampolim (35 para 10 cursos):** confirmada como mudança no catálogo do próprio Trampolim, segundo a conferência no site informada pela equipe.
 - **Emprega Brasil (SINE):** não incluído; o volume não foi levantado.
