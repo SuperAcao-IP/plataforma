@@ -227,7 +227,7 @@
       (estado.cursos ? ' · cursos e vagas do retrato de ' + dataBR(estado.cursos.atualizado) : '') + (window.PainelBloco && PainelBloco.nome() ? ' · ' + PainelBloco.nome() : '');
     $('vgKpis').innerHTML =
       kpi('Visitas ao portal', j ? fmt(ses('visitou')) : '–', 'sessões; a mesma pessoa pode voltar', '', seloUso) +
-      kpi('Municípios alcançados', j ? fmt(alcancados.length) + ' <small>de ' + MUNICIPIOS.length + '</small>' : '–', 'pesquisaram no período') +
+      kpi(comBloco ? 'Municípios do bloco que consultaram' : 'Municípios que consultaram', j ? fmt(alcancados.length) + ' <small>de ' + MUNICIPIOS.length + '</small>' : '–', 'consultaram o portal no período' + (comBloco ? ' · ' + PainelBloco.nome() : '')) +
       kpi('Cliques em cursos e vagas', j ? fmt(cliquesCursos + cliquesVagasTot) : '–', j ? fmt(cliquesCursos) + ' em cursos · ' + fmt(cliquesVagasTot) + ' em vagas' : 'encaminhamentos gerados', '', seloUso && !servidorFiltra) +
       kpi('Preparação para o trabalho', j ? fmt((comBloco && servidorFiltra) ? somaLista((j.cursos || []).filter(function(c){ return c.fonte === 'preparacao'; }), false) : cliquesPrep) : '–', j ? 'cliques nos 4 passos' : '', '', seloUso && !servidorFiltra) +
       kpi('Cursos no portal', estado.cursos ? fmt(cursosEscopo.length) : '–', estado.cursos ? 'no retrato de ' + dataBR(estado.cursos.atualizado) + (comBloco ? ' · ' + PainelBloco.nome() + ', inclui ' + fmt(onlineEscopo) + ' online (comuns a todos os blocos)' : '') : 'histórico não carregou') +
