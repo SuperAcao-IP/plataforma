@@ -14,6 +14,8 @@ o Worker em produção só muda quando alguém colar o `index.js` na Cloudflare,
 | `testar-rollback.js` | Ensaio do rollback v1 → v2.1 → v1: nada se perde, o esquema não muda, a única escrita (/ev) é idêntica à da v1. |
 | `estimar-custo-d1.js` | Estimativa de linhas lidas por versão, com o volume real e os limites de plano do D1. |
 | `AUDITORIA-REAL-2026-12-01.md` | Relatório da auditoria com dados reais. |
+| `CHECKLIST-PRE-PUBLICACAO.md` | As validações que faltam antes de qualquer publicação (quem, como, evidência). |
+| `conferir-codigo-publicado.js` | Compara o código publicado na Cloudflare com `index.v1-producao.js` (passo 1 do rollback). |
 | `wrangler.toml` | Só com marcadores (`COLE_O_NOME_DO_BANCO`, `COLE_O_ID_DO_BANCO`): sem ids reais. |
 | `testar-worker.js` | Testes contra um SQLite em memória (Node 22+; sem Cloudflare, sem rede, sem chave). |
 
@@ -80,8 +82,8 @@ do painel por dia no período de 30 dias, a v1 cerca de 71 e a v2.1 cerca de 178
 
 A mudança é **somente de leitura**: nenhum evento, tabela, índice, Secret ou configuração é alterado. Voltar atrás não perde nem corrompe dado algum.
 
-1. **Antes de publicar:** no editor da Cloudflare (Workers & Pages → `superacao-analytics` → Edit code), copie o código atual para um arquivo
-   e confira que ele é igual a `index.v1-producao.js` (um `diff` ou o comparador do editor). Se houver diferença, pare e avise: este repositório
+1. **Antes de publicar:** no editor da Cloudflare (Workers & Pages → `superacao-analytics` → Edit code), copie o código atual para um arquivo (`publicado.js`)
+   e rode `node worker/superacao-analytics/conferir-codigo-publicado.js publicado.js`: precisa dar **IGUAIS** (ignora fim de linha e espaços no fim). Se houver diferença, pare e avise: este repositório
    deixou de ser a referência de rollback.
 2. **Publicar** (Deploy). A Cloudflare costuma guardar o histórico de publicações (*Deployments → Rollback*, se estiver disponível na conta);
    a cópia da v1 deste repositório é a garantia independente, que não depende disso.
