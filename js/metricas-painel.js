@@ -11,8 +11,8 @@
    · Cliques em cursos       = "clique_curso" SEM os cliques da preparação para o trabalho.
    · Preparação para o trabalho = "clique_curso" com fonte "preparacao" (os 4 passos). Nunca soma nos cliques em cursos.
    · Cliques em cursos e vagas = cliques em cursos (sem preparação) + cliques em vagas.
-   A preparação sai de j.preparacao_total quando o servidor informa (exata); senão, da soma dos itens da lista "mais
-   clicados" (valor mínimo, e a tela avisa).
+   A preparação sai de j.preparacao_total quando o servidor informa (exata, Worker v2); senão, da soma dos itens da lista
+   "mais clicados" (valor mínimo, e a tela avisa).
    ===================================================================== */
 (function(){
   'use strict';
@@ -27,11 +27,11 @@
   /* resposta do /dash (período escolhido) → indicadores */
   function uso(j){
     j = j || {};
-    var filtrado = j.filtro_cidades === true;   // o servidor já devolveu só as cidades do bloco
-    var prepExata = !filtrado && j.preparacao_total != null;
+    /* os indicadores de uso são sempre do portal inteiro (mesmo com bloco escolhido): só os rankings seguem o bloco */
+    var prepExata = j.preparacao_total != null;
     var prep = prepExata ? j.preparacao_total : soma(j.cursos, ehPrep);
-    var cliquesCursos = filtrado ? soma(j.cursos, function(c){ return !ehPrep(c); }) : Math.max(0, total(j, 'clique_curso') - prep);
-    var cliquesVagas = filtrado ? soma(j.vagas, function(){ return true; }) : total(j, 'clique_vaga');
+    var cliquesCursos = Math.max(0, total(j, 'clique_curso') - prep);
+    var cliquesVagas = total(j, 'clique_vaga');
     return {
       visitas: sessoes(j, 'visitou'),
       municipiosDiferentes: (j.cidades || []).length,
@@ -44,14 +44,15 @@
       preparacao: prep,
       preparacaoExata: prepExata,
       pins: PINS.reduce(function(s, e){ return s + total(j, e); }, 0),
-      filtrado: filtrado
+      origemExata: Array.isArray(j.origem_cursos) && Array.isArray(j.origem_vagas),   // o servidor mandou os totais por origem (Worker v2)
+      semMunicipio: j.sem_municipio || null
     };
   }
 
   /* um retrato semanal de dados/uso-semanal.json → os mesmos indicadores, para as linhas do tempo */
   function semana(s){
     var ev = function(e){ return (s.eventos || {})[e] || 0; };
-    var prep = soma(s.cursos, ehPrep);
+    var prep = s.preparacao_total != null ? s.preparacao_total : soma(s.cursos, ehPrep);
     return {
       sessoes: s.sessoes || 0,
       consultasMunicipio: ev('selecionou_municipio'),
