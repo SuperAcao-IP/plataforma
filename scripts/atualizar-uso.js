@@ -1,68 +1,74 @@
 #!/usr/bin/env node
-/* Uso semanal do portal (linha do tempo da aba "Visão geral" do painel).
+/* Uso semanal do portal (linha do tempo da aba "Visão geral" do painel e resumo semanal por e-mail).
 
-   O Worker de estatísticas (o mesmo que o painel usa, /dash) só devolve totais de um período ("últimos N dias").
-   Todo domingo este script guarda os números AGREGADOS da semana em dados/uso-semanal.json:
-     sessões, eventos (buscas, cliques...), buscas por município, buscas sem resultado por município × área e os
-     cursos mais clicados. Nada de e-mail, IP ou identificador: é o mesmo que o painel já mostra, guardado por semana.
-   Na primeira execução (ou com --reconstruir), reconstrói as últimas 52 semanas subtraindo janelas: semana k =
-   dias(7k) − dias(7(k−1)). Totais e contagens ficam exatos; "sessões" é aproximado (uma sessão que atravessa duas
-   semanas conta nas duas) e listas que o Worker corta (top N) podem faltar nas semanas antigas. Essas semanas ficam
-   marcadas com "aproximado": true.
-
-   Precisa da chave do painel: variável de ambiente PAINEL_CHAVE (no GitHub, Secret PAINEL_CHAVE). Sem ela, avisa e
-   termina sem erro.
-   Uso: PAINEL_CHAVE=... node scripts/atualizar-uso.js [--reconstruir] [--simular] */
+   Versão 2 (dez/2026): não consulta mais o servidor de estatísticas. Soma, semana a semana, os dias de
+   dados/uso-diario.json (gravado todo dia às 4h por scripts/atualizar-uso-diario.js) e regrava dados/uso-semanal.json
+   inteiro a cada execução, com números exatos (acabou a reconstrução aproximada por diferença de janelas).
+     - Semana = domingo a sábado, no horário de Brasília. Só entram semanas completas (os 7 dias no arquivo diário).
+     - "sessoes" = soma das sessões de cada dia (uma visita que atravessa a meia-noite conta duas vezes).
+     - Por semana: eventos, buscas por município, buscas sem resultado por município × área, os 20 cursos e as 20
+       vagas mais clicados (e todos os passos da Preparação para o trabalho). Nada de e-mail, IP ou identificador.
+     - Logins por semana: aba acessos_log da planilha, pelo Apps Script, com a chave do painel (PAINEL_CHAVE).
+       Sem a chave, ou se a planilha não responder, as semanas saem sem o número de logins.
+   Uso: [PAINEL_CHAVE=...] node scripts/atualizar-uso.js [--simular] */
 const fs = require("fs");
 const path = require("path");
 
 const RAIZ = path.join(__dirname, "..");
 const ARQ = path.join(RAIZ, "dados", "uso-semanal.json");
-const API = "https://superacao-analytics.beatrizgribas.workers.dev";   // o mesmo endereço de painel.html
+const DIARIO = path.join(RAIZ, "dados", "uso-diario.json");
 const args = process.argv.slice(2);
 const SIMULAR = args.includes("--simular");
-const RECONSTRUIR = args.includes("--reconstruir");
-const SEMANAS_RECONSTRUIR = 52;
 const CHAVE = process.env.PAINEL_CHAVE || "";
 const agora = Date.now() - 3 * 3600 * 1000;   // horário de Brasília
 const dataISO = ms => new Date(ms).toISOString().slice(0, 10);
+const somaDias = (iso, n) => dataISO(Date.parse(iso + "T00:00:00Z") + n * 864e5);
+const diaDaSemana = iso => new Date(iso + "T00:00:00Z").getUTCDay();   // 0 = domingo
 const saida = (k, v) => { if(process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`); };
 
-async function dash(dias){
-  const r = await fetch(`${API}/dash?k=${encodeURIComponent(CHAVE)}&dias=${dias}`, { signal: AbortSignal.timeout(60000) });
-  if(r.status === 401) throw new Error("o Worker recusou a chave (PAINEL_CHAVE não confere)");
-  if(!r.ok) throw new Error(`o Worker respondeu HTTP ${r.status} para dias=${dias}`);
-  return r.json();
-}
-
-/* resposta do /dash -> números da janela */
-function janela(j){
-  const eventos = {}, sessoesPorEv = {};
-  (j.resumo || []).forEach(x => { eventos[x.ev] = x.total || 0; sessoesPorEv[x.ev] = x.sessoes || 0; });
-  const cidades = {}; (j.cidades || []).forEach(x => { if(x.cidade) cidades[x.cidade] = (cidades[x.cidade] || 0) + (x.buscas || 0); });
-  const lacunas = {}; (j.lacunas || []).forEach(x => { const k = (x.cidade || "?") + "|" + (x.area || "?"); lacunas[k] = (lacunas[k] || 0) + (x.vezes || 0); });
-  const cursos = {}; (j.cursos || []).forEach(x => { const k = (x.item || "Sem nome") + "|" + (x.fonte || ""); cursos[k] = (cursos[k] || 0) + (x.cliques || 0); });
-  const vagas = {}; (j.vagas || []).forEach(x => { const k = (x.item || "Sem nome") + "|" + (x.fonte || ""); vagas[k] = (vagas[k] || 0) + (x.cliques || 0); });   // só existe se o Worker enviar (docs/PEDIDO-WORKER.md)
-  return { sessoes: sessoesPorEv.visitou || 0, eventos, cidades, lacunas, cursos, vagas };
-}
-/* a − b, campo a campo, sem negativos */
-const menos = (a, b) => { const o = {}; Object.keys(a).forEach(k => { const v = (a[k] || 0) - ((b && b[k]) || 0); if(v > 0) o[k] = v; }); return o; };
-function semana(fimMs, atual, anterior, aproximado){
-  const d = anterior ? {
-    sessoes: Math.max(0, atual.sessoes - anterior.sessoes), eventos: menos(atual.eventos, anterior.eventos),
-    cidades: menos(atual.cidades, anterior.cidades), lacunas: menos(atual.lacunas, anterior.lacunas), cursos: menos(atual.cursos, anterior.cursos), vagas: menos(atual.vagas, anterior.vagas)
-  } : atual;
-  const lacunas = Object.entries(d.lacunas).map(([k, v]) => { const [cidade, area] = k.split("|"); return { cidade, area, vezes: v }; }).sort((x, y) => y.vezes - x.vezes);
-  const cursos = Object.entries(d.cursos).map(([k, v]) => { const [item, fonte] = k.split("|"); return { item, fonte, cliques: v }; }).sort((x, y) => y.cliques - x.cliques).slice(0, 20);
-  const vagas = Object.entries(d.vagas || {}).map(([k, v]) => { const [item, fonte] = k.split("|"); return { item, fonte, cliques: v }; }).sort((x, y) => y.cliques - x.cliques).slice(0, 20);
-  const o = { inicio: dataISO(fimMs - 6 * 864e5), fim: dataISO(fimMs), aproximado: !!aproximado, sessoes: d.sessoes, eventos: d.eventos, cidades: d.cidades, lacunas, cursos };
+/* soma os 7 dias de uma semana */
+function somarSemana(inicio, dias, itens){
+  const eventos = {}, cidades = {}, lac = {}, cur = {}, vag = {};
+  let sessoes = 0;
+  dias.forEach(d => {
+    (d.resumo || []).forEach(([ev, total, ses]) => { eventos[ev] = (eventos[ev] || 0) + total; if(ev === "visitou") sessoes += ses; });
+    (d.cidades || []).forEach(([cidade, ev, total]) => { if(ev === "selecionou_municipio" && cidade) cidades[cidade] = (cidades[cidade] || 0) + total; });
+    (d.lacunas || []).forEach(([cidade, area, vezes]) => { const k = (cidade || "?") + "|" + (area || "?"); lac[k] = (lac[k] || 0) + vezes; });
+    (d.cliques || []).forEach(([tipo, , pos, n]) => { const m = tipo === "v" ? vag : cur; m[pos] = (m[pos] || 0) + n; });
+  });
+  const ranking = m => Object.entries(m)
+    .map(([pos, n]) => { const it = itens[pos] || ["", ""]; return { item: it[0] || "Sem nome", fonte: it[1] || "", cliques: n }; })
+    .sort((a, b) => b.cliques - a.cliques);
+  const todosCursos = ranking(cur);
+  const cursos = todosCursos.slice(0, 20).concat(todosCursos.slice(20).filter(c => c.fonte === "preparacao"));
+  const vagas = ranking(vag).slice(0, 20);
+  const lacunas = Object.entries(lac).map(([k, v]) => { const [cidade, area] = k.split("|"); return { cidade, area, vezes: v }; })
+    .sort((a, b) => b.vezes - a.vezes);
+  const o = { inicio, fim: somaDias(inicio, 6), aproximado: false, sessoes, eventos, cidades, lacunas, cursos };
   if(vagas.length) o.vagas = vagas;
   return o;
+}
+
+function montarSemanas(diario){
+  const porDia = new Map((diario.dias || []).map(d => [d.dia, d]));
+  const datas = [...porDia.keys()].sort();
+  if(!datas.length) return [];
+  let inicio = datas[0];
+  while(diaDaSemana(inicio) !== 0) inicio = somaDias(inicio, 1);   // primeiro domingo
+  const semanas = [];
+  for(; somaDias(inicio, 6) <= datas[datas.length - 1]; inicio = somaDias(inicio, 7)){
+    const dias = [0, 1, 2, 3, 4, 5, 6].map(i => porDia.get(somaDias(inicio, i)));
+    if(dias.some(d => !d)) { console.warn(`Aviso: semana de ${inicio} incompleta no arquivo diário; fica de fora.`); continue; }
+    semanas.push(somarSemana(inicio, dias, diario.itens || []));
+  }
+  while(semanas.length && !semanas[0].sessoes && !Object.keys(semanas[0].eventos).length) semanas.shift();   // antes de o portal registrar uso
+  return semanas;
 }
 
 /* logins da semana: vêm da aba "acessos_log" da planilha, pelo Apps Script (mesma chave do painel).
    Só entram números (logins e pessoas diferentes); o e-mail é lido na memória e nunca é gravado. Se falhar, a semana fica sem esse número. */
 async function buscarLogins(){
+  if(!CHAVE){ console.log("Sem PAINEL_CHAVE: as semanas saem sem o número de logins."); return null; }
   try{
     const cfg = fs.readFileSync(path.join(RAIZ, "js", "config.js"), "utf8");
     const url = (cfg.match(/APPS_SCRIPT_URL\s*=\s*"([^"]+)"/) || [])[1];
@@ -74,7 +80,7 @@ async function buscarLogins(){
     if(!Array.isArray(j.logins)) throw new Error("a resposta não trouxe a lista de logins");
     return j.logins;
   }catch(e){
-    console.warn("Aviso: não consegui ler os logins da planilha (" + e.message + "). A semana fica sem o número de logins.");
+    console.warn("Aviso: não consegui ler os logins da planilha (" + e.message + "). As semanas ficam sem o número de logins.");
     return null;
   }
 }
@@ -91,46 +97,29 @@ function comLogins(s, logins){
   return s;
 }
 
-function ler(){ return fs.existsSync(ARQ) ? JSON.parse(fs.readFileSync(ARQ, "utf8")) : { semanas: [] }; }
 function gravar(semanas){
-  semanas.sort((a, b) => a.fim.localeCompare(b.fim));
   const texto = "{\n" +
     ` "atualizado": ${JSON.stringify(dataISO(agora))},\n` +
-    ` "explicacao": ${JSON.stringify("Uso do portal por semana, só números agregados (sem e-mail, IP ou identificador). Gerado por scripts/atualizar-uso.js a partir do Worker de estatísticas. aproximado = semana reconstruída por diferença de janelas (sessões aproximadas).")},\n` +
+    ` "explicacao": ${JSON.stringify("Uso do portal por semana (domingo a sábado), só números agregados (sem e-mail, IP ou identificador). Gerado por scripts/atualizar-uso.js somando os dias de dados/uso-diario.json. sessoes = soma das sessões de cada dia.")},\n` +
     ` "semanas": [\n` + semanas.map(s => "  " + JSON.stringify(s)).join(",\n") + "\n ]\n}\n";
   if(!SIMULAR) fs.writeFileSync(ARQ, texto, "utf8");
   return texto.length;
 }
 
 async function main(){
-  if(!CHAVE){
-    console.log("PAINEL_CHAVE não configurada: nada a fazer. No GitHub: Settings → Secrets → Actions → PAINEL_CHAVE (a chave do painel).");
-    saida("sem_chave", "true");
-    return;
+  if(!fs.existsSync(DIARIO)){
+    console.error("ERRO: não encontrei dados/uso-diario.json. Rode antes o robô \"Uso diário do portal\".");
+    process.exit(1);
   }
-  const hist = ler();
-  let semanas = hist.semanas || [];
+  const diario = JSON.parse(fs.readFileSync(DIARIO, "utf8"));
   const logins = await buscarLogins();
-  if(RECONSTRUIR || !semanas.length){
-    console.log(`Reconstruindo as últimas ${SEMANAS_RECONSTRUIR} semanas por diferença de janelas…`);
-    const janelas = [];
-    for(let k = 1; k <= SEMANAS_RECONSTRUIR; k++){ janelas.push(janela(await dash(7 * k))); await new Promise(r => setTimeout(r, 300)); }
-    const novas = [];
-    for(let k = 1; k <= SEMANAS_RECONSTRUIR; k++){
-      const s = semana(agora - (k - 1) * 7 * 864e5, janelas[k - 1], k > 1 ? janelas[k - 2] : null, k > 1);
-      if(k > 1 && !Object.keys(s.eventos).length && !s.sessoes) continue;   // antes de o portal existir: semana vazia não entra
-      novas.push(comLogins(s, logins));
-    }
-    const porFim = new Map(semanas.map(s => [s.fim, s]));
-    novas.forEach(s => { if(!porFim.has(s.fim) || porFim.get(s.fim).aproximado) porFim.set(s.fim, s); });
-    semanas = [...porFim.values()];
-  }else{
-    const s = comLogins(semana(agora, janela(await dash(7)), null, false), logins);
-    semanas = semanas.filter(x => x.fim !== s.fim).concat([s]);
-  }
+  const semanas = montarSemanas(diario).map(s => comLogins(s, logins));
+  if(!semanas.length){ console.log("Nenhuma semana completa no arquivo diário ainda."); saida("semanas", 0); return; }
   const tam = gravar(semanas);
   const ult = semanas[semanas.length - 1];
-  console.log(`Uso semanal: ${semanas.length} semanas (${Math.round(tam / 1024)} KB). Última: ${ult.inicio} a ${ult.fim}, ${ult.sessoes} sessões, ${Object.keys(ult.cidades).length} municípios.${SIMULAR ? " (simulação: nada gravado)" : ""}`);
+  console.log(`Uso semanal: ${semanas.length} semanas (${Math.round(tam / 1024)} KB). Última: ${ult.inicio} a ${ult.fim}, ` +
+    `${ult.sessoes} sessões, ${Object.keys(ult.cidades).length} municípios` +
+    (ult.logins != null ? `, ${ult.logins} logins de ${ult.pessoasLogin} pessoas` : "") + `.${SIMULAR ? " (simulação: nada gravado)" : ""}`);
   saida("semanas", semanas.length);
 }
 
