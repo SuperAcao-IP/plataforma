@@ -1,0 +1,65 @@
+name: Uso diário do portal
+
+# Todo dia, 04h23 em Brasília (07h23 UTC), ou na hora pelo botão "Run workflow".
+# Pede ao servidor de estatísticas (rota /export) os números SOMADOS de cada dia que falta nos últimos 7 dias e
+# grava em dados/uso-diario.json (sem e-mail, IP nem identificador de sessão). É o arquivo que o painel vai ler.
+# Cada dia lido custa ao banco cerca de 2 mil linhas (consultas pelo índice idx_ts).
+# Para preencher o histórico uma vez: Run workflow com "desde" = 2026-07-20.
+# Precisa do Secret PAINEL_CHAVE (o mesmo do "Uso semanal do portal").
+on:
+  schedule:
+    - cron: "23 7 * * *"
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: "Buscar todos os dias que faltam desde esta data (AAAA-MM-DD). Vazio = últimos 7 dias"
+        type: string
+        default: ""
+      refazer:
+        description: "Buscar de novo os dias que já estão no arquivo"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-uso-diario
+  cancel-in-progress: false
+
+jobs:
+  uso-diario:
+    if: ${{ !github.event.repository.fork }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Buscar os dias que faltam
+        env:
+          PAINEL_CHAVE: ${{ secrets.PAINEL_CHAVE }}
+          DESDE: ${{ inputs.desde }}
+          REFAZER: ${{ inputs.refazer }}
+        run: |
+          set --
+          if [ -n "$DESDE" ]; then set -- "$@" "--desde=$DESDE"; fi
+          if [ "$REFAZER" = "true" ]; then set -- "$@" "--refazer"; fi
+          node scripts/atualizar-uso-diario.js "$@"
+
+      # roda mesmo se o passo anterior falhar no meio: os dias já buscados não se perdem
+      - name: Publicar na main
+        if: ${{ always() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/uso-diario.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Uso diário do portal ($(date -u +%F))"
+          git pull --rebase origin main
+          git push origin HEAD:main
