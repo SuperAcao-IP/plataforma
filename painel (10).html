@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <script src="js/auth.js"></script>
+<script>Auth.proteger();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel de acompanhamento · SuperAção SP</title>
+<script>
+/* Detector de falhas: captura qualquer erro de script da página, inclusive
+   dos arquivos do portal, e mostra na tela de acesso. Fica no head para
+   estar ativo antes de todo o resto carregar. */
+window.__erros = [];
+window.addEventListener('error', function(e){
+  var onde = (e.filename || '').split('/').pop();
+  window.__erros.push((e.message || 'erro') + (onde ? '  ·  ' + onde : '') +
+                      (e.lineno ? ' linha ' + e.lineno : ''));
+  window.__mostrarErros && window.__mostrarErros();
+});
+window.__mostrarErros = function(){
+  var el = document.getElementById('porta-erro');
+  if(!el || !window.__erros.length) return;
+  el.classList.remove('oculto');
+  el.textContent = 'Falha técnica detectada: ' + window.__erros.slice(0,3).join('  |  ');
+};
+window.addEventListener('load', function(){ window.__mostrarErros(); });
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel:#f2f5f9; --carta:#FFFFFF; --tinta:#002D4D; --tinta2:#5C5B5F; --tinta3:#6B6A70;
+    --azul:#0C63AA; --azul-claro:#e6f1fa;
+    --ambar:#B06F0B; --ambar-fundo:#FFF1C9; --ambar-borda:#f0cf86; --ambar-barra:#E29200;
+    --verde:#2B8671; --verde-fundo:#e2f3ef;
+    --linha:#D7D9DD; --raio:10px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--papel);color:var(--tinta);font-family:'Google Sans Flex',Arial,system-ui,sans-serif;
+       font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .num{font-family:'Google Sans Flex',Arial,sans-serif;font-variant-numeric:tabular-nums;font-weight:600}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 20px 64px}
+  .subtit{font-size:14px;font-weight:600;color:var(--tinta);margin:8px 0 2px}
+  .eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+           color:var(--azul);margin:0 0 6px}
+
+  header{background:var(--carta);border-bottom:1px solid var(--linha)}
+  .topo{max-width:1200px;margin:0 auto;padding:18px 20px 0;
+        display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+  .marca h1{font-size:22px;font-weight:700;letter-spacing:-.015em;margin:0}
+  .marca .credito{margin:2px 0 0;font-size:13px;color:var(--tinta2)}
+  .marca p{margin:2px 0 0;font-size:13px;color:var(--tinta2)}
+  .controles{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+  .abas{max-width:1200px;margin:0 auto;padding:14px 20px 0;display:flex;flex-wrap:wrap;gap:0 4px}
+  .abas button{border:0;background:transparent;font-family:inherit;font-size:14px;font-weight:500;
+    color:var(--tinta2);padding:9px 14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .abas button:hover{color:var(--azul)}
+  .abas button[aria-selected="true"]{color:var(--azul);font-weight:600;border-bottom-color:var(--azul)}
+
+  .periodo{display:flex;border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden}
+  .periodo button{border:0;background:var(--carta);color:var(--tinta2);font-family:inherit;
+    font-size:13px;font-weight:500;padding:8px 12px;cursor:pointer;border-right:1px solid var(--linha)}
+  .periodo button:last-child{border-right:0}
+  .periodo button[aria-pressed="true"]{background:var(--azul);color:#fff}
+  .periodo button:hover:not([aria-pressed="true"]){background:var(--azul-claro)}
+
+  .btn{font-family:inherit;font-size:13px;font-weight:500;padding:8px 14px;border-radius:var(--raio);
+       cursor:pointer;border:1px solid var(--linha);background:var(--carta);color:var(--tinta)}
+  .btn:hover:not(:disabled){background:var(--azul-claro);border-color:var(--azul-claro)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn-principal{background:var(--azul);border-color:var(--azul);color:#fff}
+  .btn-principal:hover:not(:disabled){background:#003A79;border-color:#003A79}
+  .btn-fantasma{border-color:transparent;background:transparent;color:var(--tinta3)}
+  .btn-fantasma:hover{background:transparent;color:var(--azul);text-decoration:underline}
+  .linha-btn{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  :focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+  ::selection{background:#CFE4F5;color:var(--tinta)}
+  .rolagem,.matriz-wrap,.log{scrollbar-width:thin;scrollbar-color:#BFC9D6 transparent}
+  .rolagem::-webkit-scrollbar,.matriz-wrap::-webkit-scrollbar{width:8px;height:8px}
+  .rolagem::-webkit-scrollbar-thumb,.matriz-wrap::-webkit-scrollbar-thumb{background:#BFC9D6;border-radius:99px}
+  input[type=date],select{accent-color:var(--azul)}
+
+  .lacunas{background:var(--ambar-fundo);border:1px solid var(--ambar-borda);border-radius:var(--raio);
+           padding:24px;margin-top:28px}
+  .lacunas .eyebrow{color:var(--ambar)}
+  .lacunas h2{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px}
+  .lacunas .sub{margin:0 0 20px;font-size:14px;color:var(--tinta2);max-width:58ch}
+
+  .barra-linha{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(0,2fr) auto;
+    gap:14px;align-items:center;padding:9px 0;border-top:1px solid #EFE0C9}
+  .barra-linha:first-of-type{border-top:0}
+  .barra-rotulo{font-size:14px;font-weight:500}
+  .barra-rotulo small{display:block;font-size:12px;font-weight:400;color:var(--tinta2)}
+  .barra-trilho{height:9px;background:#F5E6D0;border-radius:99px;overflow:hidden}
+  .barra-preenche{height:100%;background:var(--ambar-barra);border-radius:99px;width:0;transition:width .5s ease}
+  .barra-valor{font-size:14px;color:var(--ambar)}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+  .kpi{background:var(--carta);border:1px solid var(--linha);border-radius:var(--raio);padding:16px 18px;box-shadow:0 1px 2px rgba(0,45,77,.04)}
+  .kpi .rotulo{font-size:12px;font-weight:500;color:var(--tinta2);margin:0 0 6px}
+  .kpi .valor{font-size:30px;line-height:1.1;letter-spacing:-.02em;margin:0}
+  .kpi .nota{font-size:12px;color:var(--tinta3);margin:4px 0 0}
+
+  .colunas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .cartao{background:var(--carta);border:1px solid var(--linha);border-radius:var(--raio);padding:18px 20px 8px;box-shadow:0 1px 2px rgba(0,45,77,.04)}
+  .cartao.fundo{padding-bottom:20px}
+  .cartao h2{font-size:17px;font-weight:600;margin:0 0 2px}
+  .cartao h3{font-size:16px;font-weight:600;margin:0 0 2px}
+  .cartao h2.h-cartao{font-size:16px;font-weight:600;margin:0 0 2px;letter-spacing:0}
+  .cartao h3.subtit{font-size:14px;font-weight:600;margin:8px 0 2px}
+  .cartao .sub{font-size:13px;color:var(--tinta2);margin:0 0 12px;max-width:none}
+  @media (min-width:900px){ .cartao .sub:not(.livre){white-space:nowrap} }
+  .sub.livre{white-space:normal}
+  table.simples{width:100%;border-collapse:collapse;font-size:14px}
+  table.simples th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--tinta3);padding:0 0 6px;border-bottom:1px solid var(--linha)}
+  table.simples td{padding:8px 14px 8px 0;border-bottom:1px solid #EEF1F5;overflow-wrap:anywhere}
+  table.simples td:last-child,table.simples th:last-child{padding-right:0}
+  table.simples td:nth-child(2):not(:last-child){white-space:nowrap}
+  table.simples tr:last-child td{border-bottom:0}
+  td.direita,th.direita,table.simples th.direita,table.simples td.direita{text-align:right}
+  .rolagem{max-height:340px;overflow-y:auto}
+
+  .jornada-linha{display:grid;grid-template-columns:minmax(160px,1.4fr) minmax(0,3fr) 48px 48px;
+    gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid #EEF1F5;font-size:14px}
+  .jornada-linha:last-child{border-bottom:0}
+  .jornada-trilho{height:9px;background:#EDF1F6;border-radius:99px;overflow:hidden}
+  .jornada-preenche{height:100%;background:var(--azul);border-radius:0 4px 4px 0;width:0;transition:width .5s ease}
+  .jornada-pct{font-size:13px;color:var(--tinta3);min-width:46px;text-align:right}
+  .jornada-linha.alerta .jornada-preenche{background:var(--ambar-barra)}
+  .jornada-linha.alerta .num{color:var(--ambar)}
+
+  .vazio{padding:22px 0;color:var(--tinta3);font-size:14px}
+  .rodape{margin-top:28px;font-size:12px;color:var(--tinta3);line-height:1.6}
+
+  label.op{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:0 0 10px;cursor:pointer}
+  label.op input{margin-top:3px}
+  label.op small{display:block;color:var(--tinta2);font-size:12.5px}
+  .barra-prog{height:10px;background:#E7ECF2;border-radius:99px;overflow:hidden;margin:14px 0 8px}
+  .barra-prog i{display:block;height:100%;background:var(--azul);width:0;transition:width .3s}
+  .status{font-size:13px;color:var(--tinta2);margin:0}
+  .log{margin-top:10px;max-height:150px;overflow:auto;font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;color:var(--tinta3);background:#FAFBFC;border:1px solid var(--linha);
+    border-radius:8px;padding:8px 10px;white-space:pre-wrap}
+  .matriz-wrap{overflow:auto;max-height:600px;border:1px solid var(--linha);border-radius:8px}
+  table.matriz{border-collapse:separate;border-spacing:0;font-size:13px;width:100%}
+  table.matriz th,table.matriz td{padding:6px 9px;white-space:nowrap;border-bottom:1px solid #EEF1F5}
+  table.matriz thead th{position:sticky;top:0;background:var(--carta);z-index:2;font-size:10.5px;
+    font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--tinta3);
+    text-align:center;border-bottom:1px solid var(--linha)}
+  table.matriz thead th:first-child,table.matriz tbody td:first-child{position:sticky;left:0;
+    background:var(--carta);z-index:1;text-align:left;font-weight:500;min-width:180px;
+    border-right:1px solid var(--linha)}
+  table.matriz thead th:first-child{z-index:3}
+  table.matriz tbody td{text-align:center}
+  td.zero{background:var(--ambar-fundo);color:var(--ambar);font-weight:600}
+  td.tem{background:var(--verde-fundo);color:var(--verde)}
+  td.erro{background:#FBEAE8;color:#A3251B;font-weight:600}
+  .aviso{background:var(--ambar-fundo);border:1px solid var(--ambar-borda);border-radius:var(--raio);
+    padding:14px 16px;font-size:13.5px;color:#5C3A10;margin-top:16px}
+  textarea{width:100%;min-height:110px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;
+    padding:10px;border:1px solid var(--linha);border-radius:8px;background:var(--papel)}
+
+  .acoes-topo{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:24px}
+  .acoes-topo .legenda{font-size:12.5px;color:var(--tinta3);margin-left:auto}
+
+  .filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:0 0 14px}
+  .filtros .campo-f{display:flex;flex-direction:column;gap:4px}
+  .filtros label{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta3)}
+  .filtros select,.filtros input[type=search]{font-family:inherit;font-size:13.5px;padding:7px 10px;
+    border:1px solid var(--linha);border-radius:8px;background:var(--carta);color:var(--tinta);min-width:170px}
+  .filtros input[type=search]{min-width:220px}
+  .contagem{font-size:13px;color:var(--tinta2);margin:0 0 10px}
+  .contagem b{color:var(--tinta)}
+  td.trunc,table.matriz tbody td.trunc{max-width:340px;white-space:normal;text-align:left;overflow-wrap:anywhere}
+  table.matriz tbody td.trunc:first-child{width:320px;min-width:320px;max-width:320px}
+  .tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 7px;border-radius:99px;
+       background:var(--azul-claro);color:var(--azul)}
+  .tag.pres{background:var(--verde-fundo);color:var(--verde)}
+  .tag.onl{background:#EEF1F5;color:var(--tinta2)}
+
+  .porta{min-height:100vh;display:grid;place-items:center;padding:24px}
+  .porta-caixa{background:var(--carta);border:1px solid var(--linha);border-radius:var(--raio);
+    padding:32px;width:100%;max-width:400px}
+  .porta-caixa h1{font-size:22px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em}
+  .porta-caixa p{font-size:14px;color:var(--tinta2);margin:0 0 20px}
+  label.campo{display:block;font-size:13px;font-weight:500;margin:0 0 6px}
+  input[type=password]{width:100%;font-family:inherit;font-size:15px;padding:10px 12px;
+    border:1px solid var(--linha);border-radius:var(--raio);background:var(--papel);color:var(--tinta)}
+  input[type=password]:focus{background:var(--carta)}
+  .erro-txt{color:#A3251B;font-size:13px;margin:10px 0 0}
+  .porta .btn-principal{width:100%;margin-top:14px;padding:11px}
+
+  .oculto{display:none !important}
+  .carregando{opacity:.45;pointer-events:none}
+
+  @media (max-width:820px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .colunas{grid-template-columns:1fr}
+    .lacunas h2{font-size:22px}
+    .barra-linha{grid-template-columns:1fr auto;gap:8px}
+    .barra-trilho{grid-column:1 / -1;order:3}
+    .jornada-linha{grid-template-columns:1fr auto auto}
+    .jornada-trilho{grid-column:1 / -1;order:4}
+  }
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important;animation:none !important} }
+
+  /* logos e topo */
+  .logos{display:flex;align-items:center;gap:14px}
+  .logos img{display:block;width:auto}
+  .logos .l-prog{height:30px}.logos .l-fgv{height:26px}
+  .logos .divisor{width:1px;height:28px;background:var(--linha)}
+  .porta-caixa .logos{margin:0 0 18px}
+  header{box-shadow:0 1px 0 var(--linha)}
+  .abas button{white-space:nowrap}
+
+  /* visão geral: gráficos */
+  .kpis.oito{grid-template-columns:repeat(4,1fr)}
+  .kpis.oito .kpi:nth-child(n+5){background:#FAFBFD;padding:13px 18px}
+  .kpis.oito .kpi:nth-child(n+5) .valor{font-size:24px}
+  .kpi .valor small{font-size:15px;color:var(--tinta3);font-weight:500}
+  .vg-grade{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;align-items:start}
+  .vg-grade.tres{grid-template-columns:repeat(3,1fr)}
+  .vg-barras{display:flex;flex-direction:column;gap:2px;padding:2px 0 8px}
+  .vg-barra{display:grid;grid-template-columns:minmax(110px,1.1fr) minmax(0,2fr) auto;gap:10px;align-items:center;padding:5px 0;font-size:13.5px;cursor:default}
+  .vg-barra:hover .vg-rot{color:var(--azul)}
+  .vg-rot{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vg-trilho{height:10px;background:#EEF2F7;border-radius:99px;overflow:hidden}
+  .vg-preenche{display:block;height:100%;border-radius:0 4px 4px 0}
+  .vg-val{font-size:13px;color:var(--tinta2);min-width:28px;text-align:right}
+  .vg-linha{width:100%;height:auto;display:block}
+  .vg-eixo{font:11px 'IBM Plex Mono',monospace;fill:var(--tinta3)}
+  .vg-alvo .vg-mira,.vg-alvo .vg-ponto{opacity:0}
+  .vg-alvo:hover .vg-mira,.vg-alvo:hover .vg-ponto{opacity:1}
+  .vg-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .vg-chip{background:var(--ambar-fundo);border:1px solid var(--ambar-borda);color:#5C3A10;border-radius:99px;padding:4px 11px;font-size:13px}
+  .vg-chip small{color:var(--tinta3)}
+  .vg-dica{position:fixed;z-index:5000;pointer-events:none;background:#0E2338;color:#fff;font-size:12.5px;line-height:1.45;
+    padding:7px 10px;border-radius:8px;max-width:280px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+  .vg-dica b{display:block;font-weight:600}
+  #vgMapa{height:420px;border-radius:8px;border:1px solid var(--linha);margin-top:6px}
+  .vg-legenda{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--tinta2);margin:8px 0 0}
+  .vg-legenda i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  td.vg-viz{background:#FFF8EC;color:var(--ambar)}
+  td.vg-viz small{color:var(--tinta3)}
+  .titulo-linha{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+
+  /* rosca (pizza com furo) */
+  .vg-rosca{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:4px 0 10px}
+  .vg-rosca svg{width:150px;height:150px;flex:none}
+  .vg-rosca circle{transition:opacity .15s}
+  .vg-rosca svg:hover circle{opacity:.45}
+  .vg-rosca svg circle:hover{opacity:1}
+  .r-total{font:700 19px 'Google Sans Flex',Arial,sans-serif;fill:var(--tinta)}
+  .r-un{font:500 8px 'Google Sans Flex',Arial,sans-serif;fill:var(--tinta3)}
+  .r-legenda{list-style:none;margin:0;padding:0;flex:1;min-width:210px;display:flex;flex-direction:column;gap:5px;font-size:13.5px}
+  .r-legenda li{display:grid;grid-template-columns:12px minmax(0,1fr) auto 38px;gap:9px;align-items:center}
+  .r-legenda i{width:12px;height:12px;border-radius:3px}
+  .r-rot{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .r-pct{color:var(--tinta3);font-size:12.5px;text-align:right}
+  #ar-cursos .vg-barra,#ar-vagas .vg-barra{grid-template-columns:minmax(170px,1.7fr) minmax(0,1.3fr) auto}
+  .zero-suave{color:#B7C0CB}
+  table.matriz tbody tr:hover td,table.simples tbody tr:hover td{background:#F4F8FC}
+  table.matriz tbody tr:hover td:first-child{background:#F4F8FC}
+  .vg-fim{font:700 11.5px 'Google Sans Flex',Arial,sans-serif;fill:var(--tinta);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+  .vg-trilho,.jornada-trilho{box-shadow:inset 0 0 0 1px #E6EBF2}
+  table.matriz tr.total td{font-weight:700;border-top:2px solid var(--linha);background:#F7F9FC}
+  .vg-grade.dois{grid-template-columns:1fr 1fr}
+  .sec-titulo{font-size:15px;font-weight:600;color:var(--tinta);margin:24px 0 2px;padding-top:16px;border-top:1px solid #EEF1F5}
+  .sec-titulo:first-of-type{margin-top:8px;border-top:0;padding-top:0}
+  .sec-nota{font-size:12.5px;color:var(--tinta3);margin:0 0 6px}
+  select.campo-sel{font-family:inherit;font-size:13.5px;padding:8px 10px;border:1px solid var(--linha);border-radius:8px;background:var(--carta);color:var(--tinta);min-width:200px}
+
+  /* histórico: seletor cursos | vagas */
+  .seletor{display:inline-flex;border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;margin:4px 0 12px}
+  .seletor button{border:0;background:var(--carta);font-family:inherit;font-size:14px;font-weight:600;padding:8px 18px;cursor:pointer;color:var(--tinta2)}
+  .seletor button[aria-pressed="true"]{background:var(--azul);color:#fff}
+
+  /* acessos: colunas por semana */
+  .ac-colunas{display:flex;align-items:flex-end;gap:6px;height:170px;padding:8px 0 0}
+  .ac-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+  .ac-barra{display:block;width:100%;max-width:34px;background:#0C63AA;border-radius:4px 4px 0 0}
+  .ac-barra.parcial{background:#7DB2DE}
+  .ac-barra.zero,.ac-barra.vazia{background:#D7DEE8}
+  .ac-barra.vazia{background:#E8ECF2}
+  .ac-num{font-size:11px;color:var(--tinta2);margin-bottom:3px}
+  .ac-rot{font-size:10.5px;color:var(--tinta3);margin-top:4px}
+
+  @media (max-width:820px){
+    .vg-grade,.vg-grade.tres,.vg-grade.dois{grid-template-columns:1fr}
+    .kpis.oito,#cobKpis{grid-template-columns:repeat(2,1fr) !important}
+    .kpi .valor{font-size:26px}
+    .cartao{padding-left:16px;padding-right:16px}
+    .logos .l-fgv,.logos .divisor{display:none}
+  }
+  @media print{
+    body{background:#fff}
+    .abas,.controles,.acoes-topo,.no-print,#porta{display:none !important}
+    .wrap{padding:0}
+    .cartao,.kpi{break-inside:avoid;border-color:#ccc}
+    #vgMapa{height:360px}
+  }
+</style>
+</head>
+<body>
+   <script src="js/aviso.js"></script>
+
+<!-- ENTRADA -->
+<div class="porta" id="porta">
+  <div class="porta-caixa">
+    <div class="logos"><img class="l-prog" src="img/logo-superacao.png" alt="SuperAção SP"><span class="divisor"></span><img class="l-fgv" src="img/logo-fgv.png" alt="FGV"></div>
+    <h1>Painel de acompanhamento</h1>
+    <p>Informe a chave de acesso para continuar.</p>
+    <label class="campo" for="chave">Chave de acesso</label>
+    <input type="password" id="chave" autocomplete="current-password" spellcheck="false">
+    <p class="erro-txt oculto" id="porta-erro"></p>
+    <button class="btn btn-principal" id="entrar">Entrar</button>
+  </div>
+</div>
+
+<!-- PAINEL -->
+<div id="painel" class="oculto">
+  <header>
+    <div class="topo">
+      <div class="marca">
+        <div class="logos" style="margin-bottom:10px"><img class="l-prog" src="img/logo-superacao.png" alt="SuperAção SP"><span class="divisor"></span><img class="l-fgv" src="img/logo-fgv.png" alt="FGV"></div>
+        <h1>Painel de acompanhamento</h1>
+        <p class="credito">Governo do Estado de São Paulo · SEDS · apoio técnico FGV</p>
+        <p id="atualizado">Carregando dados</p>
+      </div>
+      <div class="controles" id="controlesUso">
+        <div class="periodo" role="group" aria-label="Período">
+          <button data-dias="7">7 dias</button>
+          <button data-dias="30" aria-pressed="true">30 dias</button>
+          <button data-dias="90">90 dias</button>
+          <button data-dias="365">1 ano</button>
+        </div>
+        <button class="btn" id="atualizar">Atualizar</button>
+        <button class="btn btn-fantasma" id="sair">Sair</button>
+      </div>
+    </div>
+    <div class="abas" role="tablist">
+      <button role="tab" aria-selected="true" data-aba="visao">Visão geral</button>
+      <button role="tab" aria-selected="false" data-aba="uso">Uso do portal</button>
+      <button role="tab" aria-selected="false" data-aba="catalogo">Vazios do catálogo</button>
+      <button role="tab" aria-selected="false" data-aba="historico">Histórico de cursos e vagas</button>
+      <button role="tab" aria-selected="false" data-aba="acessos">Acessos</button>
+    </div>
+  </header>
+
+  <!-- ============ ABA 0: VISÃO GERAL (gráficos e números; js/visao-geral.js) ============ -->
+  <div class="wrap" id="aba-visao">
+    <div class="acoes-topo no-print">
+      <span class="status" id="vgPeriodo">Carregando…</span>
+      <button class="btn" id="vgImprimir" style="margin-left:auto">Imprimir relatório</button>
+    </div>
+    <div class="kpis oito" id="vgKpis"></div>
+
+    <div class="cartao fundo" style="margin-top:14px" id="vgBlocosCartao">
+      <h2 class="h-cartao">Comparativo dos blocos</h2>
+      <p class="sub">Os três blocos lado a lado. Esta tabela não muda com o filtro de bloco do alto da página.</p>
+      <div class="matriz-wrap"><table class="matriz" id="vgBlocos"></table></div>
+      <p class="sub" id="vgBlocosNota" style="margin-top:8px"></p>
+    </div>
+
+    <div class="cartao fundo" style="margin-top:14px">
+      <h2 class="h-cartao">Municípios sem nenhuma busca</h2>
+      <div id="vgSemBusca"></div>
+    </div>
+
+    <div class="cartao fundo" style="margin-top:14px">
+      <h2 class="h-cartao">Mapa dos municípios do programa</h2>
+      <p class="sub">Passe o mouse para ver os números de cada cidade.</p>
+      <div id="vgMapa" role="img" aria-label="Mapa dos municípios do programa com o número de buscas"></div>
+      <p class="vg-legenda"><span><i style="background:#0C63AA"></i>buscas no período (tamanho = quantidade)</span>
+        <span><i style="background:#B7C0CB"></i>nenhuma busca</span>
+        <span><i style="background:#fff;border:3px solid #C26A0B;width:8px;height:8px"></i>nenhum curso presencial na cidade</span></p>
+    </div>
+
+    <div class="vg-grade">
+      <div class="cartao fundo"><h2 class="h-cartao">Buscas por município</h2><p class="sub">Os 15 que mais buscaram no período.</p><div id="vgCidades"></div></div>
+      <div class="cartao fundo"><h2 class="h-cartao">Cliques por origem</h2><p class="sub">De onde vieram os cursos e as vagas abertos no período.<span id="vgOrigemNota"></span></p>
+        <h3 class="subtit" style="margin-top:6px">Cursos</h3><div id="vgFontesCursos"></div>
+        <h3 class="subtit" style="margin-top:6px">Vagas</h3><div id="vgFontesVagas"></div>
+      </div>
+    </div>
+
+    <div class="cartao fundo" style="margin-top:14px">
+      <h2 class="h-cartao">Uso por semana</h2>
+      <p class="sub">Cada ponto é uma semana. <span id="vgNotaAprox" class="oculto">Pontos vazados são semanas reconstruídas (aproximadas).</span></p>
+      <div class="vg-grade dois" style="margin-top:0">
+        <div><h3 class="subtit">Sessões</h3><div id="vgTempoSessoes"></div></div>
+        <div><h3 class="subtit">Buscas</h3><div id="vgTempoBuscas"></div></div>
+      </div>
+      <div class="vg-grade dois" style="margin-top:6px">
+        <div><h3 class="subtit">Cliques em cursos</h3><div id="vgTempoCliquesCursos"></div></div>
+        <div><h3 class="subtit">Cliques em vagas</h3><div id="vgTempoCliquesVagas"></div></div>
+      </div>
+    </div>
+
+    <div class="vg-grade">
+      <div class="cartao fundo"><h2 class="h-cartao">Cursos no portal por semana</h2><p class="sub">Todos os cursos, de todas as origens, em cada retrato semanal.</p><div id="vgTempoCursos"></div></div>
+      <div class="cartao fundo"><h2 class="h-cartao">Vagas no portal por semana</h2><p class="sub">Trampolim SP, planilha da equipe e robô de vagas.</p><div id="vgTempoVagas"></div></div>
+    </div>
+
+    <div class="cartao fundo" style="margin-top:14px">
+      <div class="titulo-linha">
+        <div><h2 class="h-cartao">Cursos e vagas por município</h2><p class="sub">Todos os municípios, ou escolha um para ver o detalhe por área.</p></div>
+        <div class="linha-btn no-print">
+          <select id="vgFiltroMun" class="campo-sel" aria-label="Filtrar por município"><option value="">Todos os municípios</option></select>
+          <button class="btn" id="vgCsvMun">Baixar tabela (CSV)</button>
+        </div>
+      </div>
+      <div class="matriz-wrap"><table class="matriz" id="vgTabelaMun"></table></div>
+    </div>
+
+    <p class="rodape">
+      Cursos e vagas: retrato semanal feito todo domingo pelos robôs do repositório. Uso do portal: contagem por visita, sem a equipe do programa.
+    </p>
+  </div>
+
+  <!-- ============ ABA 1: USO DO PORTAL ============ -->
+  <div class="wrap oculto" id="aba-uso">
+    <div class="kpis">
+      <div class="kpi"><p class="rotulo">Visitas ao portal</p><p class="valor num" id="k-sessoes">–</p><p class="nota">sessões; a mesma pessoa pode voltar</p></div>
+      <div class="kpi"><p class="rotulo">Municípios alcançados</p><p class="valor num" id="k-cidades">–</p><p class="nota">cidades pesquisadas</p></div>
+      <div class="kpi"><p class="rotulo">Cliques em cursos e vagas</p><p class="valor num" id="k-cliques">–</p><p class="nota">encaminhamentos gerados</p></div>
+      <div class="kpi"><p class="rotulo">Cliques nos pins do mapa</p><p class="valor num" id="k-pins">–</p><p class="nota">vagas, cursos, serviços e computador</p></div>
+    </div>
+
+    <div class="colunas">
+      <div class="cartao">
+        <h2 class="h-cartao">Cidades que mais buscaram</h2>
+        <p class="sub">Município escolhido pelo visitante.</p>
+        <div class="rolagem"><table class="simples">
+          <thead><tr><th>Município</th><th class="direita">Buscas</th></tr></thead>
+          <tbody id="tb-cidades"></tbody>
+        </table></div>
+      </div>
+      <div class="cartao">
+        <h2 class="h-cartao">Cursos mais procurados</h2>
+        <p class="sub">Cliques para abrir o curso na plataforma de origem.</p>
+        <div class="rolagem"><table class="simples">
+          <thead><tr><th>Curso</th><th>Origem</th><th class="direita">Cliques</th></tr></thead>
+          <tbody id="tb-cursos"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="colunas">
+      <div class="cartao">
+        <h2 class="h-cartao">Vagas mais procuradas</h2>
+        <p class="sub">Cliques para abrir a vaga no site de origem.</p>
+        <div class="rolagem"><table class="simples">
+          <thead><tr><th>Vaga</th><th>Origem</th><th class="direita">Cliques</th></tr></thead>
+          <tbody id="tb-vagas"></tbody>
+        </table></div>
+      </div>
+      <div class="cartao">
+        <h2 class="h-cartao">Áreas mais clicadas</h2>
+        <p class="sub">A área do curso ou da vaga aberta. "Fora do histórico": vaga ou curso que já saiu do portal.</p>
+        <h3 class="subtit" style="margin-top:6px">Cursos</h3><div id="ar-cursos"></div>
+        <h3 class="subtit" style="margin-top:10px">Vagas</h3><div id="ar-vagas"></div>
+      </div>
+    </div>
+
+    <div class="cartao fundo" style="margin-top:14px">
+      <h2 class="h-cartao">O caminho até a oportunidade</h2>
+      <p class="sub" id="jornada-sub">Do primeiro acesso ao clique, em quatro partes: a visita, o mapa, a preparação e os cadastros no portal.</p>
+      <div id="lista-jornada"></div>
+    </div>
+
+    <div class="acoes-topo no-print" style="margin-top:18px">
+      <button class="btn" id="copiar">Copiar resumo para o relatório</button>
+    </div>
+
+    <p class="rodape">
+      A contagem de visitas usa um identificador aleatório que expira quando a pessoa fecha a aba. A equipe do programa não entra na contagem de cliques.<br>
+      Os números vêm de dados/uso-diario.json, que um robô atualiza todo dia às 4h com o dia anterior. As visitas de um período são a soma das visitas de cada dia.<br>
+      Exporte os dados a cada semestre para manter o histórico do programa.
+    </p>
+  </div>
+
+  <!-- ============ ABA 2: VAZIOS DO CATÁLOGO ============ -->
+  <div class="wrap oculto" id="aba-catalogo" data-pane>
+
+    <div class="cartao fundo" style="margin-top:28px">
+      <div class="titulo-linha">
+        <div>
+          <h2>Vazios do catálogo · retrato automático</h2>
+          <p class="sub">Em quais áreas cada município não tem curso presencial. Sai sozinho todo domingo. <span id="cobData"></span></p>
+        </div>
+      </div>
+      <div class="kpis" id="cobKpis" style="grid-template-columns:repeat(3,1fr)"></div>
+      <h2 class="h-cartao" style="margin:18px 0 6px">Municípios sem nenhum curso presencial</h2>
+      <div id="cobSemNada"></div>
+      <div id="cobAuto" style="margin-top:18px">
+        <h2 class="h-cartao" style="margin:0 0 4px">Cursos presenciais por município e área</h2>
+        <p class="sub" style="margin:0 0 8px">Verde: cursos presenciais na cidade. Âmbar claro: nenhum, mas há nas vizinhas (+n). Âmbar: nenhum.</p>
+        <div class="matriz-wrap"><table class="matriz" id="cobTabela"></table></div>
+        <div class="linha-btn no-print" style="margin-top:14px">
+          <button class="btn" id="cobCsvMatriz">Baixar matriz (CSV)</button>
+          <button class="btn btn-principal" id="cobCsvVazios">Baixar lista de vazios (CSV)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cartao fundo" style="margin-top:14px">
+      <h2>Refazer agora (varredura ao vivo)</h2>
+      <p class="sub">Percorre o catálogo município por município, ao vivo, e acha as áreas sem curso presencial.</p>
+
+      <div id="semScripts" class="aviso oculto">
+        <strong>Não consegui carregar os arquivos do portal.</strong>
+        Esta aba precisa que o painel esteja na mesma pasta do index.html, com a pasta js ao lado.
+      </div>
+
+      <div id="controlesVarredura">
+        <label class="op">
+          <input type="checkbox" id="opPuro">
+          <span>Contar apenas modalidade estritamente presencial
+            <small>Se desmarcado, também contam híbrido e semipresencial, que igualmente exigem deslocamento até a cidade.</small></span>
+        </label>
+        <label class="op">
+          <input type="checkbox" id="opVizinhas">
+          <span>Considerar cursos de cidades vizinhas configuradas
+            <small>Aplica a regra de compartilhamento definida em CIDADES_VIZINHAS no config.js.</small></span>
+        </label>
+        <label class="op">
+          <input type="checkbox" id="opPlanilha" checked>
+          <span>Incluir a planilha de cadastro manual da equipe
+            <small>Cursos com município marcado como Online ou Todos nunca contam como presencial.</small></span>
+        </label>
+
+        <div class="linha-btn" style="margin-top:16px">
+          <button class="btn btn-principal" id="btIniciar">Iniciar varredura</button>
+          <button class="btn" id="btPausar" disabled>Pausar</button>
+          <button class="btn" id="btLimpar">Limpar</button>
+        </div>
+
+        <div class="barra-prog"><i id="progresso"></i></div>
+        <p class="status" id="statusVarredura">Aguardando início. A varredura leva alguns minutos, mantenha esta aba aberta.</p>
+        <div class="log oculto" id="log"></div>
+      </div>
+    </div>
+
+    <div class="cartao fundo oculto" id="cxManual" style="margin-top:14px">
+      <h2 class="h-cartao">Lista de municípios</h2>
+      <p class="sub">Não consegui ler a lista do portal. Cole os municípios, um por linha, como no seletor da página inicial.</p>
+      <textarea id="manual" placeholder="Osasco&#10;Rio Claro&#10;Santa Gertrudes"></textarea>
+      <div class="linha-btn" style="margin-top:10px">
+        <button class="btn" id="btManual">Usar esta lista</button>
+      </div>
+    </div>
+
+    <div id="resultadosVarredura" class="oculto">
+      <div class="kpis">
+        <div class="kpi"><p class="rotulo">Municípios varridos</p><p class="valor num" id="kMun">0</p><p class="nota">com resposta válida</p></div>
+        <div class="kpi"><p class="rotulo">Vazios encontrados</p><p class="valor num" id="kVazios" style="color:var(--ambar)">0</p><p class="nota">pares município e área sem presencial</p></div>
+        <div class="kpi"><p class="rotulo">Municípios sem nada</p><p class="valor num" id="kDesertos" style="color:var(--ambar)">0</p><p class="nota">nenhum presencial em nenhuma área</p></div>
+        <div class="kpi"><p class="rotulo">Cursos presenciais</p><p class="valor num" id="kCursos" style="color:var(--verde)">0</p><p class="nota">total identificado</p></div>
+      </div>
+
+      <div class="cartao fundo" style="margin-top:14px">
+        <div class="linha-btn" style="justify-content:space-between;margin-bottom:12px">
+          <div>
+            <h2 class="h-cartao" style="margin:0">Matriz de cobertura</h2>
+            <p class="sub" style="margin:2px 0 0">Cursos presenciais por município e área. Células em âmbar são vazios.</p>
+          </div>
+          <div class="linha-btn">
+            <button class="btn" id="btCsvMatriz">Baixar matriz (CSV)</button>
+            <button class="btn btn-principal" id="btCsvVazios">Baixar lista de vazios (CSV)</button>
+          </div>
+        </div>
+        <div class="matriz-wrap"><table class="matriz" id="tabelaMatriz"></table></div>
+      </div>
+
+      <div class="aviso oculto" id="avisoErros"></div>
+    </div>
+
+    <p class="rodape">
+      A varredura consulta as mesmas fontes que o portal usa na tela, aplicando o corte de carga horária mínima e excluindo cursos encerrados ou com inscrição expirada.<br>
+      Município que não respondeu aparece com interrogação e fica fora da contagem: falha de conexão não é ausência de oferta.
+    </p>
+  </div>
+
+  <div class="wrap oculto" id="aba-historico">
+
+    <div class="cartao fundo" style="margin-top:28px">
+      <h2>Histórico de cursos e vagas</h2>
+      <p class="sub">Tudo o que já passou pelo portal, uma linha por item, com as semanas no ar. Retrato feito todo domingo.</p>
+      <div class="seletor" id="hSeletor" role="group" aria-label="Cursos ou vagas"><button type="button" data-h="cursos" aria-pressed="true">Cursos</button><button type="button" data-h="vagas" aria-pressed="false">Vagas</button></div>
+      <p class="status" id="hStatus">Carregando o histórico…</p>
+      <div class="kpis" id="hKpis"></div>
+    </div>
+
+    <div class="cartao fundo oculto" id="hResultados" style="margin-top:14px">
+      <div class="linha-btn" style="justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+        <div>
+          <h3 style="margin:0" id="hTitulo">Cursos</h3>
+          <p class="sub" style="margin:2px 0 0">Os downloads respeitam os filtros abaixo.</p>
+        </div>
+        <div class="linha-btn" style="flex-wrap:wrap;gap:8px">
+          <button class="btn btn-principal" id="hCsvFiltrado">Baixar o que está filtrado (CSV)</button>
+          <button class="btn" id="hCsvSemana">Só os novos da última semana</button>
+          <span style="display:inline-flex;gap:6px;align-items:center">
+            <button class="btn" id="hCsvDesde">Novos desde</button>
+            <input type="date" id="hDesdeData" aria-label="Novos desde a data">
+          </span>
+        </div>
+      </div>
+
+      <div class="filtros">
+        <div class="campo-f">
+          <label for="hDe">Esteve no portal entre</label>
+          <input type="date" id="hDe" aria-label="De">
+        </div>
+        <div class="campo-f">
+          <label for="hAte">e</label>
+          <input type="date" id="hAte" aria-label="Até">
+        </div>
+        <div class="campo-f">
+          <label for="hNovosDesde">Entrou a partir de</label>
+          <input type="date" id="hNovosDesde">
+        </div>
+        <div class="campo-f so-cursos">
+          <label for="hModalidade">Modalidade</label>
+          <select id="hModalidade"><option value="">Todas</option><option value="presencial">Presencial e híbrido</option><option value="online">Online</option></select>
+        </div>
+        <div class="campo-f so-cursos">
+          <label for="hCarga">Carga horária</label>
+          <select id="hCarga">
+            <option value="">Todas</option><option value="0-19">Até 19h</option><option value="20-39">20h a 39h</option>
+            <option value="40-79">40h a 79h</option><option value="80-99999">80h ou mais</option><option value="sem">Sem informação</option>
+          </select>
+        </div>
+        <div class="campo-f">
+          <label for="hMunicipio">Município</label>
+          <select id="hMunicipio"><option value="">Todos</option></select>
+        </div>
+        <div class="campo-f">
+          <label for="hArea">Área</label>
+          <select id="hArea"><option value="">Todas</option></select>
+        </div>
+        <div class="campo-f">
+          <label for="hFonte">Origem</label>
+          <select id="hFonte"><option value="">Todas</option></select>
+        </div>
+        <div class="campo-f so-vagas oculto">
+          <label for="hContrato">Contrato</label>
+          <select id="hContrato"><option value="">Todos</option></select>
+        </div>
+        <div class="campo-f">
+          <label for="hSituacao">Situação</label>
+          <select id="hSituacao"><option value="">Todas</option><option value="no_ar">No portal agora</option><option value="saiu">Já saiu</option></select>
+        </div>
+        <div class="campo-f">
+          <label for="hBusca">Buscar no nome</label>
+          <input type="search" id="hBusca" placeholder="ex.: manicure">
+        </div>
+      </div>
+      <label class="so-cursos" style="display:inline-flex;gap:6px;align-items:center;margin:4px 0 10px;font-size:13px">
+        <input type="checkbox" id="hComOnline" checked> Ao filtrar por município ou por bloco, incluir os cursos online (valem para todos)
+      </label>
+      <label class="so-vagas oculto" style="display:inline-flex;gap:6px;align-items:center;margin:4px 0 10px;font-size:13px">
+        <input type="checkbox" id="hSemExp"> Só vagas que aceitam sem experiência
+      </label>
+
+      <p class="contagem" id="hContagem"></p>
+      <div class="matriz-wrap"><table class="matriz" id="hTabela"></table></div>
+    </div>
+
+    <p class="rodape">
+      Um curso é a combinação de origem, título e modalidade; uma vaga, a origem e o identificador do anúncio. O mesmo curso ou vaga em várias cidades é uma linha só, com a lista de municípios.<br>
+      "Semanas" conta os retratos semanais em que o item apareceu. Arquivos: dados/historico-cursos.json e dados/historico-vagas.json (scripts/atualizar-historico.js).
+    </p>
+  </div>
+
+  <!-- ============ ABA: ACESSOS (js/acessos-painel.js; dados só via Apps Script, com a chave) ============ -->
+  <div class="wrap oculto" id="aba-acessos">
+    <div class="cartao fundo" style="margin-top:28px">
+      <h2>Acessos ao portal</h2>
+      <p class="sub">Quem entrou com o e-mail institucional, de qual município e quando. Dados da planilha, só com a chave do painel.</p>
+      <p class="status" id="acStatus">Abra esta aba para carregar.</p>
+      <div class="kpis" id="acKpis"></div>
+    </div>
+    <div id="acResultados" class="oculto">
+      <div class="vg-grade">
+        <div class="cartao fundo"><h2 class="h-cartao">Pessoas novas por semana</h2><p class="sub">Pelo primeiro acesso, nas últimas 16 semanas.</p><div id="acNovas"></div></div>
+        <div class="cartao fundo"><h3 id="acAtivasTitulo">Última vez que cada pessoa entrou</h3><p class="sub livre" id="acAtivasSub">Cada pessoa conta uma vez, na semana do último acesso.</p><div id="acAtivas"></div></div>
+      </div>
+      <div class="vg-grade">
+        <div class="cartao fundo"><h2 class="h-cartao">Pessoas por município</h2><p class="sub">Os 20 municípios com mais gente.</p><div id="acMunicipios"></div></div>
+        <div class="cartao fundo"><h2 class="h-cartao">Municípios do programa sem ninguém cadastrado</h2><p class="sub">Nenhuma pessoa com esse município na planilha.</p><div id="acSemNinguem"></div></div>
+      </div>
+      <div class="cartao fundo" style="margin-top:14px">
+        <div class="titulo-linha">
+          <div><h2 class="h-cartao">Pessoas</h2><p class="sub">Uso interno: contém e-mails. O download respeita os filtros.</p></div>
+          <button class="btn btn-principal" id="acCsv">Baixar lista (CSV)</button>
+        </div>
+        <div class="filtros">
+          <div class="campo-f"><label for="acFMunicipio">Município</label><select id="acFMunicipio"><option value="">Todos</option></select></div>
+          <div class="campo-f"><label for="acFSituacao">Situação</label><select id="acFSituacao"><option value="">Todas</option><option value="ativos">Entraram nos últimos 30 dias</option><option value="sumiu">Sem entrar há mais de 30 dias</option></select></div>
+          <div class="campo-f"><label for="acFBusca">Buscar e-mail</label><input type="search" id="acFBusca" placeholder="ex.: nome@fgv.br"></div>
+        </div>
+        <p class="contagem" id="acContagem"></p>
+        <div class="matriz-wrap"><table class="matriz" id="acTabela"></table></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- arquivos do próprio portal, usados pelas abas de catálogo -->
+<script src="dados/cursos-evg.js"></script>
+<script src="dados/cursos-bradesco.js"></script>
+<script src="dados/cursos-aprenda-mais.js"></script>
+<script src="dados/cursos-ifmg.js"></script>
+<script src="dados/cursos-mundi.js"></script>
+<script src="dados/cursos-kultivi.js"></script>
+<script src="dados/cursos-cate.js"></script>
+<script src="dados/filtro-publico.js"></script>
+<script src="js/config.js"></script>
+<script src="scripts/lib/regras.js"></script>
+<script src="dados/trampolim-decisoes.js"></script>
+<script src="js/areas.js"></script>
+<script src="js/conectores.js"></script>
+<script src="dados/municipios.js"></script>
+<script src="dados/blocos.js"></script>
+<script src="js/blocos-painel.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/historico-painel.js"></script>
+<script src="js/visao-geral.js"></script>
+<script src="js/acessos-painel.js"></script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ====================== AJUSTE AQUI ====================== */
+  var API = 'https://superacao-analytics.beatrizgribas.workers.dev';
+  /* ========================================================= */
+
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(n){ return (n||0).toLocaleString('pt-BR'); };
+  var esc = function(s){
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  };
+  var normal = function(s){
+    return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+  };
+  function carimbo(observacao){
+    var d = new Date();
+    return 'Pesquisa realizada em ' + d.toLocaleDateString('pt-BR') +
+           ' às ' + d.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) +
+           (observacao ? '  ·  ' + observacao : '');
+  }
+  function baixarCSV(nome, linhas, observacao){
+    linhas = ['"' + carimbo(observacao) + '"'].concat(linhas);
+    var blob = new Blob(['\ufeff' + linhas.join('\n')], {type:'text/csv;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = nome + '-' + new Date().toISOString().slice(0,10) + '.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  /* ================= ENTRADA E ABAS ================= */
+  function chave(){ return sessionStorage.getItem('sa_chave') || ''; }
+
+  $('entrar').addEventListener('click', entrar);
+  $('chave').addEventListener('keydown', function(e){ if(e.key === 'Enter') entrar(); });
+
+  function entrar(){
+    var v = $('chave').value.trim();
+    if(!v){ return erroPorta('Digite a chave de acesso.'); }
+    /* confere a chave uma vez no servidor (rota /saude, que não lê a tabela de eventos). Se o servidor não
+       responder, entra assim mesmo: os números de uso vêm do arquivo diário, e a aba Acessos confere a chave de novo. */
+    $('entrar').disabled = true;
+    fetch(API + '/saude?k=' + encodeURIComponent(v), { cache: 'no-store' })
+      .then(function(r){ return r.status; }, function(){ return 0; })
+      .then(function(st){
+        $('entrar').disabled = false;
+        if(st === 401){
+          return erroPorta('O servidor respondeu que esta chave não confere. Confira maiúsculas, minúsculas e espaços no começo ou no fim.');
+        }
+        sessionStorage.setItem('sa_chave', v);
+        abrirPainel();
+      });
+  }
+  function erroPorta(msg){
+    var el = $('porta-erro'); el.textContent = msg; el.classList.remove('oculto');
+  }
+  function abrirPainel(){
+    $('porta').classList.add('oculto');
+    $('painel').classList.remove('oculto');
+    carregar();
+    prepararVarredura();
+  }
+  $('sair').addEventListener('click', function(){
+    sessionStorage.removeItem('sa_chave'); location.reload();
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.abas button'), function(b){
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.abas button'), function(o){
+        o.setAttribute('aria-selected', o === b ? 'true' : 'false');
+      });
+      var alvo = b.dataset.aba;
+      ['visao','uso','catalogo','historico','acessos'].forEach(function(nome){
+        $('aba-' + nome).classList.toggle('oculto', nome !== alvo);
+      });
+      $('controlesUso').classList.toggle('oculto', alvo !== 'uso' && alvo !== 'visao');
+      if(alvo === 'visao' && window.VisaoGeral) window.VisaoGeral.abrir();
+      if(alvo === 'catalogo' && window.VisaoGeral) window.VisaoGeral.abrirVazios();
+      if(alvo === 'historico' && window.HistoricoCursos) window.HistoricoCursos.abrir();
+      if(alvo === 'acessos' && window.AcessosPainel) window.AcessosPainel.abrir();
+    });
+  });
+
+  /* ================= ABA 1 · USO DO PORTAL ================= */
+  var dias = 30;
+  var dados = null;
+
+  var ROTULOS = {
+    visitou:'Abriram o portal',
+    selecionou_municipio:'Escolheram a cidade',
+    selecionou_area:'Escolheram uma área',
+    viu_resultados:'Viram cursos e vagas',
+    busca_sem_resultado:'Não encontraram nada',
+    clique_curso:'Clicaram em um curso',
+    clique_vaga:'Clicaram em uma vaga',
+    viu_aviso_senac:'Viram o aviso de curso pago',
+    prosseguiu_curso_pago:'Seguiram para o curso pago',
+    clique_whatsapp:'Chamaram no WhatsApp',
+    clique_pin_vaga:'Clicaram nos pins de vagas',
+    clique_pin_escola:'Clicaram nos pins de cursos presenciais',
+    clique_pin_servico:'Clicaram nos pins de serviços (CRAS, PAT, Sebrae Aqui)',
+    clique_pin_computador:'Clicaram nos pins de computador e internet',
+    cadastro_curso:'Cursos cadastrados no portal',
+    cadastro_vaga:'Vagas cadastradas no portal',
+  };
+  /* o caminho até a oportunidade, em partes. "sempre": mostra a linha mesmo com zero. */
+  var PARTES = [
+    { titulo: 'A visita', nota: 'Quantas visitas (sessões diferentes) chegaram em cada etapa; a barra compara com todas as visitas.',
+      evs: ['visitou','selecionou_municipio','selecionou_area','viu_resultados','clique_curso','clique_vaga','viu_aviso_senac','prosseguiu_curso_pago','clique_whatsapp'] },
+    { titulo: 'O mapa', nota: 'Cliques nos pins, um por tipo (conta cada clique).', evs: ['clique_pin_vaga','clique_pin_escola','clique_pin_servico','clique_pin_computador'], sempre: true },
+    { titulo: 'Preparação para o mundo do trabalho', nota: 'Cliques nos 4 passos. Não entram em "Cursos mais procurados".', prep: true },
+    { titulo: 'Cadastros no próprio portal', nota: 'Feitos pela equipe no portal e confirmados na planilha.', evs: ['cadastro_curso','cadastro_vaga'], sempre: ['cadastro_curso','cadastro_vaga'] }
+  ];
+  var ETAPAS_FUNIL = ['selecionou_municipio', 'selecionou_area', 'viu_resultados'];
+  var FONTES = { trampolim:'Trampolim SP', sebrae:'Sebrae SP', evg:'Escola Virtual de Governo', bradesco:'Fund. Bradesco', senac:'Senac', senai:'Senai',
+                 ifmg:'+IFMG', mundi:'Mundi · IFSul', aprendamais:'Aprenda Mais · MEC', manual:'Planilha de cursos', spme:'Emprega Brasil', preparacao:'Preparação para o trabalho' };
+  var FONTES_VAGAS = { trampolim:'Trampolim SP', robo:'Robô de vagas', planilha:'Planilha de vagas', manual:'Planilha de vagas', spme:'Emprega Brasil (SINE)' };
+
+  Array.prototype.forEach.call(document.querySelectorAll('.periodo button'), function(b){
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.periodo button'), function(o){
+        o.removeAttribute('aria-pressed');
+      });
+      b.setAttribute('aria-pressed','true');
+      dias = parseInt(b.dataset.dias, 10);
+      carregar();
+    });
+  });
+  $('atualizar').addEventListener('click', function(){ carregar(true); });   // relê o arquivo
+  window.addEventListener('painel:bloco', function(){ if(dados) carregar(); });   // trocar o bloco refaz a consulta com as cidades dele
+
+  /* ---------- números de uso: dados/uso-diario.json ----------
+     Um robô (scripts/atualizar-uso-diario.js) grava todo dia, às 4h, os totais do dia anterior. O painel soma no
+     navegador os dias do período e o bloco escolhidos e monta o mesmo formato que o servidor devolvia no /dash.
+     Assim abrir o painel, trocar de período ou de bloco não consulta o banco (que tem limite diário de leituras).
+     Os números vão até ontem. */
+  var ARQ_USO = 'dados/uso-diario.json';
+  var usoDiario = null;
+  function lerUsoDiario(forcar){
+    if(usoDiario && !forcar) return Promise.resolve(usoDiario);
+    return fetch(ARQ_USO + '?v=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){
+        if(!r.ok){ throw new Error('não encontrei ' + ARQ_USO + ' (status ' + r.status + ')'); }
+        return r.json();
+      })
+      .then(function(j){ usoDiario = j; return j; });
+  }
+  var isoMais = function(iso, n){ return new Date(Date.parse(iso + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10); };
+  var dataBR = function(iso){ return iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4) : '–'; };
+  var hojeBR = function(){ return new Date(Date.now() - 3 * 3600 * 1000).toISOString().slice(0, 10); };
+
+  /* soma os últimos n dias do arquivo. Com um bloco escolhido, os rankings de cursos e vagas clicados saem só das
+     cidades do bloco (filtro_cidades); o resumo, as buscas por município e as lacunas continuam do portal todo. */
+  function somarPeriodo(arq, n, munBloco){
+    var todos = arq.dias || [], itens = arq.itens || [];
+    var ate = todos.length ? todos[todos.length - 1].dia : null;
+    var de = ate ? isoMais(ate, -(n - 1)) : null;
+    var lista = todos.filter(function(d){ return d.dia >= de; });
+    var noBloco = null;
+    if(munBloco && munBloco.length){ noBloco = {}; munBloco.forEach(function(m){ noBloco[m] = true; }); }
+    var res = {}, cid = {}, lac = {}, cli = { c: {}, v: {} };
+    lista.forEach(function(d){
+      (d.resumo || []).forEach(function(r){
+        var o = res[r[0]] || (res[r[0]] = { ev: r[0], total: 0, sessoes: 0 });
+        o.total += r[1]; o.sessoes += r[2];          // sessões: soma das de cada dia
+      });
+      (d.cidades || []).forEach(function(r){
+        if(r[1] === 'selecionou_municipio' && r[0]) cid[r[0]] = (cid[r[0]] || 0) + r[2];
+      });
+      (d.lacunas || []).forEach(function(r){
+        var k = r[0] + '\u0001' + r[1];
+        (lac[k] || (lac[k] = { cidade: r[0], area: r[1], vezes: 0 })).vezes += r[2];
+      });
+      (d.cliques || []).forEach(function(r){
+        if(noBloco && !noBloco[r[1]]) return;
+        var m = cli[r[0]];
+        if(m) m[r[2]] = (m[r[2]] || 0) + r[3];
+      });
+    });
+    var maior = function(campo){ return function(a, b){ return b[campo] - a[campo]; }; };
+    var ranking = function(m){
+      return Object.keys(m).map(function(p){
+        var it = itens[p] || ['', ''];
+        return { item: it[0] || null, fonte: it[1] || null, cliques: m[p] };
+      }).sort(maior('cliques')).slice(0, 200);
+    };
+    var valores = function(o){ return Object.keys(o).map(function(k){ return o[k]; }); };
+    return {
+      dias: n, de: lista.length ? lista[0].dia : de, ate: ate, origem: 'arquivo',
+      resumo: valores(res).sort(maior('total')),
+      cidades: Object.keys(cid).map(function(k){ return { cidade: k, buscas: cid[k] }; }).sort(maior('buscas')),
+      lacunas: valores(lac).sort(maior('vezes')).slice(0, 50),
+      cursos: ranking(cli.c),
+      vagas: ranking(cli.v),
+      filtro_cidades: !!noBloco
+    };
+  }
+
+  function carregar(forcar){
+    var alvo = $('aba-uso');
+    alvo.classList.add('carregando');
+    $('atualizado').textContent = 'Carregando dados';
+    if(window.VisaoGeral && !$('aba-visao').classList.contains('oculto')) window.VisaoGeral.abrir();   // desenha com os arquivos mesmo se o uso falhar
+
+    var munBloco = window.PainelBloco && PainelBloco.municipios();
+    lerUsoDiario(forcar === true)
+      .then(function(arq){
+        var j = somarPeriodo(arq, dias, munBloco);
+        dados = j;
+        window.dispatchEvent(new CustomEvent('painel:uso', { detail: { j: j, dias: dias } }));
+        try{ desenharUso(j); }
+        catch(err){ throw new Error('erro ao montar a tela: ' + (err && err.message)); }
+        alvo.classList.remove('carregando');
+        if(!j.ate){
+          $('atualizado').textContent = 'O arquivo de uso ainda não tem nenhum dia.';
+          return;
+        }
+        var atraso = j.ate < isoMais(hojeBR(), -2)
+          ? '  ·  atenção: o robô diário não atualiza desde ' + dataBR(j.ate) + ' (veja Actions → Uso diário do portal)' : '';
+        $('atualizado').textContent = 'Últimos ' + dias + ' dias · de ' + dataBR(j.de) + ' a ' + dataBR(j.ate) +
+          ' · atualizado todo dia às 4h com o dia anterior' + atraso;
+      })
+      .catch(function(e){
+        alvo.classList.remove('carregando');
+        $('atualizado').textContent = 'Não carregou: ' + (e && e.message ? e.message : 'erro desconhecido') +
+          '  ·  toque em Atualizar para tentar de novo.';
+      });
+  }
+
+  function linhaResumo(j, ev){
+    return (j.resumo || []).filter(function(x){ return x.ev === ev; })[0] || null;
+  }
+  function total(j, ev){
+    var r = linhaResumo(j, ev);
+    return r ? r.total : 0;
+  }
+  function sessoes(j, ev){
+    var r = linhaResumo(j, ev);
+    return r ? r.sessoes : 0;
+  }
+
+  function desenharUso(j){
+    $('k-sessoes').textContent = fmt(sessoes(j, 'visitou'));
+    $('k-cidades').textContent = fmt((j.cidades || []).length);
+    var cliquesPrep = (j.cursos || []).filter(function(c){ return c.fonte === 'preparacao'; })
+      .reduce(function(s, c){ return s + (c.cliques || 0); }, 0);
+    $('k-cliques').textContent = fmt(Math.max(0, total(j, 'clique_curso') - cliquesPrep) + total(j, 'clique_vaga'));
+    $('k-pins').textContent = fmt(['clique_pin_vaga', 'clique_pin_escola', 'clique_pin_servico', 'clique_pin_computador'].reduce(function(s, e){ return s + total(j, e); }, 0));
+
+    var munBlocoUso = window.PainelBloco && PainelBloco.municipios();
+    var cidadesUso = (j.cidades || []).filter(function(c){ return !munBlocoUso || munBlocoUso.indexOf(c.cidade) !== -1; });   // só as cidades do bloco escolhido
+    $('tb-cidades').innerHTML = cidadesUso.length
+      ? cidadesUso.map(function(c){
+          return '<tr><td>' + esc(c.cidade) + '</td><td class="direita num">' + fmt(c.buscas) + '</td></tr>';
+        }).join('')
+      : '<tr><td colspan="2" class="vazio">Nenhuma cidade pesquisada no período.</td></tr>';
+
+    var cursosSemPrep = (j.cursos || []).filter(function(c){ return c.fonte !== 'preparacao'; });
+    var PASSOS = ['Estratégia de inserção', 'Habilidades socioemocionais', 'Monte seu currículo', 'Treine a entrevista'];
+    var cliquesPasso = {};
+    (j.cursos || []).forEach(function(c){
+      if(c.fonte !== 'preparacao') return;
+      var nome = String(c.item || '').replace(/^Preparação · /, '');
+      cliquesPasso[nome] = (cliquesPasso[nome] || 0) + (c.cliques || 0);
+    });
+    var temVagas = Array.isArray(j.vagas);
+    $('tb-vagas').innerHTML = !temVagas
+      ? '<tr><td colspan="3" class="vazio">A lista de vagas clicadas ainda não chega do servidor de estatísticas (veja docs/PEDIDO-WORKER.md). Cliques em vagas no período: <b>' + fmt(total(j, 'clique_vaga')) + '</b>.</td></tr>'
+      : (j.vagas.length
+        ? j.vagas.map(function(c){
+            return '<tr><td>' + esc(c.item || 'Sem nome') + '</td><td style="color:var(--tinta2)">' + esc(FONTES_VAGAS[c.fonte] || c.fonte || '–') + '</td><td class="direita num">' + fmt(c.cliques) + '</td></tr>';
+          }).join('')
+        : '<tr><td colspan="3" class="vazio">Nenhum clique em vaga no período.</td></tr>');
+
+    /* áreas mais clicadas: a área vem do histórico (o nome do curso ou da vaga clicada é procurado lá) */
+    var areaPorNome = function(hist, campoNome){
+      var m = {};
+      ((hist && (hist.cursos || hist.vagas)) || []).forEach(function(x){ var k = normal(x[campoNome]); if(k && x.area && !m[k]) m[k] = x.area; });
+      return m;
+    };
+    var porAreaClique = function(lista, mapa){
+      var c = {};
+      (lista || []).forEach(function(x){ if(/^\[atalho\]/i.test(x.item || '')) return; var a = mapa[normal(x.item)] || 'Fora do histórico'; c[a] = (c[a] || 0) + (x.cliques || 0); });
+      return Object.keys(c).map(function(a){ return { rotulo: a, valor: c[a] }; }).sort(function(a, b){ return b.valor - a.valor; }).slice(0, 8);
+    };
+    var barrasArea = function(itens, vazio){
+      if(!itens.length) return '<p class="vazio">' + vazio + '</p>';
+      var max = Math.max.apply(null, itens.map(function(i){ return i.valor; })) || 1;
+      return '<div class="vg-barras">' + itens.map(function(i){
+        return '<div class="vg-barra"><span class="vg-rot" title="' + esc(i.rotulo) + '">' + esc(i.rotulo) + '</span><span class="vg-trilho"><span class="vg-preenche" style="width:' + Math.max(2, i.valor / max * 100) +
+          '%;background:' + (i.rotulo === 'Fora do histórico' ? '#B7C0CB' : '#0C63AA') + '"></span></span><span class="vg-val num">' + fmt(i.valor) + '</span></div>';
+      }).join('') + '</div>';
+    };
+    var pintarAreas = function(){
+      $('tb-cursos').innerHTML = cursosSemPrep.length
+        ? cursosSemPrep.map(function(c){
+            return '<tr><td>' + esc(c.item || 'Sem nome') + '</td><td style="color:var(--tinta2)">' +
+              esc(window.VisaoGeral && window.VisaoGeral.origemCurso ? window.VisaoGeral.origemCurso(c.item, c.fonte) : (FONTES[c.fonte] || c.fonte || '–')) + '</td><td class="direita num">' + fmt(c.cliques) + '</td></tr>';
+          }).join('')
+        : '<tr><td colspan="3" class="vazio">Nenhum clique em curso no período.</td></tr>';
+      var hc = window.VisaoGeral && window.VisaoGeral.historicos ? window.VisaoGeral.historicos() : {};
+      $('ar-cursos').innerHTML = barrasArea(porAreaClique(cursosSemPrep, areaPorNome(hc.cursos, 'curso')), 'Nenhum clique em curso no período.');
+      $('ar-vagas').innerHTML = temVagas ? barrasArea(porAreaClique(j.vagas, areaPorNome(hc.vagas, 'cargo')), 'Nenhum clique em vaga no período.')
+        : '<p class="vazio">Entra junto com a lista de vagas clicadas.</p>';
+    };
+    pintarAreas();
+    if(window.VisaoGeral) window.VisaoGeral.carregarArquivos().then(pintarAreas);   // o histórico (nome → área) pode chegar depois
+
+    /* O caminho até a oportunidade. A lista conta SESSÕES (visitas distintas), não eventos: a troca de área dispara várias vezes na
+       mesma sessão e inflava as etapas de baixo. O modo é decidido uma vez: se o servidor não mandar as sessões de TODAS as linhas,
+       cai para eventos (com aviso), nunca misturando as duas unidades. */
+    var resumo = j.resumo || [];
+    var usaSessoes = resumo.length > 0 && resumo.every(function(r){ return r.sessoes != null; });
+    var porEv = {};
+    resumo.forEach(function(r){ porEv[r.ev] = usaSessoes ? r.sessoes : r.total; });
+    var totEv = {};
+    resumo.forEach(function(r){ totEv[r.ev] = r.total; });
+    totEv.cadastro_curso = (totEv.cadastro_curso || 0) + (totEv.cadastro_manual || 0);   // os cadastros de antes da separação eram todos de cursos
+    var contagem = function(ev){ return porEv[ev] || 0; };
+    var base = contagem('visitou');
+    var jbox = $('lista-jornada');
+    var avisos = [];
+    if(resumo.length && !usaSessoes){
+      avisos.push('O servidor não informou as sessões: os números da primeira parte são eventos e podem contar a mesma visita mais de uma vez.');
+    }
+    if(resumo.length && !base){
+      avisos.push('Sem o número de visitas ao portal, não dá para comparar as etapas.');
+    }
+    var acimaDaBase = {};
+    if(base){
+      ETAPAS_FUNIL.forEach(function(ev){ if(contagem(ev) > base) acimaDaBase[ev] = true; });
+      if(Object.keys(acimaDaBase).length){
+        avisos.push('Alguma etapa tem mais ' + (usaSessoes ? 'sessões' : 'eventos') + ' que as visitas: o registro de eventos pode estar incompleto.');
+      }
+    }
+    var linhaJ = function(rot, t, pct, larg, alerta){
+      return '<div class="jornada-linha' + (alerta ? ' alerta' : '') + '"><div>' + esc(rot) + '</div>' +
+        '<div class="jornada-trilho"><div class="jornada-preenche" data-p="' + larg + '"></div></div>' +
+        '<div class="num">' + fmt(t) + '</div><div class="jornada-pct">' + (pct == null ? '' : pct + '%') + '</div></div>';
+    };
+    var html = avisos.length ? '<p class="sub livre" style="color:var(--ambar)">' + avisos.map(esc).join('<br>') + '</p>' : '';
+    PARTES.forEach(function(p){
+      var corpo = '';
+      if(p.prep){
+        var maxP = Math.max.apply(null, PASSOS.map(function(n){ return cliquesPasso[n] || 0; })) || 1;
+        corpo = PASSOS.map(function(n, i){ var v = cliquesPasso[n] || 0; return linhaJ((i + 1) + '. ' + n, v, null, Math.round(v / maxP * 100), false); }).join('');
+      }else{
+        var mostrar = p.evs.filter(function(ev){
+          var v = p.evs === PARTES[0].evs ? contagem(ev) : (totEv[ev] || 0);
+          return v > 0 || p.sempre === true || (Array.isArray(p.sempre) && p.sempre.indexOf(ev) >= 0);
+        });
+        var visita = p === PARTES[0];
+        var maxL = Math.max.apply(null, mostrar.map(function(ev){ return visita ? contagem(ev) : (totEv[ev] || 0); })) || 1;
+        corpo = mostrar.map(function(ev){
+          var v = visita ? contagem(ev) : (totEv[ev] || 0);
+          var pct = visita && base ? Math.round(v / base * 100) : null;
+          var larg = visita ? (pct == null ? 0 : Math.min(pct, 100)) : Math.round(v / maxL * 100);
+          return linhaJ(ROTULOS[ev] || ev, v, pct, larg, visita && acimaDaBase[ev]);
+        }).join('');
+      }
+      html += '<p class="sec-titulo">' + esc(p.titulo) + '</p><p class="sec-nota">' + esc(p.nota) + '</p>' + (corpo || '<p class="vazio">Ainda não há registros neste período.</p>');
+    });
+    if(!resumo.length) html = '<p class="vazio">Ainda não há eventos registrados neste período.</p>';
+    jbox.innerHTML = html;
+    requestAnimationFrame(function(){
+      Array.prototype.forEach.call(jbox.querySelectorAll('.jornada-preenche'), function(el){
+        el.style.width = el.dataset.p + '%';
+      });
+    });
+  }
+
+  $('copiar').addEventListener('click', function(){
+    if(!dados){ return; }
+    var j = dados;
+    var linhas = [
+      'SuperAção SP · portal de cursos e vagas · últimos ' + dias + ' dias (' +
+        new Date().toLocaleDateString('pt-BR') + ')',
+      '',
+      fmt(sessoes(j, 'visitou')) + ' sessões, ' + fmt((j.cidades || []).length) +
+        ' municípios pesquisados, ' + fmt(total(j, 'clique_curso') + total(j, 'clique_vaga')) +
+        ' cliques em cursos e vagas.',
+      ''
+    ];
+    if(window.VisaoGeral){ window.VisaoGeral.linhasResumo().forEach(function(l){ linhas.push(l); }); linhas.push(''); }
+    var botao = this;
+    navigator.clipboard.writeText(linhas.join('\n')).then(function(){
+      botao.textContent = 'Resumo copiado';
+      setTimeout(function(){ botao.textContent = 'Copiar resumo para o relatório'; }, 2200);
+    }).catch(function(){
+      botao.textContent = 'Não foi possível copiar';
+      setTimeout(function(){ botao.textContent = 'Copiar resumo para o relatório'; }, 2200);
+    });
+  });
+
+  /* ================= ABA 2 · VARREDURA DO CATÁLOGO ================= */
+  var COLS = [];
+  var cidades = [];
+  var resultado = {};
+  var indice = 0;
+  var rodando = false;
+
+  function prepararVarredura(){
+    if(typeof AREAS === 'undefined' || typeof buscarCursosTrampolim !== 'function'){
+      $('semScripts').classList.remove('oculto');
+      $('controlesVarredura').classList.add('oculto');
+      return;
+    }
+    COLS = AREAS.map(function(a){ return { id:a.id, nome:a.nome }; })
+                .concat([{ id:'outros', nome:'Outros' }]);
+  }
+
+  function log(msg){
+    var el = $('log');
+    el.classList.remove('oculto');
+    el.textContent += msg + '\n';
+    el.scrollTop = el.scrollHeight;
+  }
+
+  function presencial(mod){
+    var m = normal(mod);
+    if(!m) return false;
+    if($('opPuro').checked){
+      return m.indexOf('presencial') !== -1 && m.indexOf('semipresencial') === -1;
+    }
+    return m.indexOf('presencial') !== -1 || m.indexOf('hibrid') !== -1;
+  }
+
+  function zerado(){
+    var o = {};
+    COLS.forEach(function(c){ o[c.id] = 0; });
+    return o;
+  }
+
+  function lerCidadesDoPortal(){
+    return new Promise(function(resolve){
+      var ifr = document.createElement('iframe');
+      ifr.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none';
+      ifr.src = 'index.html';
+      document.body.appendChild(ifr);
+      var tentativas = 0;
+      var t = setInterval(function(){
+        tentativas++;
+        var lista = null;
+        try{
+          var sel = ifr.contentDocument && ifr.contentDocument.getElementById('cidadesSelect');
+          if(sel && sel.options.length > 1){
+            lista = [];
+            for(var i=0;i<sel.options.length;i++){
+              var o = sel.options[i];
+              if(o.value && o.text && o.text.trim()) lista.push(o.text.trim());
+            }
+          }
+        }catch(e){}
+        if(lista && lista.length){ clearInterval(t); ifr.remove(); resolve(lista); }
+        else if(tentativas > 40){ clearInterval(t); ifr.remove(); resolve(null); }
+      }, 500);
+    });
+  }
+
+  async function varrerCidade(cidade){
+    var areas = zerado();
+    var soma = 0;
+    var falhou = false;
+
+    try{
+      var cursos = await buscarCursosTrampolim(cidade);
+      cursos.forEach(function(c){
+        if(typeof cursoAtingeCargaMinima === 'function' && !cursoAtingeCargaMinima(c.carga)) return;
+        if(typeof trampolimPermitido === 'function' && !trampolimPermitido(c)) return;   // mesmo filtro de perfil do portal
+        if(!presencial(c.modalidade)) return;
+        var id = areaDoCurso.apply(null, [c.nome].concat(c._rotulos || []));
+        if(!(id in areas)) id = 'outros';
+        areas[id]++; soma++;
+      });
+    }catch(e){
+      falhou = true;
+      log('falha no Trampolim para ' + cidade + ': ' + (e && e.message));
+    }
+
+    if($('opPlanilha').checked && typeof PLANILHA_ATIVA !== 'undefined' && PLANILHA_ATIVA){
+      try{
+        var manuais = await buscarCursosPlanilha();
+        var alvo = normal(cidade);
+        var vizinhas = ($('opVizinhas').checked &&
+          typeof CIDADES_VIZINHAS !== 'undefined' && CIDADES_VIZINHAS[cidade]) || [];
+        manuais.forEach(function(c){
+          var mun = normal(c._municipio);
+          if(!mun || mun.indexOf('online') === 0 || mun.indexOf('todos') === 0) return;
+          var daCidade = (mun === alvo) || vizinhas.some(function(v){ return normal(v) === mun; });
+          if(!daCidade) return;
+          if(!presencial(c.modalidade)) return;
+          var id = c._area ? classificar(c._area) : classificar(c.nome);
+          if(!(id in areas)) id = 'outros';
+          areas[id]++; soma++;
+        });
+      }catch(e){
+        log('falha na planilha: ' + (e && e.message));
+      }
+    }
+
+    return { areas: areas, total: soma, erro: falhou };
+  }
+
+  async function rodar(){
+    rodando = true;
+    $('btIniciar').disabled = true;
+    $('btPausar').disabled = false;
+    $('resultadosVarredura').classList.remove('oculto');
+
+    while(rodando && indice < cidades.length){
+      var cidade = cidades[indice];
+      $('statusVarredura').textContent = 'Consultando ' + cidade + '  ·  ' +
+        (indice+1) + ' de ' + cidades.length;
+      try{
+        resultado[cidade] = await varrerCidade(cidade);
+      }catch(e){
+        resultado[cidade] = { areas: zerado(), total: 0, erro: true };
+        log('erro geral em ' + cidade + ': ' + (e && e.message));
+      }
+      indice++;
+      $('progresso').style.width = Math.round((indice/cidades.length)*100) + '%';
+      if(indice % 5 === 0 || indice === cidades.length) desenharMatriz();
+      await new Promise(function(r){ setTimeout(r, 250); });
+    }
+
+    rodando = false;
+    $('btIniciar').disabled = false;
+    $('btPausar').disabled = true;
+    desenharMatriz();
+    $('statusVarredura').textContent = (indice >= cidades.length)
+      ? 'Varredura concluída: ' + cidades.length + ' municípios.'
+      : 'Pausado em ' + indice + ' de ' + cidades.length + '. Clique em Iniciar para continuar.';
+  }
+
+  function desenharMatriz(){
+    var nomes = Object.keys(resultado);
+    var vazios = 0, desertos = 0, cursos = 0, validos = 0, erros = [];
+
+    nomes.forEach(function(c){
+      var r = resultado[c];
+      if(r.erro){ erros.push(c); return; }
+      validos++; cursos += r.total;
+      if(r.total === 0) desertos++;
+      COLS.forEach(function(col){ if(r.areas[col.id] === 0) vazios++; });
+    });
+
+    $('kMun').textContent = fmt(validos);
+    $('kVazios').textContent = fmt(vazios);
+    $('kDesertos').textContent = fmt(desertos);
+    $('kCursos').textContent = fmt(cursos);
+
+    var html = '<thead><tr><th>Município</th>';
+    COLS.forEach(function(c){
+      html += '<th title="' + esc(c.nome) + '">' + esc(c.nome.split(/[ ,\/]/)[0]) + '</th>';
+    });
+    html += '<th>Total</th></tr></thead><tbody>';
+
+    nomes.sort().forEach(function(c){
+      var r = resultado[c];
+      html += '<tr><td>' + esc(c) + '</td>';
+      COLS.forEach(function(col){
+        if(r.erro){ html += '<td class="erro">?</td>'; return; }
+        var n = r.areas[col.id];
+        html += '<td class="' + (n ? 'tem' : 'zero') + '">' + n + '</td>';
+      });
+      html += '<td class="num">' + (r.erro ? '?' : r.total) + '</td></tr>';
+    });
+    $('tabelaMatriz').innerHTML = html + '</tbody>';
+
+    var av = $('avisoErros');
+    if(erros.length){
+      av.classList.remove('oculto');
+      av.innerHTML = '<strong>' + erros.length + ' município(s) não puderam ser consultados</strong> e aparecem com interrogação na tabela. ' +
+        'Eles ficam fora da contagem de vazios, porque falha de conexão não é ausência de oferta. ' +
+        'Vale rodar de novo mais tarde só para esses: ' + esc(erros.slice(0,12).join(', ')) +
+        (erros.length > 12 ? ' e outros.' : '.');
+    } else { av.classList.add('oculto'); }
+  }
+
+  $('btCsvMatriz').addEventListener('click', function(){
+    var l = ['Municipio;' + COLS.map(function(c){ return c.nome; }).join(';') +
+             ';Total;Areas sem presencial;Status'];
+    Object.keys(resultado).sort().forEach(function(c){
+      var r = resultado[c];
+      var sem = COLS.filter(function(col){ return r.areas[col.id] === 0; }).length;
+      l.push('"' + c + '";' +
+        COLS.map(function(col){ return r.erro ? '' : r.areas[col.id]; }).join(';') +
+        ';' + (r.erro ? '' : r.total) + ';' + (r.erro ? '' : sem) +
+        ';' + (r.erro ? 'nao consultado' : 'ok'));
+    });
+    baixarCSV('superacao-matriz-presencial', l);
+  });
+
+  $('btCsvVazios').addEventListener('click', function(){
+    var l = ['Municipio;Area sem oferta presencial'];
+    Object.keys(resultado).sort().forEach(function(c){
+      var r = resultado[c];
+      if(r.erro) return;
+      COLS.forEach(function(col){
+        if(r.areas[col.id] === 0) l.push('"' + c + '";"' + col.nome + '"');
+      });
+    });
+    baixarCSV('superacao-vazios-presencial', l);
+  });
+
+  $('btIniciar').addEventListener('click', async function(){
+    if(!cidades.length){
+      $('statusVarredura').textContent = 'Lendo a lista de municípios do portal...';
+      var lista = await lerCidadesDoPortal();
+      if(!lista){
+        $('cxManual').classList.remove('oculto');
+        $('statusVarredura').textContent = 'Não consegui ler a lista automaticamente. Use a caixa abaixo.';
+        return;
+      }
+      cidades = lista;
+      $('statusVarredura').textContent = cidades.length + ' municípios encontrados. Iniciando...';
+    }
+    rodar();
+  });
+
+  $('btPausar').addEventListener('click', function(){
+    rodando = false;
+    $('statusVarredura').textContent = 'Pausando após o município atual...';
+  });
+
+  $('btLimpar').addEventListener('click', function(){
+    rodando = false; indice = 0; resultado = {}; cidades = [];
+    $('progresso').style.width = '0';
+    $('resultadosVarredura').classList.add('oculto');
+    $('log').textContent = ''; $('log').classList.add('oculto');
+    $('statusVarredura').textContent = 'Aguardando início.';
+    $('btIniciar').disabled = false;
+  });
+
+  $('btManual').addEventListener('click', function(){
+    cidades = $('manual').value.split('\n')
+      .map(function(s){ return s.trim(); }).filter(Boolean);
+    if(!cidades.length){ $('statusVarredura').textContent = 'Cole ao menos um município.'; return; }
+    $('cxManual').classList.add('oculto');
+    indice = 0; resultado = {};
+    rodar();
+  });
+
+  /* ---------- início ---------- */
+  if(chave()){ abrirPainel(); }
+
+})();
+</script>
+</body>
+</html>
