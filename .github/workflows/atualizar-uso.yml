@@ -1,19 +1,14 @@
 name: Uso semanal do portal
 
-# Todo domingo, 07h em Brasília (10h UTC), ou na hora pelo botão "Run workflow".
-# Guarda os números AGREGADOS de uso da semana (sessões, buscas, cliques, buscas por município e área, cursos mais
-# clicados; sem e-mail nem IP) em dados/uso-semanal.json, para a linha do tempo da aba "Visão geral" do painel.
-# Precisa do Secret PAINEL_CHAVE (a chave do painel). Sem ele, o workflow só avisa.
-# A primeira execução reconstrói as últimas 52 semanas. Para refazer: Run workflow com "reconstruir" marcado.
+# Todo domingo, 07h17 em Brasília (10h17 UTC), ou na hora pelo botão "Run workflow".
+# Soma os dias de dados/uso-diario.json (robô "Uso diário do portal", que roda às 4h23 e já terá gravado o sábado)
+# em semanas de domingo a sábado e regrava dados/uso-semanal.json, para a linha do tempo da aba "Visão geral" do
+# painel e o resumo semanal. Não consulta o servidor de estatísticas.
+# O Secret PAINEL_CHAVE serve só para ler da planilha o número de logins por semana; sem ele as semanas saem sem logins.
 on:
   schedule:
     - cron: "17 10 * * 0"
   workflow_dispatch:
-    inputs:
-      reconstruir:
-        description: "Reconstruir as últimas 52 semanas"
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -39,7 +34,7 @@ jobs:
       - name: Guardar o uso da semana
         env:
           PAINEL_CHAVE: ${{ secrets.PAINEL_CHAVE }}
-        run: node scripts/atualizar-uso.js ${{ inputs.reconstruir && '--reconstruir' || '' }}
+        run: node scripts/atualizar-uso.js
 
       - name: Publicar na main
         run: |
