@@ -18,11 +18,11 @@ Entre as vagas, o portal mostra as **25 melhores vagas por município**, enquant
 
 ### 2.1. Bloco Piloto (8 municípios)
 
-**Cursos presenciais.** São **51 ofertas** (41 cursos diferentes, porque alguns são oferecidos em mais de um município): Campinas 26, Paulínia 10, Embu das Artes 5, Itaquaquecetuba 5, São Vicente 2, Barueri 1, Cabreúva 1 e São Roque 1. As contagens por instituição são de **ofertas** (cada curso em cada município) e somam 51, e não os 41 cursos diferentes. Somadas as 10 vagas de Jovem Aprendiz, que aparecem na área de cursos, o bloco tem **61 ofertas presenciais**, e é esse o total da lista por área.
-- **Por instituição (soma 51, sem as vagas de Jovem Aprendiz):** SENAI 16, Senac 14, Fundo Social 12, CIEE 4, NUBE 3, ESPRO 1 e Prefeitura de Hortolândia 1.
-- **Por área (soma 61):** Jovem Aprendiz 18 (8 programas e 10 vagas de aprendiz), Tecnologia da Informação 7, Produção Alimentícia 7, Gestão e Negócios 6, Moda e Costura 5, Mecânica e Serviços Gerais 5, Outros 4, Artesanato e Design 3, Beleza e Estética 2, Saúde e Cuidados 2, Construção Civil 1 e Logística 1. Cinco áreas não têm nenhuma oferta (Desenvolvimento Educacional e Social, Empreendedorismo, Limpeza e Conservação, Segurança e Portaria, Atendimento e Vendas).
+**Cursos presenciais.** São **51 ofertas** (41 cursos diferentes, porque alguns são oferecidos em mais de um município): Campinas 26, Paulínia 10, Embu das Artes 5, Itaquaquecetuba 5, São Vicente 2, Barueri 1, Cabreúva 1 e São Roque 1. As contagens por instituição são de **ofertas** (cada curso em cada município) e somam 51, e não os 41 cursos diferentes. Com Jovem Aprendiz, o bloco tem **61 oportunidades presenciais**, e é esse o total da lista por área.
+- **Por instituição (soma 51, sem Jovem Aprendiz):** SENAI 16, Senac 14, Fundo Social 12, CIEE 4, NUBE 3, ESPRO 1 e Prefeitura de Hortolândia 1.
+- **Por área (soma 61):** Jovem Aprendiz 18, Tecnologia da Informação 7, Produção Alimentícia 7, Gestão e Negócios 6, Moda e Costura 5, Mecânica e Serviços Gerais 5, Outros 4, Artesanato e Design 3, Beleza e Estética 2, Saúde e Cuidados 2, Construção Civil 1 e Logística 1. Cinco áreas não têm nenhuma oferta (Desenvolvimento Educacional e Social, Empreendedorismo, Limpeza e Conservação, Segurança e Portaria, Atendimento e Vendas).
 
-**Jovem Aprendiz (área de cursos).** A área soma **18 ofertas**: 8 programas e **10 vagas de aprendiz** (3 em Embu das Artes, 3 em Paulínia, 3 em São Roque e 1 em Cabreúva).
+**Jovem Aprendiz (área de cursos).** A área soma **18 oportunidades**, com 3 em Embu das Artes, 3 em Paulínia, 3 em São Roque e 1 em Cabreúva entre as de empresas.
 
 **Vagas presenciais: 209** (163 das 25 melhores por município + 46 do Trampolim).
 
@@ -40,11 +40,11 @@ Entre as vagas, o portal mostra as **25 melhores vagas por município**, enquant
 
 ### 2.2. Bloco 2 (12 municípios)
 
-**Cursos presenciais.** São **109 ofertas** (81 cursos diferentes): Guarulhos 27, Osasco 26, São Bernardo do Campo 18, Mauá e Santo André 8 cada, Taboão da Serra 7, Cotia 5, Santana de Parnaíba 4, Cajamar e Diadema 2 cada, Carapicuíba e Caieiras 1 cada. As contagens por instituição são de **ofertas** e somam 109, e não os 81 cursos diferentes. Somadas as 24 vagas de Jovem Aprendiz, que aparecem na área de cursos, o bloco tem **133 ofertas presenciais**, e é esse o total da lista por área.
-- **Por instituição (soma 109, sem as vagas de Jovem Aprendiz):** Senac 40, SENAI 28, Fundo Social 20, CIEE 5, Praça da Cidadania 5, Projov 3, ESPRO 3, Fundação Bradesco 2, NUBE 1, Prefeitura de Osasco 1 e Projeto Uirapuru 1.
-- **Por área (soma 133):** Jovem Aprendiz 37 (13 programas e 24 vagas de aprendiz), Tecnologia da Informação 19, Produção Alimentícia 17, Beleza e Estética 15, Outros 10, Gestão e Negócios 9, Artesanato e Design 9, Moda e Costura 5, Saúde e Cuidados 4, Construção Civil 4, Mecânica e Serviços Gerais 3 e Logística 1. Cinco áreas não têm nenhuma oferta (as mesmas do Piloto).
+**Cursos presenciais.** São **109 ofertas** (81 cursos diferentes): Guarulhos 27, Osasco 26, São Bernardo do Campo 18, Mauá e Santo André 8 cada, Taboão da Serra 7, Cotia 5, Santana de Parnaíba 4, Cajamar e Diadema 2 cada, Carapicuíba e Caieiras 1 cada. As contagens por instituição são de **ofertas** e somam 109, e não os 81 cursos diferentes. Com Jovem Aprendiz, o bloco tem **133 oportunidades presenciais**, e é esse o total da lista por área.
+- **Por instituição (soma 109, sem Jovem Aprendiz):** Senac 40, SENAI 28, Fundo Social 20, CIEE 5, Praça da Cidadania 5, Projov 3, ESPRO 3, Fundação Bradesco 2, NUBE 1, Prefeitura de Osasco 1 e Projeto Uirapuru 1.
+- **Por área (soma 133):** Jovem Aprendiz 37, Tecnologia da Informação 19, Produção Alimentícia 17, Beleza e Estética 15, Outros 10, Gestão e Negócios 9, Artesanato e Design 9, Moda e Costura 5, Saúde e Cuidados 4, Construção Civil 4, Mecânica e Serviços Gerais 3 e Logística 1. Cinco áreas não têm nenhuma oferta (as mesmas do Piloto).
 
-**Jovem Aprendiz (área de cursos).** A área soma **37 ofertas**: 13 programas e **24 vagas de aprendiz** (principalmente 6 em Carapicuíba, 5 em São Bernardo do Campo e 3 em Mauá).
+**Jovem Aprendiz (área de cursos).** A área soma **37 oportunidades**, com destaque para Carapicuíba, São Bernardo do Campo e Mauá.
 
 **Vagas presenciais: 310** (254 das 25 melhores por município + 56 do Trampolim).
 
@@ -66,11 +66,11 @@ Entre as vagas, o portal mostra as **25 melhores vagas por município**, enquant
 
 ### 2.3. Bloco 3 (27 municípios)
 
-**Cursos presenciais.** São **67 ofertas** (41 cursos diferentes), concentradas em Limeira (13), Americana (12), Jaguariúna e Jundiaí (8 cada), Mairinque (7) e Santa Bárbara d'Oeste (5). Os outros 10 municípios com oferta têm 1 ou 2 (Indaiatuba, Itu, Sumaré e Valinhos 2 cada; Itatiba, Itupeva, Louveira, Monte Mor, Várzea Paulista e Vinhedo 1 cada), o que fecha as 67 ofertas. **11 municípios não têm curso presencial**: Araras, Cordeirópolis, Elias Fausto, Holambra, Iracemápolis, Jarinu, Mogi Mirim, Nova Odessa, Pedreira, Santa Gertrudes e Santo Antônio de Posse. As contagens por instituição são de **ofertas** e somam 67, e não os 41 cursos diferentes. Somadas as 20 vagas de Jovem Aprendiz, que aparecem na área de cursos, o bloco tem **87 ofertas presenciais**, e é esse o total da lista por área.
-- **Por instituição (soma 67, sem as vagas de Jovem Aprendiz):** SENAI 30, Senac 16, NUBE 12, CIEE 7 e ESPRO 2.
-- **Por área (soma 87):** Jovem Aprendiz 41 (21 programas e 20 vagas de aprendiz), Tecnologia da Informação 9, Mecânica e Serviços Gerais 8, Outros 7, Moda e Costura 7, Gestão e Negócios 5, Artesanato e Design 4, Construção Civil 3, e Empreendedorismo, Beleza e Estética e Desenvolvimento Educacional e Social com 1 cada. Seis áreas não têm nenhuma oferta (Saúde e Cuidados, Produção Alimentícia, Logística, Limpeza e Conservação, Segurança e Portaria, Atendimento e Vendas).
+**Cursos presenciais.** São **67 ofertas** (41 cursos diferentes), concentradas em Limeira (13), Americana (12), Jaguariúna e Jundiaí (8 cada), Mairinque (7) e Santa Bárbara d'Oeste (5). Os outros 10 municípios com oferta têm 1 ou 2 (Indaiatuba, Itu, Sumaré e Valinhos 2 cada; Itatiba, Itupeva, Louveira, Monte Mor, Várzea Paulista e Vinhedo 1 cada), o que fecha as 67 ofertas. **11 municípios não têm curso presencial**: Araras, Cordeirópolis, Elias Fausto, Holambra, Iracemápolis, Jarinu, Mogi Mirim, Nova Odessa, Pedreira, Santa Gertrudes e Santo Antônio de Posse. As contagens por instituição são de **ofertas** e somam 67, e não os 41 cursos diferentes. Com Jovem Aprendiz, o bloco tem **87 oportunidades presenciais**, e é esse o total da lista por área.
+- **Por instituição (soma 67, sem Jovem Aprendiz):** SENAI 30, Senac 16, NUBE 12, CIEE 7 e ESPRO 2.
+- **Por área (soma 87):** Jovem Aprendiz 41, Tecnologia da Informação 9, Mecânica e Serviços Gerais 8, Outros 7, Moda e Costura 7, Gestão e Negócios 5, Artesanato e Design 4, Construção Civil 3, e Empreendedorismo, Beleza e Estética e Desenvolvimento Educacional e Social com 1 cada. Seis áreas não têm nenhuma oferta (Saúde e Cuidados, Produção Alimentícia, Logística, Limpeza e Conservação, Segurança e Portaria, Atendimento e Vendas).
 
-**Jovem Aprendiz (área de cursos).** A área soma **41 ofertas**: 21 programas e **20 vagas de aprendiz** (principalmente 5 em Itu, 4 em Valinhos e 3 em Itupeva).
+**Jovem Aprendiz (área de cursos).** A área soma **41 oportunidades**, com destaque para Itu, Valinhos e Itupeva.
 
 **Vagas presenciais: 338** (288 das 25 melhores por município + 50 do Trampolim).
 
@@ -236,8 +236,8 @@ Uma vaga do Trampolim pode aparecer para cidades vizinhas, inclusive de blocos d
 | Vagas presenciais, 25 melhores por município (sem Jovem Aprendiz) | 163 | 254 | 288 |
 | Vagas presenciais do Trampolim (todas, ativas) | 46 | 56 | 50 |
 | **Vagas presenciais, total** | **209** | **310** | **338** |
-| Vagas de Jovem Aprendiz (na área de cursos) | 10 | 24 | 20 |
-| **Ofertas presenciais, total** (programas e vagas de Jovem Aprendiz) | **61** | **133** | **87** |
+| Jovem Aprendiz (na área de cursos) | 18 | 37 | 41 |
+| **Oportunidades presenciais, total** (cursos e Jovem Aprendiz) | **61** | **133** | **87** |
 | Cursos presenciais do Trampolim que já passaram | 35 | 33 | 23 |
 | Vagas do Trampolim que já passaram | 94 | 208 | 130 |
 | Consultas aos municípios, desde 04/08 | 1.378 | 2.489 | 1.619 |
@@ -293,7 +293,7 @@ Uma vaga do Trampolim pode aparecer para cidades vizinhas, inclusive de blocos d
    - "Vagas do Trampolim estáveis nas duas últimas semanas": os dois retratos são de 29 e 30/11, e antes houve queda (136 em 25/11 para 107).
    - Listas de Jovem Aprendiz por município: completada no Piloto e marcada como "principalmente" no Bloco 2 e no Bloco 3.
    - Tabelas de vagas por município: incluída a linha com o total distinto do Trampolim por bloco.
-   - Jovem Aprendiz: as vagas de aprendiz passaram a entrar na área "Jovem Aprendiz" da lista por área de cada bloco (Piloto 8+10=18, Bloco 2 13+24=37, Bloco 3 21+20=41), de modo que a lista por área soma 61, 133 e 87 ofertas. A lista por instituição continua somando 51, 109 e 67, porque as vagas de aprendiz são de empresas e não de instituições de curso. As vagas presenciais (209, 310 e 338) seguem sem Jovem Aprendiz.
+   - Jovem Aprendiz: tratado como uma coisa só em cada bloco (Piloto 18, Bloco 2 37, Bloco 3 41), dentro da área de cursos. A lista por área soma 61, 133 e 87; a lista por instituição soma 51, 109 e 67, sem Jovem Aprendiz. Os números de Jovem Aprendiz são provisórios até a conferência com o limite de 25 por município, que já está valendo desde a coleta de 01/12. As vagas presenciais (209, 310 e 338) seguem sem Jovem Aprendiz.
    - Cursos online: 221 (e não 220). O portal conta cada título por fonte e modalidade, e um curso do SENAI com o mesmo título em duas modalidades conta duas vezes; por isso o SENAI passou de 25 para 26. Soma por provedor: Aprenda Mais 86, SENAI 26, Mundi/IFSul 23, Sebrae SP 17, +IFMG 14, Trampolim 10, Cate 9 e outros 36 = 221.
    Além disso: a versão anterior dizia que "o Bloco 2 tem o maior total de vagas (310), seguido do Bloco 3 (338)". Pelos números, o maior total é o do **Bloco 3 (338)**, depois o Bloco 2 (310) e o Piloto (209). Os números não foram alterados; só a frase. A frase "os totais crescem com o número de municípios" foi trocada por médias por município (26, 26 e 13), calculadas com os mesmos números.
 2. **Ordem da tabela de consultas do Bloco 3:** na instrução, Iracemápolis (28) aparecia no fim da lista. Foi colocada na posição que seu valor tem na ordem decrescente. Os valores não mudaram.
