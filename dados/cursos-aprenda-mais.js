@@ -1,6 +1,6 @@
 /* =====================================================================
    APRENDA MAIS · MEC · cursos livres, gratuitos e 100% online
-   Coletado de aprendamais.mec.gov.br · atualizado em 2026-11-24 (421 cursos, turma 2026B).
+   Coletado de aprendamais.mec.gov.br · atualizado em 2026-12-06 (426 cursos, turma 2026B).
    Gerado por scripts/atualizar-catalogos.js: não edite à mão, a próxima coleta sobrescreve.
    O catálogo guarda TODOS os cursos; o que aparece no site está em dados/filtro-publico.js.
    Todos sao EaD, gratuitos e com certificacao do MEC. A carga horaria real de cada curso
@@ -427,5 +427,10 @@ const APRENDA_MAIS = [
  {titulo:"Planejamento, Organização e Execução de Eventos",carga:"30h",area:"Turismo e Hotelaria",link:"https://aprendamais.mec.gov.br/course/view.php?id=3432"},
  {titulo:"Recepção e Reserva na Hotelaria",carga:"20h",area:"Turismo e Hotelaria",link:"https://aprendamais.mec.gov.br/course/view.php?id=3473"},
  {titulo:"Roteiros Turísticos",carga:"20h",area:"Turismo e Hotelaria",link:"https://aprendamais.mec.gov.br/course/view.php?id=3486"},
- {titulo:"Segurança e Operacionalidade de Evento",carga:"40h",area:"Turismo e Hotelaria",link:"https://aprendamais.mec.gov.br/course/view.php?id=3497"}
+ {titulo:"Segurança e Operacionalidade de Evento",carga:"40h",area:"Turismo e Hotelaria",link:"https://aprendamais.mec.gov.br/course/view.php?id=3497"},
+ {titulo:"Boas Práticas e Segurança Alimentar (IFCE)",carga:"20h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3757"},
+ {titulo:"Boas Práticas e Segurança Alimentar (IFG)",carga:"20h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3758"},
+ {titulo:"Boas Práticas e Segurança Alimentar (IFPA)",carga:"20h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3759"},
+ {titulo:"Boas Práticas e Segurança Alimentar (IFRS)",carga:"20h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3756"},
+ {titulo:"Boas Práticas e Segurança Alimentar (IFSP)",carga:"20h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3760"}
 ];

@@ -1,17 +1,19 @@
 {
- "atualizado": "2026-11-30",
+ "atualizado": "2026-12-06",
  "fontes": [
   {
    "chave": "aprendaMais",
    "nome": "Aprenda Mais (MEC)",
    "antes": 421,
    "status": "ok",
-   "lidos": 421,
+   "lidos": 426,
    "janelaDias": 7,
-   "novosLidos": 2,
+   "novosLidos": 5,
    "novosAprovados": 0,
-   "novosReprovados": 2,
-   "motivosReprovados": {},
+   "novosReprovados": 5,
+   "motivosReprovados": {
+    "sem regra de manter (fora do perfil por padrão)": 5
+   },
    "sairam": 0,
    "visiveis": 80
   },
@@ -20,12 +22,14 @@
    "nome": "+IFMG",
    "antes": 151,
    "status": "ok",
-   "lidos": 151,
+   "lidos": 152,
    "janelaDias": 7,
    "novosLidos": 0,
    "novosAprovados": 0,
    "novosReprovados": 0,
-   "motivosReprovados": {},
+   "motivosReprovados": {
+    "sem regra de manter (fora do perfil por padrão)": 1
+   },
    "sairam": 0,
    "visiveis": 14
   },
@@ -62,13 +66,17 @@
    "nome": "Escola Virtual de Governo (EVG)",
    "antes": 1030,
    "status": "ok",
-   "lidos": 1030,
+   "lidos": 1032,
    "janelaDias": 7,
-   "novosLidos": 17,
-   "novosAprovados": 1,
-   "novosReprovados": 16,
-   "motivosReprovados": {},
-   "sairam": 0,
+   "novosLidos": 3,
+   "novosAprovados": 0,
+   "novosReprovados": 3,
+   "motivosReprovados": {
+    "contexto institucional / serviço público": 1,
+    "voltado a professor / escola / EaD": 1,
+    "sem regra de manter (fora do perfil por padrão)": 1
+   },
+   "sairam": 1,
    "visiveis": 16
   },
   {
@@ -88,18 +96,14 @@
   {
    "chave": "cate",
    "nome": "Cate (Prefeitura de SP)",
-   "antes": 0,
+   "antes": 21,
    "status": "ok",
    "lidos": 21,
    "janelaDias": 7,
    "novosLidos": 21,
    "novosAprovados": 9,
    "novosReprovados": 12,
-   "motivosReprovados": {
-    "sem regra de manter (fora do perfil por padrão)": 9,
-    "gestão / jurídico / logística especializados": 2,
-    "TI técnica (programação, redes, dados, IA)": 1
-   },
+   "motivosReprovados": {},
    "sairam": 0,
    "visiveis": 9
   }

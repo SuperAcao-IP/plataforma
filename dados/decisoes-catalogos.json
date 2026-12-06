@@ -4646,6 +4646,66 @@
    "ativo": true,
    "c": "20h",
    "ar": "Tecnologia da Informação"
+  },
+  "boas praticas e seguranca alimentar (ifce)": {
+   "t": "Boas Práticas e Segurança Alimentar (IFCE)",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-12-06",
+   "pa": "estudantes e profissionais da área",
+   "rq": "compreensão de leitura em língua portuguesa e possuir equipamento com recursos de áudio e vídeo",
+   "ativo": true,
+   "c": "20h",
+   "ar": "Outros"
+  },
+  "boas praticas e seguranca alimentar (ifg)": {
+   "t": "Boas Práticas e Segurança Alimentar (IFG)",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-12-06",
+   "pa": "estudantes e profissionais da área",
+   "rq": "compreensão de leitura em língua portuguesa e possuir equipamento com recursos de áudio e vídeo",
+   "ativo": true,
+   "c": "20h",
+   "ar": "Outros"
+  },
+  "boas praticas e seguranca alimentar (ifpa)": {
+   "t": "Boas Práticas e Segurança Alimentar (IFPA)",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-12-06",
+   "pa": "estudantes e profissionais da área",
+   "rq": "compreensão de leitura em língua portuguesa e possuir equipamento com recursos de áudio e vídeo",
+   "ativo": true,
+   "c": "20h",
+   "ar": "Outros"
+  },
+  "boas praticas e seguranca alimentar (ifrs)": {
+   "t": "Boas Práticas e Segurança Alimentar (IFRS)",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-12-06",
+   "pa": "estudantes e profissionais da área",
+   "rq": "compreensão de leitura em língua portuguesa e possuir equipamento com recursos de áudio e vídeo",
+   "ativo": true,
+   "c": "20h",
+   "ar": "Outros"
+  },
+  "boas praticas e seguranca alimentar (ifsp)": {
+   "t": "Boas Práticas e Segurança Alimentar (IFSP)",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-12-06",
+   "pa": "estudantes e profissionais da área",
+   "rq": "compreensão de leitura em língua portuguesa e possuir equipamento com recursos de áudio e vídeo",
+   "ativo": true,
+   "c": "20h",
+   "ar": "Outros"
   }
  },
  "evg": {
@@ -7629,7 +7689,7 @@
    "o": "auto",
    "m": "sem regra de manter (fora do perfil por padrão)",
    "desde": "2026-10-21",
-   "ativo": true,
+   "ativo": false,
    "c": "4h",
    "ar": "Outros"
   },
@@ -15252,6 +15312,36 @@
    "ativo": true,
    "c": "30h",
    "ar": "Outros"
+  },
+  "atencao as mulheres e grupos vulnerabilizados no sistema prisional": {
+   "t": "Atenção às Mulheres e Grupos Vulnerabilizados no Sistema Prisional",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "contexto institucional / serviço público",
+   "desde": "2026-12-06",
+   "ativo": true,
+   "c": "20h",
+   "ar": "Outros"
+  },
+  "cognicao, emocao e o processo de ensino-aprendizagem na escola": {
+   "t": "Cognição, emoção e o processo de ensino-aprendizagem na escola",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "voltado a professor / escola / EaD",
+   "desde": "2026-12-06",
+   "ativo": true,
+   "c": "30h",
+   "ar": "Outros"
+  },
+  "utilizando o sic-tg - basico e intermediario": {
+   "t": "Utilizando o SIC-TG - Básico e Intermediário",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-12-06",
+   "ativo": true,
+   "c": "28h",
+   "ar": "Outros"
   }
  },
  "bradesco": {
@@ -17133,7 +17223,7 @@
    "o": "auto",
    "m": "sem regra de manter (fora do perfil por padrão)",
    "desde": "2026-10-21",
-   "ativo": false,
+   "ativo": true,
    "c": "90h",
    "ar": "Outros"
   },
