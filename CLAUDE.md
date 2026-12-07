@@ -32,7 +32,7 @@ O README descreve o site e os robôs. Este arquivo guarda o que não está lá: 
 6. **Instituições, agrupar:** Senac*, Senai*, FUSSP / Fundo Social (inclui Carreta), Praça da Cidadania, Trampolim SP, Fundação Bradesco; o resto vira "outras". Em vagas, plataformas de emprego = Gupy, InfoJobs, Catho, vagas.com (as três últimas juntas como "outras plataformas" quando fizer sentido).
 7. **Vagas:** o portal mostra no máximo as 25 melhores por município (não explicar isso no relatório; é só a causa de vários municípios empatarem em 25). A mesma vaga pode valer em mais de um município do bloco: o total único é menor que a soma por município.
 8. **Remotas e híbridas:** campo `modalidade` de `dados/vagas-robo.json`. Remotas valem para todos os municípios; híbridas contam no município da vaga (para um bloco, só as híbridas dos municípios dele).
-9. **"Áreas sem oferta" comparam com as 17 áreas do portal** (`cobertura.json`), e não só com as que aparecem no histórico (Limpeza, Segurança e Atendimento só existem para vagas). Dizer se é no acumulado ou hoje.
+9. **"Áreas sem oferta" (cursos presenciais) comparam com as áreas de CURSO**, que são as 13 de  em `js/areas.js` (mais "Outros"). Limpeza e Conservação, Segurança e Portaria e Atendimento e Vendas só existem para vagas: **nunca** entram nessa frase. Dizer se é no acumulado ou hoje.
 10. **Antes de citar um número**, recalcular com os dados do repositório; nunca reaproveitar de memória ou de relatório anterior.
 
 ## 4. Estilo dos relatórios por bloco
