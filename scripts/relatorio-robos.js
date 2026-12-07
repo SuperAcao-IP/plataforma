@@ -97,7 +97,7 @@ function montar(robos){
     return { nome: r.nome, ok: true, estado: "rodou", det: quandoBR(r.quando) };
   });
   if(!falhouTudo) execs.push({ nome: "Vagas · LinkedIn e Indeed (computador da equipe)", ok: doComputador > 0, estado: doComputador > 0 ? "rodou" : "sem resultado",
-    det: doComputador > 0 ? `${fmt(doComputador)} vagas no portal` : "nenhuma vaga dessas fontes no portal; a tarefa roda segunda às 9h30" });
+    det: doComputador > 0 ? `${fmt(doComputador)} vagas no portal` : "nenhuma vaga dessas fontes no portal; a tarefa roda segunda às 7h30" });
   const nAtencao = execs.filter(e => !e.ok).length;
   const htmlExecs = falhouTudo
     ? `<h2>1. Os robôs rodaram?</h2><p class="lac"><b>Não consegui consultar o GitHub agora</b> (${esc(robos[0].erro)}). Peça de novo o relatório daqui a alguns minutos.</p>`
