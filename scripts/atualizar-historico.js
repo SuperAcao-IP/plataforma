@@ -202,7 +202,7 @@ function carregarPortal(){
       unidades: (typeof UNIDADES !== "undefined" ? UNIDADES : []),
       buscarCursosSebrae, buscarCursosPlanilha, buscarCursosTrampolim, cursoAtingeCargaMinima, trampolimPermitido, decisaoTrampolim,
       buscarVagasTrampolim, buscarVagasPlanilha, statusFechado,
-      areaDoCurso, classificar, todasAreas, normTxt,
+      areaDoCurso, classificar, areaDaVaga, classificarVaga, todasAreas, normTxt,
       SEBRAE_ATIVO, PLANILHA_ATIVA, PLANILHA_VAGAS_ATIVA, TRAMPOLIM_ATIVO, TRAMPOLIM_VAGAS_ATIVO, VAGAS_ROBO_ATIVO
     };`, ctx, { filename: "portal" });
   return { p: ctx.__p, avisos };
@@ -265,7 +265,7 @@ async function retratoVagas(p, nomeArea, falhas){
       try{
         for(const v of await p.buscarVagasTrampolim(cidade))
           add("Trampolim SP", { id: v._id, municipio: cidade, cargo: v.cargo, empresa: v.empresa, cidade: v.cidade, tipo: v.tipo, experiencia: v.experiencia,
-                                escolaridade: v.escolaridade, modalidade: v.modalidade, area: nomeArea(p.areaDoCurso(v.cargo, ...(v._rotulos || []))), link: v.link });
+                                escolaridade: v.escolaridade, modalidade: v.modalidade, area: nomeArea(p.areaDaVaga(v.cargo, ...(v._rotulos || []))), link: v.link });
       }catch(e){ falhas.push(`Trampolim vagas (${cidade}): ${e.message}`); }
       await espera(250);
     }
@@ -273,7 +273,7 @@ async function retratoVagas(p, nomeArea, falhas){
   if(p.PLANILHA_VAGAS_ATIVA){
     try{
       (await p.buscarVagasPlanilha()).forEach(v => add("Cadastro do programa", { municipio: v._municipio || "Online", cargo: v.cargo, empresa: v.empresa, cidade: v.cidade,
-        tipo: v.tipo, modalidade: v.modalidade, area: nomeArea(v._area ? p.classificar(v._area) : p.classificar(v.cargo)), link: v.link }));
+        tipo: v.tipo, modalidade: v.modalidade, area: nomeArea(v._area ? p.classificarVaga(v._area) : p.classificarVaga(v.cargo)), link: v.link }));
     }catch(e){ falhas.push("Planilha (vagas): " + e.message); }
   }
   if(p.VAGAS_ROBO_ATIVO){
@@ -282,7 +282,7 @@ async function retratoVagas(p, nomeArea, falhas){
       const arq = path.join(RAIZ, "dados", "vagas-robo.json");
       const ativas = fs.existsSync(arq) ? (JSON.parse(fs.readFileSync(arq, "utf8")).vagas || []) : [];
       ativas.forEach(v => add("Robô · " + (v.fonte || "?"), { id: v.id, municipio: v.municipio, cargo: v.cargo, empresa: v.empresa, cidade: v.cidade, tipo: v.tipo,
-        experiencia: v.experiencia, escolaridade: v.escolaridade, modalidade: v.modalidade, area: nomeArea(p.areaDoCurso(v.cargo)), link: v.link }));
+        experiencia: v.experiencia, escolaridade: v.escolaridade, modalidade: v.modalidade, area: nomeArea(p.areaDaVaga(v.cargo)), link: v.link }));
     }catch(e){ falhas.push("Robô de vagas: " + e.message); }
   }
   return { linhas, fontes };
