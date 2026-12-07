@@ -159,7 +159,7 @@ function montar(){
 ${linhas.join("\n")}
 <tr><td style="padding:24px 28px 28px">
   <a href="${SITE}/painel.html" style="display:inline-block;background:#0C63AA;color:#ffffff;text-decoration:none;font:600 16px Arial,sans-serif;padding:12px 22px;border-radius:8px">Abrir o painel de acompanhamento</a>
-  <p style="margin:14px 0 0;font:13.5px Arial,sans-serif;color:#88868B">Resumo automático feito todo domingo pelos robôs do portal, só com números agregados (sem dados pessoais).</p>
+  <p style="margin:14px 0 0;font:13.5px Arial,sans-serif;color:#88868B">Resumo automático feito toda segunda pelos robôs do portal, só com números agregados (sem dados pessoais).</p>
 </td></tr>
 </table></td></tr></table></body></html>
 `;
