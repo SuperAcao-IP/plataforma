@@ -30,6 +30,21 @@ try {
     Write-Log "Atualizando o repositorio..."
     # se o pull falhar (sem rede, mudancas locais), segue com os dados que ja estao aqui e avisa no log
     # (o git escreve progresso em stderr; o PowerShell 5.1 trata isso como erro, por isso "Continue" so nesta linha)
+# Antes de mexer no repositorio: ele tem de estar na main e sem rebase/merge pela metade. Em 07/12/2026 o clone ficou travado num rebase,
+# numa branch de relatorio: a coleta do Senac nao foi publicada, o robo do LinkedIn parou no git pull e o relatorio saiu sem as vagas.
+$gitDir = (git rev-parse --git-dir 2>$null)
+if ((Test-Path (Join-Path $gitDir "rebase-merge")) -or (Test-Path (Join-Path $gitDir "rebase-apply")) -or (Test-Path (Join-Path $gitDir "MERGE_HEAD"))) {
+    Write-Log "O repositorio esta no meio de um rebase/merge. Nada foi feito. Resolva (git rebase --abort) e rode de novo."
+    exit 1
+}
+$ramo = (git rev-parse --abbrev-ref HEAD 2>$null)
+if ($ramo -ne "main") {
+    Write-Log "O repositorio estava na branch '$ramo'; voltando para a main."
+    $ea = $ErrorActionPreference; $ErrorActionPreference = "Continue"
+    git checkout main 2>&1 | ForEach-Object { Write-Log "$_" }
+    $ErrorActionPreference = $ea
+    if ($LASTEXITCODE -ne 0) { Write-Log "Nao consegui voltar para a main (ha mudancas locais?). Nada foi feito."; exit 1 }
+}
     try { $ErrorActionPreference = "Continue"; git pull --rebase --autostash origin main 2>&1 | ForEach-Object { Write-Log "$_" }; $ErrorActionPreference = "Stop" } catch { Write-Log "Aviso: nao consegui atualizar o repositorio ($($_.Exception.Message)). Uso os dados que ja estao aqui." }
     if ($LASTEXITCODE -ne 0) { Write-Log "Aviso: o git pull terminou com erro ($LASTEXITCODE). Uso os dados que ja estao aqui." }
 
