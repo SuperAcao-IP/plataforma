@@ -1,18 +1,17 @@
 name: Resumo semanal (e-mail)
 
-# O e-mail sai À NOITE de domingo (a partir das 20h em Brasília), com tudo da semana: coletas, histórico e Senac já publicados.
-# Roda (1) quando o robô "Histórico de cursos" termina, mas só publica se já passou das 20h; (2) no agendamento das 20h, que cobre o
-# caso de o histórico ter terminado mais cedo; ou (3) pelo botão "Run workflow" (esse sempre monta). O vigia semanal confere se rodou.
+# O e-mail sai na SEGUNDA de manhã (a partir das 9h em Brasília), com tudo da semana: coletas, histórico e Senac já publicados no domingo.
+# Roda (1) no agendamento de segunda 9h, só se o histórico da semana já saiu (retrato de ontem ou anteontem); ou (2) pelo botão
+# "Run workflow" (esse sempre monta). Os disparos automáticos NÃO montam de novo se o feed já tem um resumo das últimas 20 horas:
+# o Power Automate manda um e-mail por item novo, e um segundo resumo (ainda que o GitHub atrase o agendamento e vire o dia) seria um e-mail repetido.
+# O vigia semanal confere se rodou.
 # Monta o resumo da semana (só números agregados, sem dados pessoais) e publica:
 #   dados/resumo-semanal.html  o resumo pronto
 #   dados/resumo-semanal.xml   feed RSS que o Power Automate da conta coordcampo lê para mandar o e-mail
 # Como ligar o e-mail: docs/EMAIL-SEMANAL.md
 on:
-  workflow_run:
-    workflows: ["Histórico de cursos"]
-    types: [completed]
   schedule:
-    - cron: "0 23 * * 0"        # domingo 20h em Brasília (23h UTC): horário do e-mail; não depende só do robô do histórico terminar
+    - cron: "0 12 * * 1"        # segunda 9h em Brasília (12h UTC): horário do e-mail; o GitHub pode atrasar
   workflow_dispatch:
 
 permissions:
@@ -55,22 +54,26 @@ jobs:
           done
           git pull --rebase origin main
 
-      # O e-mail só sai à noite (20h em Brasília em diante) e só com o histórico da semana já feito:
-      #  - disparado pelo fim do histórico antes das 20h: não publica; o agendamento das 20h monta;
-      #  - agendamento das 20h: só publica se o retrato do histórico é de hoje ou de ontem (o GitHub pode atrasar e passar da meia-noite);
-      #  - botão "Run workflow" / vigia: sempre monta.
-      - name: Conferir se já é a hora e se o histórico da semana saiu
+      # O e-mail sai na segunda de manhã, com o histórico da semana já feito e sem repetir:
+      #  - botão "Run workflow" / vigia: sempre monta;
+      #  - agendamento: só publica se o retrato do histórico é de ontem ou anteontem (o GitHub pode atrasar);
+      #  - agendamento: não publica se o feed já tem um resumo das últimas 20 horas (evita o segundo e-mail).
+      - name: Conferir se o histórico da semana saiu e se o resumo já não foi publicado
         id: pronto
         run: |
-          HORA=$(TZ=America/Sao_Paulo date +%H)
+          [ "${{ github.event_name }}" = "workflow_dispatch" ] && exit 0
           HOJE=$(TZ=America/Sao_Paulo date +%F)
           ONTEM=$(TZ=America/Sao_Paulo date -d yesterday +%F)
+          ANTEONTEM=$(TZ=America/Sao_Paulo date -d '2 days ago' +%F)
           ULT=$(node -p "JSON.parse(require('fs').readFileSync('dados/historico-vagas.json','utf8')).atualizado")
-          if [ "${{ github.event_name }}" = "workflow_run" ] && [ "$((10#$HORA))" -lt 20 ]; then
-            echo "O histórico terminou antes das 20h ($HORA h): o e-mail sai à noite, quem monta é o agendamento das 20h."
+          PUB=$(grep -m1 -o '<pubDate>[^<]*' dados/resumo-semanal.xml | sed 's/<pubDate>//')
+          IDADE=999999
+          [ -n "$PUB" ] && IDADE=$(( ($(date -u +%s) - $(date -u -d "$PUB" +%s)) / 3600 ))
+          if [ "$ULT" != "$HOJE" ] && [ "$ULT" != "$ONTEM" ] && [ "$ULT" != "$ANTEONTEM" ]; then
+            echo "O histórico desta semana ainda não saiu (último retrato: $ULT). Não monto resumo com dados velhos."
             echo "pronto=false" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event_name }}" = "schedule" ] && [ "$ULT" != "$HOJE" ] && [ "$ULT" != "$ONTEM" ]; then
-            echo "O histórico desta semana ainda não saiu (último retrato: $ULT). Não monto resumo com dados velhos; o histórico dispara o resumo quando terminar."
+          elif [ "$IDADE" -lt 20 ]; then
+            echo "O feed já tem um resumo publicado há $IDADE h. Não monto outro, para não mandar e-mail repetido."
             echo "pronto=false" >> "$GITHUB_OUTPUT"
           fi
 

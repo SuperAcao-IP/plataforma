@@ -6,7 +6,7 @@ name: Vigia semanal
 # foi coletado); quando o histórico termina, o resumo semanal roda e o e-mail sai. Se algo faltou, abre uma issue.
 #
 # Quando ele roda:
-#   - segunda e quarta, 09h07 em Brasília (agendamento do GitHub, que pode atrasar);
+#   - segunda 13h07 e quarta 09h07 em Brasília (agendamento do GitHub, que pode atrasar);
 #   - sempre que o arquivo .github/disparar-vigia.txt muda num push: o push roda na hora, sem depender do agendamento.
 #     (A tarefa do Senac, que rodava na segunda, fazia esse push; desde 30/11 ela roda no domingo de manhã e não aciona mais o vigia,
 #     senão ele daria os robôs da semana por "faltando" e os dispararia cedo demais.);
@@ -16,7 +16,7 @@ on:
     paths:
       - ".github/disparar-vigia.txt"
   schedule:
-    - cron: "7 12 * * 1"       # segunda, 09h07 em Brasília
+    - cron: "7 16 * * 1"       # segunda, 13h07 em Brasília (depois do resumo das 9h)
     - cron: "7 12 * * 3"       # quarta, 09h07 (segunda chance)
     - cron: "29 11 25 11 *"    # ÚNICO: 25/11/2026 08h29, só confere o resultado da recuperação; depois, apague
   workflow_dispatch:

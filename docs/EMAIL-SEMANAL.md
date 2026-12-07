@@ -1,6 +1,6 @@
 # E-mail semanal do portal (enviado pela conta coordcampo)
 
-Todo domingo, depois que os robôs terminam (~10h30), o GitHub publica o **resumo da semana**:
+Toda segunda às 9h (os robôs rodam no domingo), o GitHub publica o **resumo da semana**:
 - página: <https://superacao-ip.github.io/plataforma/dados/resumo-semanal.html>
 - feed RSS: <https://superacao-ip.github.io/plataforma/dados/resumo-semanal.xml>
 
@@ -23,7 +23,7 @@ agregados (uso, cursos, vagas, municípios sem curso presencial), sem e-mails ne
    - **Corpo**: clique no ícone **</>** (modo código) e escolha em "Conteúdo dinâmico" **Resumo do feed**
      (`Feed summary`). O resumo já vem formatado (títulos, tabelas e o botão para o painel).
    - Em "Mostrar opções avançadas": **Importância** = Normal.
-5. **Salvar**. Pronto: o e-mail sai todo domingo, uma vez, quando o resumo novo é publicado.
+5. **Salvar**. Pronto: o e-mail sai toda segunda, uma vez, quando o resumo novo é publicado.
 
 ## Testar agora
 No fluxo, clique em **Testar** → **Manualmente**. Depois, no GitHub, rode o workflow
@@ -42,7 +42,7 @@ O e-mail depende de uma cadeia: **robô do histórico → resumo semanal → fee
 Em 23/11 a cadeia não rodou: o GitHub não disparou os agendamentos novos, e o resumo só roda depois do histórico.
 
 **E-mail à noite, com tudo da semana (desde 30/11/2026).** Domingo, em ordem: Senac coletado no computador da equipe (8h) → catálogos, uso, mapa e
-vagas no GitHub → histórico → resumo, que só publica o item do feed (e portanto só dispara o e-mail) **a partir das 20h**. O Senac é coletado no
+vagas no GitHub → histórico → resumo, que só publica o item do feed (e portanto só dispara o e-mail) **na segunda às 9h** (Brasília; o GitHub pode atrasar o agendamento). O Senac é coletado no
 computador da equipe porque o site bloqueia o GitHub; a tarefa "SuperAcao - coleta do Senac" roda domingo às 8h e o computador precisa estar ligado
 (se estiver desligado, ela roda quando ligar). O status de cada robô (rodou? deu certo?) vai no e-mail separado de segunda, não neste resumo.
 
@@ -50,7 +50,8 @@ computador da equipe porque o site bloqueia o GitHub; a tarefa "SuperAcao - cole
 (mostrou 0 vagas novas porque começou 40 minutos antes de o robô de vagas publicar). Agora:
 - o **histórico** espera o robô de vagas terminar (até 40 min) e atualiza o repositório antes de tirar o retrato;
 - o **resumo** espera todos os robôs semanais (catálogos, vagas, mapa, uso, histórico) terminarem (até 60 min) antes de montar;
-- o agendamento do resumo (20h) **não monta nada** se o histórico da semana ainda não saiu: o resumo só sai quando o histórico termina, e nunca antes das 20h.
+- o resumo roda só no agendamento de **segunda 9h** (não depende mais do fim do histórico) e **não monta nada** se o histórico da semana ainda não saiu (retrato mais velho que anteontem).
+- **um só e-mail:** o agendamento também não monta se o feed já tem um resumo das últimas 20 horas. Antes (06/12) o resumo saiu duas vezes: às 20h e, com o agendamento atrasado, à 1h da manhã com outra data no identificador, e o Power Automate mandou dois e-mails. O botão "Run workflow" continua montando sempre.
 
 O que existe agora:
 - **O resumo tem agendamento próprio** (domingo 11h11), além de rodar quando o histórico termina. Se o mesmo dia roda duas vezes,
