@@ -1,7 +1,10 @@
 {
  "senac": {
   "unidades": 18,
-  "ofertas": 93
+  "ofertas": 108,
+  "coletadoEm": "2026-12-07",
+  "lidos": 273,
+  "aceitos": 73
  },
  "senai": {
   "unidades": 39,
@@ -10,5 +13,5 @@
   "lidos": 793,
   "aceitos": 123
  },
- "atualizado": "2026-12-06"
+ "atualizado": "2026-12-07"
 }
