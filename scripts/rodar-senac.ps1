@@ -18,6 +18,21 @@ function Write-Log([string]$msg) {
     Add-Content -Path $log -Value $linha -Encoding utf8
 }
 
+# Antes de mexer no repositorio: ele tem de estar na main e sem rebase/merge pela metade. Em 07/12/2026 o clone ficou travado num rebase,
+# numa branch de relatorio: a coleta do Senac nao foi publicada, o robo do LinkedIn parou no git pull e o relatorio saiu sem as vagas.
+$gitDir = (git rev-parse --git-dir 2>$null)
+if ((Test-Path (Join-Path $gitDir "rebase-merge")) -or (Test-Path (Join-Path $gitDir "rebase-apply")) -or (Test-Path (Join-Path $gitDir "MERGE_HEAD"))) {
+    Write-Log "O repositorio esta no meio de um rebase/merge. Nada foi feito. Resolva (git rebase --abort) e rode de novo."
+    exit 1
+}
+$ramo = (git rev-parse --abbrev-ref HEAD 2>$null)
+if ($ramo -ne "main") {
+    Write-Log "O repositorio estava na branch '$ramo'; voltando para a main."
+    $ea = $ErrorActionPreference; $ErrorActionPreference = "Continue"
+    git checkout main 2>&1 | ForEach-Object { Write-Log "$_" }
+    $ErrorActionPreference = $ea
+    if ($LASTEXITCODE -ne 0) { Write-Log "Nao consegui voltar para a main (ha mudancas locais?). Nada foi feito."; exit 1 }
+}
 Write-Log "Atualizando o repositório..."
 git pull --rebase origin main 2>&1 | ForEach-Object { Write-Log "$_" }
 
