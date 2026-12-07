@@ -1,4 +1,4 @@
-# Relatorio semanal dos robos por e-mail (roda no computador da equipe; a Tarefa do Windows chama este arquivo toda segunda as 9h30).
+# Relatorio semanal dos robos por e-mail (roda no computador da equipe; a Tarefa do Windows chama este arquivo toda segunda as 8h30).
 #   1. atualiza o repositorio (git pull);
 #   2. monta o relatorio com scripts/relatorio-robos.js (entregas por fonte, cursos e vagas, e as lacunas);
 #   3. manda pelo Outlook deste computador (a conta ja entrada no Outlook e a remetente).
