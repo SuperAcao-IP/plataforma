@@ -1,5 +1,5 @@
 /* Mundi · cursos online gratuitos (MOOC) do IFSul.
-   Coletado de mundi.ifsul.edu.br · atualizado em 2026-11-24 (23 cursos visíveis de 152 coletados).
+   Coletado de mundi.ifsul.edu.br · atualizado em 2026-12-14 (23 cursos visíveis de 153 coletados).
    Só título, carga e link públicos; o conteúdo fica na plataforma de origem.
    Gerado por scripts/atualizar-catalogos.js: não edite à mão, a próxima coleta sobrescreve.
    Este arquivo guarda SÓ os cursos que aparecem no site (para a página ficar leve). A lista

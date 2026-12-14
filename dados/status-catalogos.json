@@ -1,41 +1,23 @@
 {
- "atualizado": "2026-12-06",
+ "atualizado": "2026-12-14",
  "fontes": [
   {
    "chave": "aprendaMais",
    "nome": "Aprenda Mais (MEC)",
-   "antes": 421,
+   "antes": 426,
    "status": "ok",
    "lidos": 426,
    "janelaDias": 7,
-   "novosLidos": 5,
+   "novosLidos": 0,
    "novosAprovados": 0,
-   "novosReprovados": 5,
-   "motivosReprovados": {
-    "sem regra de manter (fora do perfil por padrão)": 5
-   },
+   "novosReprovados": 0,
+   "motivosReprovados": {},
    "sairam": 0,
    "visiveis": 80
   },
   {
    "chave": "ifmg",
    "nome": "+IFMG",
-   "antes": 151,
-   "status": "ok",
-   "lidos": 152,
-   "janelaDias": 7,
-   "novosLidos": 0,
-   "novosAprovados": 0,
-   "novosReprovados": 0,
-   "motivosReprovados": {
-    "sem regra de manter (fora do perfil por padrão)": 1
-   },
-   "sairam": 0,
-   "visiveis": 14
-  },
-  {
-   "chave": "mundi",
-   "nome": "Mundi (IFSul)",
    "antes": 152,
    "status": "ok",
    "lidos": 152,
@@ -44,6 +26,22 @@
    "novosAprovados": 0,
    "novosReprovados": 0,
    "motivosReprovados": {},
+   "sairam": 0,
+   "visiveis": 14
+  },
+  {
+   "chave": "mundi",
+   "nome": "Mundi (IFSul)",
+   "antes": 152,
+   "status": "ok",
+   "lidos": 153,
+   "janelaDias": 7,
+   "novosLidos": 1,
+   "novosAprovados": 0,
+   "novosReprovados": 1,
+   "motivosReprovados": {
+    "sem regra de manter (fora do perfil por padrão)": 1
+   },
    "sairam": 0,
    "visiveis": 23
   },
@@ -64,19 +62,17 @@
   {
    "chave": "evg",
    "nome": "Escola Virtual de Governo (EVG)",
-   "antes": 1030,
+   "antes": 1032,
    "status": "ok",
-   "lidos": 1032,
+   "lidos": 1034,
    "janelaDias": 7,
-   "novosLidos": 3,
+   "novosLidos": 2,
    "novosAprovados": 0,
-   "novosReprovados": 3,
+   "novosReprovados": 2,
    "motivosReprovados": {
-    "contexto institucional / serviço público": 1,
-    "voltado a professor / escola / EaD": 1,
-    "sem regra de manter (fora do perfil por padrão)": 1
+    "sem regra de manter (fora do perfil por padrão)": 2
    },
-   "sairam": 1,
+   "sairam": 0,
    "visiveis": 16
   },
   {
@@ -86,9 +82,9 @@
    "status": "ok",
    "lidos": 5,
    "janelaDias": 7,
-   "novosLidos": 5,
-   "novosAprovados": 1,
-   "novosReprovados": 4,
+   "novosLidos": 0,
+   "novosAprovados": 0,
+   "novosReprovados": 0,
    "motivosReprovados": {},
    "sairam": 0,
    "visiveis": 1
@@ -100,9 +96,9 @@
    "status": "ok",
    "lidos": 21,
    "janelaDias": 7,
-   "novosLidos": 21,
-   "novosAprovados": 9,
-   "novosReprovados": 12,
+   "novosLidos": 0,
+   "novosAprovados": 0,
+   "novosReprovados": 0,
    "motivosReprovados": {},
    "sairam": 0,
    "visiveis": 9

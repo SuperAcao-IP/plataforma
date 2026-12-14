@@ -15342,6 +15342,26 @@
    "ativo": true,
    "c": "28h",
    "ar": "Outros"
+  },
+  "pibc – etapa 0 instalacao da celula bim": {
+   "t": "PIBc – Etapa 0 Instalação da Célula BIM",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-12-14",
+   "ativo": true,
+   "c": "4h",
+   "ar": "Outros"
+  },
+  "pibc - etapa 1 diagnostico da pratica atual": {
+   "t": "PIBc - Etapa 1 Diagnóstico da Prática Atual",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-12-14",
+   "ativo": true,
+   "c": "2h",
+   "ar": "Outros"
   }
  },
  "bradesco": {
@@ -19067,6 +19087,16 @@
    "desde": "2026-10-21",
    "ativo": true,
    "c": "40h",
+   "ar": "Outros"
+  },
+  "formacao sobre a rede certifica": {
+   "t": "Formação sobre a Rede Certifica",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-12-14",
+   "ativo": true,
+   "c": "60h",
    "ar": "Outros"
   }
  },

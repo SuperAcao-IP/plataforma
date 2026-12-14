@@ -1,6 +1,6 @@
 /* =====================================================================
    APRENDA MAIS · MEC · cursos livres, gratuitos e 100% online
-   Coletado de aprendamais.mec.gov.br · atualizado em 2026-12-06 (426 cursos, turma 2026B).
+   Coletado de aprendamais.mec.gov.br · atualizado em 2026-12-14 (426 cursos, turma 2026B).
    Gerado por scripts/atualizar-catalogos.js: não edite à mão, a próxima coleta sobrescreve.
    O catálogo guarda TODOS os cursos; o que aparece no site está em dados/filtro-publico.js.
    Todos sao EaD, gratuitos e com certificacao do MEC. A carga horaria real de cada curso
@@ -251,12 +251,12 @@ const APRENDA_MAIS = [
  {titulo:"Banco de Dados 1: fundamentos",carga:"20h",area:"Tecnologia da Informação",link:"https://aprendamais.mec.gov.br/course/view.php?id=3184"},
  {titulo:"Comunicação Empresarial",carga:"20h",area:"Tecnologia da Informação",link:"https://aprendamais.mec.gov.br/course/view.php?id=3207"},
  {titulo:"Criando Trabalhos Acadêmicos com Ferramentas Digitais",carga:"20h",area:"Tecnologia da Informação",link:"https://aprendamais.mec.gov.br/course/view.php?id=3229"},
- {titulo:"Desenvolvimento Backend com PHP: POO e Integração com MySQL",carga:"30h",area:"Tecnologia da Informação",link:"https://aprendamais.mec.gov.br/course/view.php?id=3751"},
  {titulo:"Desenvolvimento Backend com PHP: POO e Integração com Banco de Dados",carga:"30h",area:"Tecnologia da Informação",link:"https://aprendamais.mec.gov.br/course/view.php?id=3109"},
+ {titulo:"Desenvolvimento Backend com PHP: POO e Integração com MySQL",carga:"30h",area:"Tecnologia da Informação",link:"https://aprendamais.mec.gov.br/course/view.php?id=3751"},
  {titulo:"Estrutura de Dados",carga:"20h",area:"Tecnologia da Informação",link:"https://aprendamais.mec.gov.br/course/view.php?id=3287"},
  {titulo:"Excel na Prática: aplicação de funções, organização e visualização de dados",carga:"20h",area:"Tecnologia da Informação",link:"https://aprendamais.mec.gov.br/course/view.php?id=3296"},
- {titulo:"Gestão de Projetos de Software com PMBOK: Guia Essencial para Iniciantes",carga:"40h",area:"Tecnologia da Informação",link:"https://aprendamais.mec.gov.br/course/view.php?id=3325"},
  {titulo:"Fundamentos de Governança e Gestão de Serviços (ITIL)",carga:"20h",area:"Tecnologia da Informação",link:"https://aprendamais.mec.gov.br/course/view.php?id=3107"},
+ {titulo:"Gestão de Projetos de Software com PMBOK: Guia Essencial para Iniciantes",carga:"40h",area:"Tecnologia da Informação",link:"https://aprendamais.mec.gov.br/course/view.php?id=3325"},
  {titulo:"HTML5: Fundamentos para Construção de Páginas Web Modernas",carga:"40h",area:"Tecnologia da Informação",link:"https://aprendamais.mec.gov.br/course/view.php?id=3572"},
  {titulo:"Inteligência Artificial I - Conhecendo as redes neurais artificiais",carga:"40h",area:"Tecnologia da Informação",link:"https://aprendamais.mec.gov.br/course/view.php?id=3366"},
  {titulo:"Inteligência Artificial II - Aprofundando o estudo das redes neurais artificiais",carga:"40h",area:"Tecnologia da Informação",link:"https://aprendamais.mec.gov.br/course/view.php?id=3367"},
@@ -271,8 +271,8 @@ const APRENDA_MAIS = [
  {titulo:"Projeto de Sistemas Web",carga:"30h",area:"Tecnologia da Informação",link:"https://aprendamais.mec.gov.br/course/view.php?id=3461"},
  {titulo:"Python Fundamental 1",carga:"20h",area:"Tecnologia da Informação",link:"https://aprendamais.mec.gov.br/course/view.php?id=3469"},
  {titulo:"Python Fundamental 2",carga:"20h",area:"Tecnologia da Informação",link:"https://aprendamais.mec.gov.br/course/view.php?id=3470"},
- {titulo:"React: Construindo Single Page Applications Dinâmicas",carga:"40h",area:"Tecnologia da Informação",link:"https://aprendamais.mec.gov.br/course/view.php?id=3571"},
  {titulo:"React Native: Criação de Aplicativos Móveis Modernos",carga:"40h",area:"Tecnologia da Informação",link:"https://aprendamais.mec.gov.br/course/view.php?id=3533"},
+ {titulo:"React: Construindo Single Page Applications Dinâmicas",carga:"40h",area:"Tecnologia da Informação",link:"https://aprendamais.mec.gov.br/course/view.php?id=3571"},
  {titulo:"Redes de Computadores",carga:"30h",area:"Tecnologia da Informação",link:"https://aprendamais.mec.gov.br/course/view.php?id=3478"},
  {titulo:"Redes de Computadores II",carga:"30h",area:"Tecnologia da Informação",link:"https://aprendamais.mec.gov.br/course/view.php?id=3479"},
  {titulo:"SCRUM: Gerenciando Projetos de Software com Agilidade",carga:"40h",area:"Tecnologia da Informação",link:"https://aprendamais.mec.gov.br/course/view.php?id=3014"},
