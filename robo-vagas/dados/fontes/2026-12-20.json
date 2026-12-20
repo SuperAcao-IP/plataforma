@@ -1,0 +1,61 @@
+{
+ "Gupy": {
+  "status": "OK",
+  "vagas": 4784,
+  "motivo": "",
+  "aprovadas": 313,
+  "funil": {
+   "repetida": 4403,
+   "contrato": 9,
+   "título acima da entrada": 33,
+   "cargo fora das funções de entrada": 6,
+   "exige ensino superior": 9,
+   "exige anos de experiência": 4,
+   "nota abaixo": 5,
+   "marcada como remota, mas o texto não confirma": 2
+  }
+ },
+ "Catho": {
+  "status": "OK",
+  "vagas": 916,
+  "motivo": "",
+  "aprovadas": 194,
+  "funil": {
+   "repetida": 693,
+   "fora da região": 17,
+   "nota abaixo": 2,
+   "título acima da entrada": 3,
+   "exige anos de experiência": 1,
+   "cargo fora das funções de entrada": 3,
+   "exige ensino superior": 3
+  }
+ },
+ "InfoJobs": {
+  "status": "OK",
+  "vagas": 872,
+  "motivo": "",
+  "aprovadas": 166,
+  "funil": {
+   "repetida": 667,
+   "exige ensino superior": 3,
+   "cargo fora das funções de entrada": 5,
+   "inscrições encerradas": 1,
+   "título acima da entrada": 4,
+   "nota abaixo": 1,
+   "contrato": 2,
+   "fora da região": 23
+  }
+ },
+ "vagas.com": {
+  "status": "OK",
+  "vagas": 53,
+  "motivo": "HTTP Error 504: Gateway Timeout",
+  "aprovadas": 3,
+  "funil": {
+   "repetida": 34,
+   "título acima da entrada": 3,
+   "cargo fora das funções de entrada": 2,
+   "fora da região": 11
+  }
+ }
+}
