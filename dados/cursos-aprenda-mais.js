@@ -1,6 +1,6 @@
 /* =====================================================================
    APRENDA MAIS · MEC · cursos livres, gratuitos e 100% online
-   Coletado de aprendamais.mec.gov.br · atualizado em 2026-12-14 (426 cursos, turma 2026B).
+   Coletado de aprendamais.mec.gov.br · atualizado em 2026-12-20 (429 cursos, turma 2026B).
    Gerado por scripts/atualizar-catalogos.js: não edite à mão, a próxima coleta sobrescreve.
    O catálogo guarda TODOS os cursos; o que aparece no site está em dados/filtro-publico.js.
    Todos sao EaD, gratuitos e com certificacao do MEC. A carga horaria real de cada curso
@@ -20,6 +20,7 @@ const APRENDA_MAIS = [
  {titulo:"Higiene no Trabalho: iluminação, som e agentes químicos",carga:"20h",area:"Saúde e Cuidados",link:"https://aprendamais.mec.gov.br/course/view.php?id=3344"},
  {titulo:"Indicadores na Saúde",carga:"20h",area:"Saúde e Cuidados",link:"https://aprendamais.mec.gov.br/course/view.php?id=3349"},
  {titulo:"Microbiologia",carga:"20h",area:"Saúde e Cuidados",link:"https://aprendamais.mec.gov.br/course/view.php?id=3403"},
+ {titulo:"Nutrição do Idoso",carga:"20h",area:"Saúde e Cuidados",link:"https://aprendamais.mec.gov.br/course/view.php?id=1770"},
  {titulo:"Nutrição Hospitalar",carga:"20h",area:"Saúde e Cuidados",link:"https://aprendamais.mec.gov.br/course/view.php?id=2221"},
  {titulo:"O Agente Comunitário de Saúde no Planejamento, Programação e Avaliação em Saúde",carga:"",area:"Saúde e Cuidados",link:"https://aprendamais.mec.gov.br/course/view.php?id=3412"},
  {titulo:"O Agente Comunitário de Saúde: a promoção e a educação em saúde",carga:"20h",area:"Saúde e Cuidados",link:"https://aprendamais.mec.gov.br/course/view.php?id=3413"},
@@ -78,6 +79,7 @@ const APRENDA_MAIS = [
  {titulo:"Educação a Distância",carga:"20h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3540"},
  {titulo:"Educação Física e Lazer",carga:"20h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3258"},
  {titulo:"Educação Física: qualidade de vida",carga:"20h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3259"},
+ {titulo:"Educação Midiática para além das Fake News: uma abordagem a partir do modelo de negócio das empresas de mídia",carga:"",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3750"},
  {titulo:"Educação, Sociedade e Trabalho",carga:"30h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3260"},
  {titulo:"Educadores e Educandos: Tempos Históricos",carga:"30h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3261"},
  {titulo:"Ensino Inclusivo no Espaço Escolar",carga:"20h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3266"},
@@ -188,6 +190,7 @@ const APRENDA_MAIS = [
  {titulo:"Projetos: elaboração e gestão",carga:"60h",area:"Administração e Gestão",link:"https://aprendamais.mec.gov.br/course/view.php?id=3530"},
  {titulo:"Psicologia das Relações Humanas",carga:"40h",area:"Administração e Gestão",link:"https://aprendamais.mec.gov.br/course/view.php?id=3467"},
  {titulo:"Psicologia do Trabalho",carga:"40h",area:"Administração e Gestão",link:"https://aprendamais.mec.gov.br/course/view.php?id=3468"},
+ {titulo:"Psicologia Organizacional",carga:"40h",area:"Administração e Gestão",link:"https://aprendamais.mec.gov.br/course/view.php?id=1641"},
  {titulo:"Qualidade e Produtividade",carga:"30h",area:"Administração e Gestão",link:"https://aprendamais.mec.gov.br/course/view.php?id=1639"},
  {titulo:"Recursos Humanos",carga:"20h",area:"Administração e Gestão",link:"https://aprendamais.mec.gov.br/course/view.php?id=3474"},
  {titulo:"Recursos Humanos na Administração Pública",carga:"40h",area:"Administração e Gestão",link:"https://aprendamais.mec.gov.br/course/view.php?id=3475"},

@@ -4706,6 +4706,42 @@
    "ativo": true,
    "c": "20h",
    "ar": "Outros"
+  },
+  "nutricao do idoso": {
+   "t": "Nutrição do Idoso",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "perfil declarado: exige conhecimento prévio (requisito: Conhecimento básico em informática e internet)",
+   "desde": "2026-12-20",
+   "pa": "Pessoas idosas, familiares e cuidadores, profissionais e estudantes das áreas da saúde e do cuidado de pessoas idosas, além de outras pessoas interessadas no tema.",
+   "rq": "Conhecimento básico em informática e internet, compreensão de leitura em língua portuguesa, possuir equipamento com recursos de áudio e vídeo.",
+   "ativo": true,
+   "c": "20h",
+   "ar": "Saúde e Cuidados"
+  },
+  "educacao midiatica para alem das fake news: uma abordagem a partir do modelo de negocio das empresas de midia": {
+   "t": "Educação Midiática para além das Fake News: uma abordagem a partir do modelo de negócio das empresas de mídia",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-12-20",
+   "pa": "estudantes e professores de comunicação, ciência política, ciência social e demais interessados",
+   "rq": "compreensão de leitura em língua portuguesa e possuir equipamento com recursos de áudio e vídeo",
+   "ativo": true,
+   "c": "",
+   "ar": "Outros"
+  },
+  "psicologia organizacional": {
+   "t": "Psicologia Organizacional",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "matéria de ensino médio / acadêmica",
+   "desde": "2026-12-20",
+   "pa": "estudantes da área de gestão, recursos humanos ou psicologia",
+   "rq": "conhecimento básico em informática e internet, compreensão de leitura em língua portuguesa, possuir equipamento com recursos de áudio e vídeo",
+   "ativo": true,
+   "c": "40h",
+   "ar": "Administração e Gestão"
   }
  },
  "evg": {
@@ -11749,7 +11785,7 @@
    "o": "auto",
    "m": "contexto institucional / serviço público",
    "desde": "2026-10-21",
-   "ativo": true,
+   "ativo": false,
    "c": "40h",
    "ar": "Outros"
   },
@@ -15362,6 +15398,76 @@
    "ativo": true,
    "c": "2h",
    "ar": "Outros"
+  },
+  "programa nacional de apoio a atencao oncologica (pronon) no transferegov.br": {
+   "t": "Programa Nacional de Apoio à Atenção Oncológica (Pronon) no Transferegov.br",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-12-20",
+   "ativo": true,
+   "c": "10h",
+   "ar": "Outros"
+  },
+  "redacao de atos decisorios aplicada ao carf": {
+   "t": "Redação de Atos Decisórios aplicada ao CARF",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "voltado a servidor / gestão pública",
+   "desde": "2026-12-20",
+   "ativo": true,
+   "c": "30h",
+   "ar": "Outros"
+  },
+  "introducao ao desenho industrial": {
+   "t": "Introdução ao Desenho Industrial",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-12-20",
+   "ativo": true,
+   "c": "4h",
+   "ar": "Outros"
+  },
+  "obras de infraestrutura e cidades inteligentes": {
+   "t": "Obras de Infraestrutura e Cidades Inteligentes",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "contexto institucional / serviço público",
+   "desde": "2026-12-20",
+   "ativo": true,
+   "c": "24h",
+   "ar": "Outros"
+  },
+  "cybr: fundamentos de ciberseguranca e cidadania": {
+   "t": "CyBR: Fundamentos de Cibersegurança e Cidadania",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "TI técnica (programação, redes, dados, IA)",
+   "desde": "2026-12-20",
+   "ativo": true,
+   "c": "8h",
+   "ar": "Outros"
+  },
+  "argumentacao juridica de atos decisorios aplicada ao carf": {
+   "t": "Argumentação jurídica de atos decisórios aplicada ao CARF",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "voltado a servidor / gestão pública",
+   "desde": "2026-12-20",
+   "ativo": true,
+   "c": "30h",
+   "ar": "Outros"
+  },
+  "seguranca da informacao no framework do ppsi": {
+   "t": "Segurança da Informação no Framework do PPSI",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "TI técnica (programação, redes, dados, IA)",
+   "desde": "2026-12-20",
+   "ativo": true,
+   "c": "30h",
+   "ar": "Outros"
   }
  },
  "bradesco": {
@@ -17283,7 +17389,7 @@
    "o": "auto",
    "m": "sem regra de manter (fora do perfil por padrão)",
    "desde": "2026-10-21",
-   "ativo": false,
+   "ativo": true,
    "c": "90h",
    "ar": "Outros"
   },

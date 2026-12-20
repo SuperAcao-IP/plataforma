@@ -1,17 +1,21 @@
 {
- "atualizado": "2026-12-14",
+ "atualizado": "2026-12-20",
  "fontes": [
   {
    "chave": "aprendaMais",
    "nome": "Aprenda Mais (MEC)",
    "antes": 426,
    "status": "ok",
-   "lidos": 426,
+   "lidos": 429,
    "janelaDias": 7,
-   "novosLidos": 0,
+   "novosLidos": 3,
    "novosAprovados": 0,
-   "novosReprovados": 0,
-   "motivosReprovados": {},
+   "novosReprovados": 3,
+   "motivosReprovados": {
+    "perfil declarado: exige conhecimento prévio (requisito: Conhecimento básico em informática e internet)": 1,
+    "sem regra de manter (fora do perfil por padrão)": 1,
+    "matéria de ensino médio / acadêmica": 1
+   },
    "sairam": 0,
    "visiveis": 80
   },
@@ -20,28 +24,28 @@
    "nome": "+IFMG",
    "antes": 152,
    "status": "ok",
-   "lidos": 152,
+   "lidos": 153,
    "janelaDias": 7,
    "novosLidos": 0,
    "novosAprovados": 0,
    "novosReprovados": 0,
-   "motivosReprovados": {},
+   "motivosReprovados": {
+    "sem regra de manter (fora do perfil por padrão)": 1
+   },
    "sairam": 0,
    "visiveis": 14
   },
   {
    "chave": "mundi",
    "nome": "Mundi (IFSul)",
-   "antes": 152,
+   "antes": 153,
    "status": "ok",
    "lidos": 153,
    "janelaDias": 7,
    "novosLidos": 1,
    "novosAprovados": 0,
    "novosReprovados": 1,
-   "motivosReprovados": {
-    "sem regra de manter (fora do perfil por padrão)": 1
-   },
+   "motivosReprovados": {},
    "sairam": 0,
    "visiveis": 23
   },
@@ -62,17 +66,20 @@
   {
    "chave": "evg",
    "nome": "Escola Virtual de Governo (EVG)",
-   "antes": 1032,
+   "antes": 1034,
    "status": "ok",
-   "lidos": 1034,
+   "lidos": 1040,
    "janelaDias": 7,
-   "novosLidos": 2,
+   "novosLidos": 9,
    "novosAprovados": 0,
-   "novosReprovados": 2,
+   "novosReprovados": 9,
    "motivosReprovados": {
-    "sem regra de manter (fora do perfil por padrão)": 2
+    "sem regra de manter (fora do perfil por padrão)": 2,
+    "voltado a servidor / gestão pública": 2,
+    "contexto institucional / serviço público": 1,
+    "TI técnica (programação, redes, dados, IA)": 2
    },
-   "sairam": 0,
+   "sairam": 1,
    "visiveis": 16
   },
   {
