@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-23",
+ "atualizado": "2026-12-24",
  "explicacao": "Uso do portal por dia (horário de Brasília), só números somados: sem e-mail, IP ou identificador de sessão. Gerado por scripts/atualizar-uso-diario.js a partir da rota /export do servidor de estatísticas. Não edite à mão.",
  "itens": [
   ["Como se inscrever","outro"],
@@ -1066,7 +1066,8 @@
   ["Auxiliar De Logistica | SHOPEE","robo"],
   ["Microsoft Excel 2010","manual"],
   ["Características Técnicas de Veículos Leves","senai"],
-  ["Vaga de Cozinheiro - Cucinare","trampolim"]
+  ["Vaga de Cozinheiro - Cucinare","trampolim"],
+  ["Atendente Experiência do Cliente | Home Officce | Exclusiva Profissionais com Deficiência |Vitória/ES","robo"]
  ],
  "dias": [
   {"dia":"2026-07-20","resumo":[],"cidades":[],"lacunas":[],"cliques":[]},
@@ -1224,6 +1225,7 @@
   {"dia":"2026-12-19","resumo":[["visitou",15,11],["abriu_mapa",4,4],["selecionou_area",4,2],["selecionou_municipio",4,4],["viu_resultados",4,2],["clique_curso",3,2]],"cidades":[["Osasco","selecionou_area",3,1],["Osasco","viu_resultados",3,1],["Santo André","clique_curso",2,1],["Carapicuíba","abriu_mapa",1,1],["Itaquaquecetuba","abriu_mapa",1,1],["Osasco","abriu_mapa",1,1],["Santo André","abriu_mapa",1,1],["Osasco","clique_curso",1,1],["Carapicuíba","selecionou_area",1,1],["Carapicuíba","selecionou_municipio",1,1],["Itaquaquecetuba","selecionou_municipio",1,1],["Osasco","selecionou_municipio",1,1],["Santo André","selecionou_municipio",1,1],["Carapicuíba","viu_resultados",1,1]],"lacunas":[],"cliques":[["c","Osasco",758,1],["c","Santo André",859,1],["c","Santo André",1059,1]]},
   {"dia":"2026-12-20","resumo":[],"cidades":[],"lacunas":[],"cliques":[]},
   {"dia":"2026-12-21","resumo":[["visitou",4,3],["selecionou_area",2,1],["viu_resultados",2,1],["abriu_mapa",1,1],["clique_pin_vaga",1,1],["selecionou_municipio",1,1]],"cidades":[["Guarulhos","selecionou_area",2,1],["Guarulhos","viu_resultados",2,1],["Guarulhos","abriu_mapa",1,1],["Guarulhos","clique_pin_vaga",1,1],["Guarulhos","selecionou_municipio",1,1]],"lacunas":[],"cliques":[]},
-  {"dia":"2026-12-22","resumo":[["visitou",3,3]],"cidades":[],"lacunas":[],"cliques":[]}
+  {"dia":"2026-12-22","resumo":[["visitou",3,3]],"cidades":[],"lacunas":[],"cliques":[]},
+  {"dia":"2026-12-23","resumo":[["visitou",5,4],["selecionou_area",2,1],["viu_resultados",2,1],["abriu_mapa",1,1],["clique_vaga",1,1],["selecionou_municipio",1,1]],"cidades":[["São Bernardo do Campo","selecionou_area",2,1],["São Bernardo do Campo","viu_resultados",2,1],["São Bernardo do Campo","abriu_mapa",1,1],["São Bernardo do Campo","clique_vaga",1,1],["São Bernardo do Campo","selecionou_municipio",1,1]],"lacunas":[],"cliques":[["v","São Bernardo do Campo",1065,1]]}
  ]
 }
