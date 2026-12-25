@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-24",
+ "atualizado": "2026-12-25",
  "explicacao": "Uso do portal por dia (horário de Brasília), só números somados: sem e-mail, IP ou identificador de sessão. Gerado por scripts/atualizar-uso-diario.js a partir da rota /export do servidor de estatísticas. Não edite à mão.",
  "itens": [
   ["Como se inscrever","outro"],
@@ -1226,6 +1226,7 @@
   {"dia":"2026-12-20","resumo":[],"cidades":[],"lacunas":[],"cliques":[]},
   {"dia":"2026-12-21","resumo":[["visitou",4,3],["selecionou_area",2,1],["viu_resultados",2,1],["abriu_mapa",1,1],["clique_pin_vaga",1,1],["selecionou_municipio",1,1]],"cidades":[["Guarulhos","selecionou_area",2,1],["Guarulhos","viu_resultados",2,1],["Guarulhos","abriu_mapa",1,1],["Guarulhos","clique_pin_vaga",1,1],["Guarulhos","selecionou_municipio",1,1]],"lacunas":[],"cliques":[]},
   {"dia":"2026-12-22","resumo":[["visitou",3,3]],"cidades":[],"lacunas":[],"cliques":[]},
-  {"dia":"2026-12-23","resumo":[["visitou",5,4],["selecionou_area",2,1],["viu_resultados",2,1],["abriu_mapa",1,1],["clique_vaga",1,1],["selecionou_municipio",1,1]],"cidades":[["São Bernardo do Campo","selecionou_area",2,1],["São Bernardo do Campo","viu_resultados",2,1],["São Bernardo do Campo","abriu_mapa",1,1],["São Bernardo do Campo","clique_vaga",1,1],["São Bernardo do Campo","selecionou_municipio",1,1]],"lacunas":[],"cliques":[["v","São Bernardo do Campo",1065,1]]}
+  {"dia":"2026-12-23","resumo":[["visitou",5,4],["selecionou_area",2,1],["viu_resultados",2,1],["abriu_mapa",1,1],["clique_vaga",1,1],["selecionou_municipio",1,1]],"cidades":[["São Bernardo do Campo","selecionou_area",2,1],["São Bernardo do Campo","viu_resultados",2,1],["São Bernardo do Campo","abriu_mapa",1,1],["São Bernardo do Campo","clique_vaga",1,1],["São Bernardo do Campo","selecionou_municipio",1,1]],"lacunas":[],"cliques":[["v","São Bernardo do Campo",1065,1]]},
+  {"dia":"2026-12-24","resumo":[],"cidades":[],"lacunas":[],"cliques":[]}
  ]
 }
