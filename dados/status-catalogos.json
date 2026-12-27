@@ -1,20 +1,18 @@
 {
- "atualizado": "2026-12-20",
+ "atualizado": "2026-12-27",
  "fontes": [
   {
    "chave": "aprendaMais",
    "nome": "Aprenda Mais (MEC)",
-   "antes": 426,
+   "antes": 429,
    "status": "ok",
-   "lidos": 429,
+   "lidos": 430,
    "janelaDias": 7,
-   "novosLidos": 3,
+   "novosLidos": 1,
    "novosAprovados": 0,
-   "novosReprovados": 3,
+   "novosReprovados": 1,
    "motivosReprovados": {
-    "perfil declarado: exige conhecimento prévio (requisito: Conhecimento básico em informática e internet)": 1,
-    "sem regra de manter (fora do perfil por padrão)": 1,
-    "matéria de ensino médio / acadêmica": 1
+    "sem regra de manter (fora do perfil por padrão)": 1
    },
    "sairam": 0,
    "visiveis": 80
@@ -22,16 +20,14 @@
   {
    "chave": "ifmg",
    "nome": "+IFMG",
-   "antes": 152,
+   "antes": 153,
    "status": "ok",
    "lidos": 153,
    "janelaDias": 7,
    "novosLidos": 0,
    "novosAprovados": 0,
    "novosReprovados": 0,
-   "motivosReprovados": {
-    "sem regra de manter (fora do perfil por padrão)": 1
-   },
+   "motivosReprovados": {},
    "sairam": 0,
    "visiveis": 14
   },
@@ -42,9 +38,9 @@
    "status": "ok",
    "lidos": 153,
    "janelaDias": 7,
-   "novosLidos": 1,
+   "novosLidos": 0,
    "novosAprovados": 0,
-   "novosReprovados": 1,
+   "novosReprovados": 0,
    "motivosReprovados": {},
    "sairam": 0,
    "visiveis": 23
@@ -66,20 +62,17 @@
   {
    "chave": "evg",
    "nome": "Escola Virtual de Governo (EVG)",
-   "antes": 1034,
+   "antes": 1040,
    "status": "ok",
-   "lidos": 1040,
+   "lidos": 1041,
    "janelaDias": 7,
-   "novosLidos": 9,
+   "novosLidos": 1,
    "novosAprovados": 0,
-   "novosReprovados": 9,
+   "novosReprovados": 1,
    "motivosReprovados": {
-    "sem regra de manter (fora do perfil por padrão)": 2,
-    "voltado a servidor / gestão pública": 2,
-    "contexto institucional / serviço público": 1,
-    "TI técnica (programação, redes, dados, IA)": 2
+    "voltado a servidor / gestão pública": 1
    },
-   "sairam": 1,
+   "sairam": 0,
    "visiveis": 16
   },
   {

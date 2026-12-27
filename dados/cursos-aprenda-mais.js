@@ -1,6 +1,6 @@
 /* =====================================================================
    APRENDA MAIS · MEC · cursos livres, gratuitos e 100% online
-   Coletado de aprendamais.mec.gov.br · atualizado em 2026-12-20 (429 cursos, turma 2026B).
+   Coletado de aprendamais.mec.gov.br · atualizado em 2026-12-27 (430 cursos, turma 2026B).
    Gerado por scripts/atualizar-catalogos.js: não edite à mão, a próxima coleta sobrescreve.
    O catálogo guarda TODOS os cursos; o que aparece no site está em dados/filtro-publico.js.
    Todos sao EaD, gratuitos e com certificacao do MEC. A carga horaria real de cada curso
@@ -205,8 +205,8 @@ const APRENDA_MAIS = [
  {titulo:"Técnicas de Vendas e Relações de Consumo",carga:"2h",area:"Administração e Gestão",link:"https://aprendamais.mec.gov.br/course/view.php?id=3513"},
  {titulo:"Transporte e Distribuição",carga:"20h",area:"Administração e Gestão",link:"https://aprendamais.mec.gov.br/course/view.php?id=3519"},
  {titulo:"A Poesia de Augusto dos Anjos",carga:"40h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3157"},
- {titulo:"Espanhol 1 (extra Setembro)",carga:"30h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3733"},
  {titulo:"Espanhol 1",carga:"30h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3273"},
+ {titulo:"Espanhol 1 (extra Setembro)",carga:"30h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3733"},
  {titulo:"Espanhol 2",carga:"30h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3275"},
  {titulo:"Espanhol 3",carga:"30h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3276"},
  {titulo:"Espanhol 4",carga:"30h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3277"},
@@ -219,8 +219,8 @@ const APRENDA_MAIS = [
  {titulo:"Espanhol para Eventos",carga:"30h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3283"},
  {titulo:"Estratégias de Leitura em Língua Inglesa para a Área de Meio Ambiente",carga:"20h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3286"},
  {titulo:"Estratégias de Tradução e Interpretação Libras–Português",carga:"",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3619"},
- {titulo:"Inglês 1 (extra Agosto)",carga:"30h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3654"},
  {titulo:"Inglês 1",carga:"30h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3350"},
+ {titulo:"Inglês 1 (extra Agosto)",carga:"30h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3654"},
  {titulo:"Inglês 2",carga:"30h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3355"},
  {titulo:"Inglês 3",carga:"30h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3356"},
  {titulo:"Inglês 4",carga:"30h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3357"},
@@ -322,6 +322,7 @@ const APRENDA_MAIS = [
  {titulo:"Cerimonial: tipos, etiqueta e profissional",carga:"20h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3202"},
  {titulo:"Edição de Vídeos no Shotcut",carga:"20h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3253"},
  {titulo:"Interculturalidade",carga:"50h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3368"},
+ {titulo:"Jogo Teatral",carga:"20h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=1727"},
  {titulo:"Oficinas Culturais",carga:"40h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3416"},
  {titulo:"Políticas Culturais",carga:"20h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3433"},
  {titulo:"Relações Públicas: comunicação e planejamento",carga:"20h",area:"Outros",link:"https://aprendamais.mec.gov.br/course/view.php?id=3481"},

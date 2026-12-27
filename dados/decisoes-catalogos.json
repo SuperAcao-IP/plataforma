@@ -4742,6 +4742,18 @@
    "ativo": true,
    "c": "40h",
    "ar": "Administração e Gestão"
+  },
+  "jogo teatral": {
+   "t": "Jogo Teatral",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "sem regra de manter (fora do perfil por padrão)",
+   "desde": "2026-12-27",
+   "pa": "profissionais e interessados em teatro",
+   "rq": "compreensão de leitura em língua portuguesa, possuir dispositivo com acesso à internet",
+   "ativo": true,
+   "c": "20h",
+   "ar": "Outros"
   }
  },
  "evg": {
@@ -15467,6 +15479,16 @@
    "desde": "2026-12-20",
    "ativo": true,
    "c": "30h",
+   "ar": "Outros"
+  },
+  "territorio costeiro: base para planejamento e decisao publica": {
+   "t": "Território Costeiro: Base para Planejamento e Decisão Pública",
+   "d": "ocultar",
+   "o": "auto",
+   "m": "voltado a servidor / gestão pública",
+   "desde": "2026-12-27",
+   "ativo": true,
+   "c": "20h",
    "ar": "Outros"
   }
  },
