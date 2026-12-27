@@ -1,0 +1,59 @@
+{
+ "Gupy": {
+  "status": "OK",
+  "vagas": 4610,
+  "motivo": "",
+  "aprovadas": 185,
+  "funil": {
+   "repetida": 4391,
+   "título acima da entrada": 21,
+   "exige ensino superior": 6,
+   "exige anos de experiência": 2,
+   "cargo fora das funções de entrada": 2,
+   "contrato": 1,
+   "marcada como remota, mas o texto não confirma": 2
+  }
+ },
+ "Catho": {
+  "status": "OK",
+  "vagas": 907,
+  "motivo": "",
+  "aprovadas": 148,
+  "funil": {
+   "repetida": 720,
+   "título acima da entrada": 11,
+   "fora da região": 12,
+   "exige ensino superior": 4,
+   "exige anos de experiência": 4,
+   "nota abaixo": 3,
+   "cargo fora das funções de entrada": 3,
+   "contrato": 2
+  }
+ },
+ "InfoJobs": {
+  "status": "OK",
+  "vagas": 868,
+  "motivo": "",
+  "aprovadas": 115,
+  "funil": {
+   "repetida": 721,
+   "exige ensino superior": 3,
+   "exige anos de experiência": 1,
+   "nota abaixo": 1,
+   "título acima da entrada": 1,
+   "fora da região": 26
+  }
+ },
+ "vagas.com": {
+  "status": "OK",
+  "vagas": 210,
+  "motivo": "",
+  "aprovadas": 14,
+  "funil": {
+   "repetida": 149,
+   "título acima da entrada": 11,
+   "fora da região": 35,
+   "cargo fora das funções de entrada": 1
+  }
+ }
+}

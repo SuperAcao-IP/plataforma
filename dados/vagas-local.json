@@ -1,14 +1,9 @@
 {
- "atualizado": "2026-12-20",
+ "atualizado": "2026-12-27",
  "locais": {
   "https://gruporenova.gupy.io/jobs/12898666": {
    "lat": -23.4,
    "lon": -46.33,
-   "em": "2026-11-24"
-  },
-  "https://grupodestaque.gupy.io/jobs/12471229": {
-   "lat": -23.12,
-   "lon": -46.56,
    "em": "2026-11-24"
   },
   "https://rededor.gupy.io/jobs/12306214": {
@@ -41,16 +36,6 @@
    "lon": -46.85,
    "em": "2026-11-24"
   },
-  "https://prumoengenharia.gupy.io/jobs/12040301": {
-   "lat": -23.36,
-   "lon": -46.75,
-   "em": "2026-11-24"
-  },
-  "https://prumoengenharia.gupy.io/jobs/12040505": {
-   "lat": -23.36,
-   "lon": -46.75,
-   "em": "2026-11-24"
-  },
   "https://gpa.gupy.io/jobs/12912398": {
    "lat": -23.4,
    "lon": -46.86,
@@ -61,16 +46,6 @@
    "lon": -46.85,
    "em": "2026-11-24"
   },
-  "https://stmarche.gupy.io/jobs/12798332": {
-   "lat": -22.89,
-   "lon": -47.03,
-   "em": "2026-11-24"
-  },
-  "https://beepsaude.gupy.io/jobs/12784563": {
-   "lat": -22.89,
-   "lon": -47.1,
-   "em": "2026-11-24"
-  },
   "https://concrejato.gupy.io/jobs/12794737": {
    "lat": -23.52,
    "lon": -46.83,
@@ -79,11 +54,6 @@
   "https://gpa.gupy.io/jobs/12889166": {
    "lat": -23.63,
    "lon": -46.87,
-   "em": "2026-11-24"
-  },
-  "https://gpa.gupy.io/jobs/12764703": {
-   "lat": -23.6,
-   "lon": -46.86,
    "em": "2026-11-24"
   },
   "https://ambev.gupy.io/jobs/12824505": {
@@ -126,16 +96,6 @@
    "lon": -46.97,
    "em": "2026-11-24"
   },
-  "https://b4a.gupy.io/jobs/11716480": {
-   "lat": -23.52,
-   "lon": -46.94,
-   "em": "2026-11-24"
-  },
-  "https://b4a.gupy.io/jobs/11122175": {
-   "lat": -23.52,
-   "lon": -46.94,
-   "em": "2026-11-24"
-  },
   "https://nobelpack.gupy.io/jobs/12080454": {
    "lat": -23.52,
    "lon": -46.97,
@@ -147,31 +107,6 @@
    "em": "2026-11-24"
   },
   "https://assai.gupy.io/jobs/12889495": {
-   "lat": -23.44,
-   "lon": -46.33,
-   "em": "2026-11-24"
-  },
-  "https://spani.gupy.io/jobs/12787891": {
-   "lat": -23.43,
-   "lon": -46.33,
-   "em": "2026-11-24"
-  },
-  "https://spani.gupy.io/jobs/12855220": {
-   "lat": -23.43,
-   "lon": -46.33,
-   "em": "2026-11-24"
-  },
-  "https://spani.gupy.io/jobs/12862578": {
-   "lat": -23.44,
-   "lon": -46.36,
-   "em": "2026-11-24"
-  },
-  "https://spani.gupy.io/jobs/12830739": {
-   "lat": -23.43,
-   "lon": -46.33,
-   "em": "2026-11-24"
-  },
-  "https://spani.gupy.io/jobs/12787869": {
    "lat": -23.44,
    "lon": -46.33,
    "em": "2026-11-24"
@@ -226,16 +161,6 @@
    "lon": -47.31,
    "em": "2026-11-24"
   },
-  "https://mills.gupy.io/jobs/12898321": {
-   "lat": -22.79,
-   "lon": -47.14,
-   "em": "2026-11-24"
-  },
-  "https://ambev.gupy.io/jobs/12513215": {
-   "lat": -22.73,
-   "lon": -47.17,
-   "em": "2026-11-24"
-  },
   "https://isl.gupy.io/jobs/12299830": {
    "lat": -22.73,
    "lon": -47.15,
@@ -252,11 +177,6 @@
    "em": "2026-11-24"
   },
   "https://estagiarioseaprendizesgpa.gupy.io/jobs/12804160": {
-   "lat": -22.73,
-   "lon": -47.66,
-   "em": "2026-11-24"
-  },
-  "https://gpa.gupy.io/jobs/12768625": {
    "lat": -22.73,
    "lon": -47.66,
    "em": "2026-11-24"
@@ -346,19 +266,9 @@
    "lon": -46.58,
    "em": "2026-11-24"
   },
-  "https://lmvagas.gupy.io/jobs/12669848": {
-   "lat": -23.67,
-   "lon": -46.58,
-   "em": "2026-11-24"
-  },
   "https://stmarche.gupy.io/jobs/12881458": {
    "lat": -23.62,
    "lon": -46.58,
-   "em": "2026-11-24"
-  },
-  "https://vemseroxxo.gupy.io/jobs/12782245": {
-   "lat": -23.61,
-   "lon": -46.57,
    "em": "2026-11-24"
   },
   "https://gpa.gupy.io/jobs/12664194": {
@@ -386,31 +296,6 @@
    "lon": -47.01,
    "em": "2026-11-24"
   },
-  "https://gpa.gupy.io/jobs/12824506": {
-   "lat": -22.98,
-   "lon": -47.01,
-   "em": "2026-11-24"
-  },
-  "https://ccl.gupy.io/jobs/12790762": {
-   "lat": -23.06,
-   "lon": -47,
-   "em": "2026-11-24"
-  },
-  "https://ccl.gupy.io/jobs/12761287": {
-   "lat": -23.07,
-   "lon": -47.01,
-   "em": "2026-11-24"
-  },
-  "https://franquias-embracon.gupy.io/jobs/11864914": {
-   "lat": -23.03,
-   "lon": -46.97,
-   "em": "2026-11-24"
-  },
-  "https://ccl.gupy.io/jobs/12774656": {
-   "lat": -23.06,
-   "lon": -47,
-   "em": "2026-11-24"
-  },
   "https://swift.gupy.io/jobs/12940587": {
    "lat": -22.7,
    "lon": -46.77,
@@ -436,11 +321,6 @@
    "lon": -46.84,
    "em": "2026-11-25"
   },
-  "https://concrejato.gupy.io/jobs/12767392": {
-   "lat": -23.52,
-   "lon": -46.84,
-   "em": "2026-11-25"
-  },
   "https://vivsaude.gupy.io/jobs/12851963": {
    "lat": -23.63,
    "lon": -46.88,
@@ -454,11 +334,6 @@
   "https://grupocrm.gupy.io/jobs/12671175": {
    "lat": -23.44,
    "lon": -46.27,
-   "em": "2026-11-25"
-  },
-  "https://restaurantemc.gupy.io/jobs/12944118": {
-   "lat": -22.19,
-   "lon": -47.39,
    "em": "2026-11-25"
   },
   "https://isl.gupy.io/jobs/12219791": {
@@ -476,19 +351,9 @@
    "lon": -47.64,
    "em": "2026-11-25"
   },
-  "https://gpa.gupy.io/jobs/12936042": {
-   "lat": -24.04,
-   "lon": -46.5,
-   "em": "2026-11-25"
-  },
   "https://rededor.gupy.io/jobs/12092278": {
    "lat": -23.71,
    "lon": -46.42,
-   "em": "2026-11-25"
-  },
-  "https://gpa.gupy.io/jobs/12936940": {
-   "lat": -23.95,
-   "lon": -46.34,
    "em": "2026-11-25"
   },
   "https://validcarreiras-jovenstalentos.gupy.io/jobs/12924785": {
@@ -536,16 +401,6 @@
    "lon": -46.83,
    "em": "2026-11-30"
   },
-  "https://gpa.gupy.io/jobs/12930826": {
-   "lat": -23.58,
-   "lon": -46.84,
-   "em": "2026-11-30"
-  },
-  "https://gpa.gupy.io/jobs/12946114": {
-   "lat": -23.58,
-   "lon": -46.84,
-   "em": "2026-11-30"
-  },
   "https://gpa.gupy.io/jobs/12936055": {
    "lat": -23.58,
    "lon": -46.84,
@@ -591,11 +446,6 @@
    "lon": -47.58,
    "em": "2026-11-30"
   },
-  "https://petz.gupy.io/jobs/12946809": {
-   "lat": -22.71,
-   "lon": -47.64,
-   "em": "2026-11-30"
-  },
   "https://gpa.gupy.io/jobs/12943453": {
    "lat": -23.46,
    "lon": -46.88,
@@ -604,11 +454,6 @@
   "https://bradologistica.gupy.io/jobs/12953955": {
    "lat": -22.86,
    "lon": -47.17,
-   "em": "2026-11-30"
-  },
-  "https://3coracoes.gupy.io/jobs/11627628": {
-   "lat": -23.61,
-   "lon": -46.75,
    "em": "2026-11-30"
   },
   "https://gpa.gupy.io/jobs/12954147": {
@@ -676,19 +521,9 @@
    "lon": -47.65,
    "em": "2026-12-01"
   },
-  "https://vemseroxxo.gupy.io/jobs/12914797": {
-   "lat": -24.03,
-   "lon": -46.47,
-   "em": "2026-12-01"
-  },
   "https://gpa.gupy.io/jobs/12961536": {
    "lat": -23.46,
    "lon": -46.87,
-   "em": "2026-12-01"
-  },
-  "https://gpa.gupy.io/jobs/12963026": {
-   "lat": -23.97,
-   "lon": -46.35,
    "em": "2026-12-01"
   },
   "https://swift.gupy.io/jobs/12936468": {
@@ -826,21 +661,6 @@
    "lon": -46.54,
    "em": "2026-12-07"
   },
-  "https://gpa.gupy.io/jobs/12976277": {
-   "lat": -23.97,
-   "lon": -46.31,
-   "em": "2026-12-07"
-  },
-  "https://gpa.gupy.io/jobs/12987267": {
-   "lat": -23.52,
-   "lon": -47.46,
-   "em": "2026-12-07"
-  },
-  "https://gpa.gupy.io/jobs/12987274": {
-   "lat": -23.52,
-   "lon": -47.46,
-   "em": "2026-12-07"
-  },
   "https://franquias-embracon.gupy.io/jobs/12973253": {
    "lat": -22.82,
    "lon": -47.27,
@@ -851,24 +671,9 @@
    "lon": -46.55,
    "em": "2026-12-07"
   },
-  "https://gpa.gupy.io/jobs/12986445": {
-   "lat": -23.63,
-   "lon": -46.55,
-   "em": "2026-12-07"
-  },
-  "https://gpa.gupy.io/jobs/12939001": {
-   "lat": -23.65,
-   "lon": -46.58,
-   "em": "2026-12-07"
-  },
   "https://assai.gupy.io/jobs/12983587": {
    "lat": -23.64,
    "lon": -46.81,
-   "em": "2026-12-07"
-  },
-  "https://3coracoes.gupy.io/jobs/11624412": {
-   "lat": -23.61,
-   "lon": -46.75,
    "em": "2026-12-07"
   },
   "https://gpa.gupy.io/jobs/12968321": {
@@ -881,25 +686,10 @@
    "lon": -47,
    "em": "2026-12-07"
   },
-  "https://cogna.gupy.io/jobs/12952982": {
-   "lat": -23.01,
-   "lon": -47.02,
-   "em": "2026-12-07"
-  },
-  "https://megag.gupy.io/jobs/12970319": {
-   "lat": -23.63,
-   "lon": -47,
-   "em": "2026-12-07"
-  },
   "https://tegma.gupy.io/jobs/12969406": {
    "lat": -23.07,
    "lon": -47,
    "em": "2026-12-07"
-  },
-  "https://gpa.gupy.io/jobs/13013318": {
-   "lat": -23.13,
-   "lon": -46.55,
-   "em": "2026-12-14"
   },
   "https://rededor.gupy.io/jobs/13014094": {
    "lat": -23.12,
@@ -926,11 +716,6 @@
    "lon": -46.87,
    "em": "2026-12-14"
   },
-  "https://estagiarioseaprendizesgpa.gupy.io/jobs/13019504": {
-   "lat": -23.88,
-   "lon": -46.42,
-   "em": "2026-12-14"
-  },
   "https://gpa.gupy.io/jobs/13023586": {
    "lat": -23.88,
    "lon": -46.42,
@@ -948,11 +733,6 @@
   },
   "https://gertec.gupy.io/jobs/12997775": {
    "lat": -23.68,
-   "lon": -46.61,
-   "em": "2026-12-14"
-  },
-  "https://gpa.gupy.io/jobs/13015265": {
-   "lat": -23.67,
    "lon": -46.61,
    "em": "2026-12-14"
   },
@@ -981,19 +761,9 @@
    "lon": -46.85,
    "em": "2026-12-14"
   },
-  "https://flora.gupy.io/jobs/12765128": {
-   "lat": -23.33,
-   "lon": -46.72,
-   "em": "2026-12-14"
-  },
   "https://gpa.gupy.io/jobs/13009482": {
    "lat": -23.47,
    "lon": -46.53,
-   "em": "2026-12-14"
-  },
-  "https://omatuto.gupy.io/jobs/13018086": {
-   "lat": -22.86,
-   "lon": -47.21,
    "em": "2026-12-14"
   },
   "https://fortbras.gupy.io/jobs/13011166": {
@@ -1004,11 +774,6 @@
   "https://sommarh.gupy.io/jobs/12997122": {
    "lat": -22.89,
    "lon": -47.19,
-   "em": "2026-12-14"
-  },
-  "https://gpa.gupy.io/jobs/13000875": {
-   "lat": -23.09,
-   "lon": -47.21,
    "em": "2026-12-14"
   },
   "https://gpa.gupy.io/jobs/12997958": {
@@ -1081,11 +846,6 @@
    "lon": -47.42,
    "em": "2026-12-14"
   },
-  "https://rededor.gupy.io/jobs/12153500": {
-   "lat": -23.67,
-   "lon": -46.45,
-   "em": "2026-12-14"
-  },
   "https://imediatonexway.gupy.io/jobs/13003002": {
    "lat": -22.44,
    "lon": -46.95,
@@ -1094,11 +854,6 @@
   "https://gruposc.gupy.io/jobs/13014345": {
    "lat": -22.76,
    "lon": -47.25,
-   "em": "2026-12-14"
-  },
-  "https://carreirascopaenergia.gupy.io/jobs/13014456": {
-   "lat": -22.71,
-   "lon": -47.14,
    "em": "2026-12-14"
   },
   "https://vagasmaispetoficial.gupy.io/jobs/12999636": {
@@ -1151,11 +906,6 @@
    "lon": -46.43,
    "em": "2026-12-14"
   },
-  "https://gpa.gupy.io/jobs/13015633": {
-   "lat": -23.71,
-   "lon": -46.41,
-   "em": "2026-12-14"
-  },
   "https://gpa.gupy.io/jobs/13014983": {
    "lat": -23.71,
    "lon": -46.41,
@@ -1169,11 +919,6 @@
   "https://localiza.gupy.io/jobs/12965855": {
    "lat": -22.4,
    "lon": -47.57,
-   "em": "2026-12-14"
-  },
-  "https://vemserbrascabos.gupy.io/jobs/12997777": {
-   "lat": -22.39,
-   "lon": -47.56,
    "em": "2026-12-14"
   },
   "https://assai.gupy.io/jobs/12997212": {
@@ -1201,11 +946,6 @@
    "lon": -46.84,
    "em": "2026-12-14"
   },
-  "https://gpa.gupy.io/jobs/13016221": {
-   "lat": -23.65,
-   "lon": -46.53,
-   "em": "2026-12-14"
-  },
   "https://gpa.gupy.io/jobs/13020446": {
    "lat": -23.64,
    "lon": -46.54,
@@ -1214,36 +954,6 @@
   "https://gpa.gupy.io/jobs/13014827": {
    "lat": -23.64,
    "lon": -46.54,
-   "em": "2026-12-14"
-  },
-  "https://gpa.gupy.io/jobs/12980409": {
-   "lat": -23.67,
-   "lon": -46.54,
-   "em": "2026-12-14"
-  },
-  "https://gpa.gupy.io/jobs/13020804": {
-   "lat": -23.97,
-   "lon": -46.34,
-   "em": "2026-12-14"
-  },
-  "https://ishaoc.gupy.io/jobs/13018323": {
-   "lat": -23.94,
-   "lon": -46.32,
-   "em": "2026-12-14"
-  },
-  "https://servimexlogistica.gupy.io/jobs/13002852": {
-   "lat": -23.93,
-   "lon": -46.33,
-   "em": "2026-12-14"
-  },
-  "https://gpa.gupy.io/jobs/12990762": {
-   "lat": -23.98,
-   "lon": -46.31,
-   "em": "2026-12-14"
-  },
-  "https://gpa.gupy.io/jobs/12999443": {
-   "lat": -23.95,
-   "lon": -46.32,
    "em": "2026-12-14"
   },
   "https://gpa.gupy.io/jobs/12891009": {
@@ -1271,41 +981,6 @@
    "lon": -46.55,
    "em": "2026-12-14"
   },
-  "https://restaurantemc.gupy.io/jobs/13024782": {
-   "lat": -23.67,
-   "lon": -46.57,
-   "em": "2026-12-14"
-  },
-  "https://petz.gupy.io/jobs/13019660": {
-   "lat": -23.72,
-   "lon": -46.56,
-   "em": "2026-12-14"
-  },
-  "https://flora.gupy.io/jobs/12962923": {
-   "lat": -23.67,
-   "lon": -46.56,
-   "em": "2026-12-14"
-  },
-  "https://flora.gupy.io/jobs/12962135": {
-   "lat": -23.67,
-   "lon": -46.56,
-   "em": "2026-12-14"
-  },
-  "https://leomadeiras.gupy.io/jobs/12719463": {
-   "lat": -23.69,
-   "lon": -46.55,
-   "em": "2026-12-14"
-  },
-  "https://petz.gupy.io/jobs/13007963": {
-   "lat": -23.68,
-   "lon": -46.55,
-   "em": "2026-12-14"
-  },
-  "https://gpa.gupy.io/jobs/13023436": {
-   "lat": -23.61,
-   "lon": -46.58,
-   "em": "2026-12-14"
-  },
   "https://gpa.gupy.io/jobs/13015816": {
    "lat": -23.64,
    "lon": -46.56,
@@ -1318,11 +993,6 @@
   },
   "https://gpa.gupy.io/jobs/13015636": {
    "lat": -23.65,
-   "lon": -46.58,
-   "em": "2026-12-14"
-  },
-  "https://gpa.gupy.io/jobs/13006337": {
-   "lat": -23.62,
    "lon": -46.58,
    "em": "2026-12-14"
   },
@@ -1396,11 +1066,6 @@
    "lon": -47.39,
    "em": "2026-12-20"
   },
-  "https://gpa.gupy.io/jobs/13023430": {
-   "lat": -23.13,
-   "lon": -46.55,
-   "em": "2026-12-20"
-  },
   "https://transpes.gupy.io/jobs/12982965": {
    "lat": -23.11,
    "lon": -46.53,
@@ -1411,34 +1076,9 @@
    "lon": -46.96,
    "em": "2026-12-20"
   },
-  "https://stmarche.gupy.io/jobs/13054652": {
-   "lat": -23.5,
-   "lon": -46.96,
-   "em": "2026-12-20"
-  },
-  "https://vagasweservice.gupy.io/jobs/12838075": {
-   "lat": -23.5,
-   "lon": -46.84,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/13049234": {
-   "lat": -23.49,
-   "lon": -46.87,
-   "em": "2026-12-20"
-  },
-  "https://vagasahi.gupy.io/jobs/13039305": {
-   "lat": -23.49,
-   "lon": -46.85,
-   "em": "2026-12-20"
-  },
   "https://valgroup.gupy.io/jobs/13032250": {
    "lat": -23.31,
    "lon": -47.13,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/13028149": {
-   "lat": -23.4,
-   "lon": -46.86,
    "em": "2026-12-20"
   },
   "https://restaurantemc.gupy.io/jobs/13056321": {
@@ -1453,36 +1093,6 @@
   },
   "https://validcarreiras-jovenstalentos.gupy.io/jobs/13024730": {
    "lat": -22.9,
-   "lon": -47.06,
-   "em": "2026-12-20"
-  },
-  "https://estagiarioseaprendizesgpa.gupy.io/jobs/13051252": {
-   "lat": -22.92,
-   "lon": -47.04,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/13049831": {
-   "lat": -22.9,
-   "lon": -47.03,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/13050103": {
-   "lat": -22.9,
-   "lon": -47.07,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/13050603": {
-   "lat": -22.9,
-   "lon": -47.05,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/13051222": {
-   "lat": -22.88,
-   "lon": -47.06,
-   "em": "2026-12-20"
-  },
-  "https://estagiarioseaprendizesgpa.gupy.io/jobs/13049677": {
-   "lat": -22.88,
    "lon": -47.06,
    "em": "2026-12-20"
   },
@@ -1506,11 +1116,6 @@
    "lon": -46.83,
    "em": "2026-12-20"
   },
-  "https://cristalia.gupy.io/jobs/13027147": {
-   "lat": -23.61,
-   "lon": -46.84,
-   "em": "2026-12-20"
-  },
   "https://gpa.gupy.io/jobs/13035325": {
    "lat": -23.69,
    "lon": -46.62,
@@ -1521,19 +1126,9 @@
    "lon": -46.85,
    "em": "2026-12-20"
   },
-  "https://gpa.gupy.io/jobs/13043963": {
-   "lat": -23.46,
-   "lon": -46.5,
-   "em": "2026-12-20"
-  },
   "https://gpa.gupy.io/jobs/13041421": {
    "lat": -23.47,
    "lon": -46.53,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/13041310": {
-   "lat": -23.46,
-   "lon": -46.5,
    "em": "2026-12-20"
   },
   "https://gpa.gupy.io/jobs/13000842": {
@@ -1601,16 +1196,6 @@
    "lon": -46.89,
    "em": "2026-12-20"
   },
-  "https://docedoce.gupy.io/jobs/13042961": {
-   "lat": -22.57,
-   "lon": -47.41,
-   "em": "2026-12-20"
-  },
-  "https://hapvidandi.gupy.io/jobs/13028729": {
-   "lat": -22.56,
-   "lon": -47.4,
-   "em": "2026-12-20"
-  },
   "https://rededor.gupy.io/jobs/13031283": {
    "lat": -23.67,
    "lon": -46.45,
@@ -1619,11 +1204,6 @@
   "https://jsl.gupy.io/jobs/13028893": {
    "lat": -23.64,
    "lon": -46.47,
-   "em": "2026-12-20"
-  },
-  "https://unidas.gupy.io/jobs/12934503": {
-   "lat": -23.72,
-   "lon": -46.49,
    "em": "2026-12-20"
   },
   "https://coopercitrus.gupy.io/jobs/13043619": {
@@ -1646,29 +1226,9 @@
    "lon": -47.31,
    "em": "2026-12-20"
   },
-  "https://imediatonexway.gupy.io/jobs/13052283": {
-   "lat": -23.5,
-   "lon": -46.77,
-   "em": "2026-12-20"
-  },
-  "https://imediatonexway.gupy.io/jobs/13052293": {
-   "lat": -23.5,
-   "lon": -46.77,
-   "em": "2026-12-20"
-  },
-  "https://estagiarioseaprendizesgpa.gupy.io/jobs/12777876": {
-   "lat": -23.46,
-   "lon": -46.78,
-   "em": "2026-12-20"
-  },
   "https://awbr.gupy.io/jobs/13026883": {
    "lat": -22.73,
    "lon": -47.17,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/12944352": {
-   "lat": -22.73,
-   "lon": -47.64,
    "em": "2026-12-20"
   },
   "https://bild.gupy.io/jobs/13040957": {
@@ -1676,49 +1236,14 @@
    "lon": -47.64,
    "em": "2026-12-20"
   },
-  "https://gpa.gupy.io/jobs/13053832": {
-   "lat": -24.02,
-   "lon": -46.46,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/13049640": {
-   "lat": -24.02,
-   "lon": -46.4,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/13037971": {
-   "lat": -24.01,
-   "lon": -46.43,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/13037931": {
-   "lat": -24.01,
-   "lon": -46.43,
-   "em": "2026-12-20"
-  },
   "https://gpa.gupy.io/jobs/13037764": {
    "lat": -24.01,
    "lon": -46.42,
    "em": "2026-12-20"
   },
-  "https://gpa.gupy.io/jobs/13038164": {
-   "lat": -24.02,
-   "lon": -46.4,
-   "em": "2026-12-20"
-  },
   "https://gpa.gupy.io/jobs/13037267": {
    "lat": -24.03,
    "lon": -46.5,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/13037624": {
-   "lat": -24.02,
-   "lon": -46.4,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/13020230": {
-   "lat": -24.01,
-   "lon": -46.42,
    "em": "2026-12-20"
   },
   "https://gpa.gupy.io/jobs/12842167": {
@@ -1766,29 +1291,9 @@
    "lon": -46.83,
    "em": "2026-12-20"
   },
-  "https://gpa.gupy.io/jobs/13036566": {
-   "lat": -23.46,
-   "lon": -46.88,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/13034587": {
-   "lat": -23.46,
-   "lon": -46.88,
-   "em": "2026-12-20"
-  },
   "https://gpa.gupy.io/jobs/13034566": {
    "lat": -23.48,
    "lon": -46.83,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/13030947": {
-   "lat": -23.46,
-   "lon": -46.88,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/13053025": {
-   "lat": -23.63,
-   "lon": -46.55,
    "em": "2026-12-20"
   },
   "https://stmarche.gupy.io/jobs/13055247": {
@@ -1811,41 +1316,6 @@
    "lon": -46.34,
    "em": "2026-12-20"
   },
-  "https://gpa.gupy.io/jobs/13047407": {
-   "lat": -23.94,
-   "lon": -46.33,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/13049503": {
-   "lat": -23.98,
-   "lon": -46.3,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/13045923": {
-   "lat": -23.97,
-   "lon": -46.31,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/13047676": {
-   "lat": -23.97,
-   "lon": -46.34,
-   "em": "2026-12-20"
-  },
-  "https://estagiarioseaprendizesgpa.gupy.io/jobs/13043960": {
-   "lat": -23.94,
-   "lon": -46.32,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/13043068": {
-   "lat": -23.98,
-   "lon": -46.32,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/13032281": {
-   "lat": -23.98,
-   "lon": -46.32,
-   "em": "2026-12-20"
-  },
   "https://estagiarioseaprendizesgpa.gupy.io/jobs/13046335": {
    "lat": -23.52,
    "lon": -47.46,
@@ -1856,44 +1326,9 @@
    "lon": -47.41,
    "em": "2026-12-20"
   },
-  "https://vivaralojas.gupy.io/jobs/12939884": {
-   "lat": -23.54,
-   "lon": -46.32,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/13053175": {
-   "lat": -23.69,
-   "lon": -46.54,
-   "em": "2026-12-20"
-  },
   "https://carreirasdecathlon.gupy.io/jobs/13055846": {
    "lat": -23.69,
    "lon": -46.55,
-   "em": "2026-12-20"
-  },
-  "https://assai.gupy.io/jobs/13001877": {
-   "lat": -23.67,
-   "lon": -46.57,
-   "em": "2026-12-20"
-  },
-  "https://auxiliadorapredial.gupy.io/jobs/13043293": {
-   "lat": -23.71,
-   "lon": -46.55,
-   "em": "2026-12-20"
-  },
-  "https://hospitallacan.gupy.io/jobs/13025956": {
-   "lat": -23.71,
-   "lon": -46.57,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/13030284": {
-   "lat": -23.62,
-   "lon": -46.58,
-   "em": "2026-12-20"
-  },
-  "https://gpa.gupy.io/jobs/13030141": {
-   "lat": -23.62,
-   "lon": -46.58,
    "em": "2026-12-20"
   },
   "https://animale.gupy.io/jobs/13047445": {
@@ -1906,24 +1341,9 @@
    "lon": -46.35,
    "em": "2026-12-20"
   },
-  "https://gpa.gupy.io/jobs/13046537": {
-   "lat": -23.97,
-   "lon": -46.35,
-   "em": "2026-12-20"
-  },
   "https://gpa.gupy.io/jobs/13037929": {
    "lat": -23.61,
    "lon": -46.77,
-   "em": "2026-12-20"
-  },
-  "https://3coracoes.gupy.io/jobs/11628895": {
-   "lat": -23.61,
-   "lon": -46.75,
-   "em": "2026-12-20"
-  },
-  "https://hgp.gupy.io/jobs/12824120": {
-   "lat": -23.64,
-   "lon": -46.81,
    "em": "2026-12-20"
   },
   "https://gpa.gupy.io/jobs/13050695": {
@@ -1965,213 +1385,542 @@
    "lat": -23.21,
    "lon": -46.85,
    "em": "2026-12-20"
+  },
+  "https://gruposbftalentos.gupy.io/jobs/13031661": {
+   "lat": -22.36,
+   "lon": -47.39,
+   "em": "2026-12-27"
+  },
+  "https://estagiarioseaprendizesgpa.gupy.io/jobs/13060494": {
+   "lat": -23.41,
+   "lon": -46.32,
+   "em": "2026-12-27"
+  },
+  "https://estagiarioseaprendizesgpa.gupy.io/jobs/13060579": {
+   "lat": -23.41,
+   "lon": -46.32,
+   "em": "2026-12-27"
+  },
+  "https://auroracoop.gupy.io/jobs/13074142": {
+   "lat": -23.4,
+   "lon": -46.33,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13053943": {
+   "lat": -23.41,
+   "lon": -46.32,
+   "em": "2026-12-27"
+  },
+  "https://stmarche.gupy.io/jobs/13071850": {
+   "lat": -23.49,
+   "lon": -46.85,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13059556": {
+   "lat": -23.49,
+   "lon": -46.85,
+   "em": "2026-12-27"
+  },
+  "https://estagiarioseaprendizesgpa.gupy.io/jobs/13060033": {
+   "lat": -23.4,
+   "lon": -46.86,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13068766": {
+   "lat": -22.92,
+   "lon": -47.04,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13061840": {
+   "lat": -22.89,
+   "lon": -47.06,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13062461": {
+   "lat": -22.9,
+   "lon": -47.05,
+   "em": "2026-12-27"
+  },
+  "https://estagiarioseaprendizesgpa.gupy.io/jobs/13060330": {
+   "lat": -23.52,
+   "lon": -46.83,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13072339": {
+   "lat": -23.56,
+   "lon": -46.83,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13065353": {
+   "lat": -23.58,
+   "lon": -46.84,
+   "em": "2026-12-27"
+  },
+  "https://fortbras.gupy.io/jobs/12998708": {
+   "lat": -23.62,
+   "lon": -46.86,
+   "em": "2026-12-27"
+  },
+  "https://elite.gupy.io/jobs/12700572": {
+   "lat": -23.61,
+   "lon": -46.92,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13046157": {
+   "lat": -23.67,
+   "lon": -46.61,
+   "em": "2026-12-27"
+  },
+  "https://piracicabana.gupy.io/jobs/13070847": {
+   "lat": -23.68,
+   "lon": -46.59,
+   "em": "2026-12-27"
+  },
+  "https://gertec.gupy.io/jobs/13043372": {
+   "lat": -23.68,
+   "lon": -46.61,
+   "em": "2026-12-27"
+  },
+  "https://orthopride.gupy.io/jobs/13070374": {
+   "lat": -23.33,
+   "lon": -46.73,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13071639": {
+   "lat": -23.48,
+   "lon": -46.54,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13062636": {
+   "lat": -23.09,
+   "lon": -47.21,
+   "em": "2026-12-27"
+  },
+  "https://grupolondres.gupy.io/jobs/13069614": {
+   "lat": -23.47,
+   "lon": -46.35,
+   "em": "2026-12-27"
+  },
+  "https://licav.gupy.io/jobs/13048904": {
+   "lat": -22.58,
+   "lon": -47.37,
+   "em": "2026-12-27"
+  },
+  "https://licav.gupy.io/jobs/13016873": {
+   "lat": -22.58,
+   "lon": -47.37,
+   "em": "2026-12-27"
+  },
+  "https://licav.gupy.io/jobs/13016854": {
+   "lat": -22.58,
+   "lon": -47.37,
+   "em": "2026-12-27"
+  },
+  "https://licav.gupy.io/jobs/12969497": {
+   "lat": -22.58,
+   "lon": -47.37,
+   "em": "2026-12-27"
+  },
+  "https://licav.gupy.io/jobs/12953114": {
+   "lat": -22.58,
+   "lon": -47.37,
+   "em": "2026-12-27"
+  },
+  "https://licav.gupy.io/jobs/13029242": {
+   "lat": -22.58,
+   "lon": -47.37,
+   "em": "2026-12-27"
+  },
+  "https://imediatonexway.gupy.io/jobs/13053197": {
+   "lat": -23.08,
+   "lon": -46.96,
+   "em": "2026-12-27"
+  },
+  "https://spani.gupy.io/jobs/12973970": {
+   "lat": -23.67,
+   "lon": -46.44,
+   "em": "2026-12-27"
+  },
+  "https://imediatonexway.gupy.io/jobs/13066285": {
+   "lat": -22.44,
+   "lon": -46.95,
+   "em": "2026-12-27"
+  },
+  "https://imediatonexway.gupy.io/jobs/13066408": {
+   "lat": -22.44,
+   "lon": -46.95,
+   "em": "2026-12-27"
+  },
+  "https://imediatonexway.gupy.io/jobs/13066312": {
+   "lat": -22.44,
+   "lon": -46.95,
+   "em": "2026-12-27"
+  },
+  "https://alaresinternet.gupy.io/jobs/12972794": {
+   "lat": -22.4,
+   "lon": -46.97,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13065236": {
+   "lat": -23.53,
+   "lon": -46.79,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13060698": {
+   "lat": -23.53,
+   "lon": -46.78,
+   "em": "2026-12-27"
+  },
+  "https://carreirascopaenergia.gupy.io/jobs/13062419": {
+   "lat": -22.71,
+   "lon": -47.14,
+   "em": "2026-12-27"
+  },
+  "https://rodomeu.gupy.io/jobs/13074090": {
+   "lat": -22.73,
+   "lon": -47.59,
+   "em": "2026-12-27"
+  },
+  "https://assai.gupy.io/jobs/13027217": {
+   "lat": -22.72,
+   "lon": -47.65,
+   "em": "2026-12-27"
+  },
+  "https://fortbras.gupy.io/jobs/13068144": {
+   "lat": -23.52,
+   "lon": -46.34,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13065921": {
+   "lat": -24.03,
+   "lon": -46.48,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13062165": {
+   "lat": -24.03,
+   "lon": -46.48,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13066095": {
+   "lat": -24.02,
+   "lon": -46.4,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13065943": {
+   "lat": -24.01,
+   "lon": -46.42,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13062326": {
+   "lat": -24.01,
+   "lon": -46.42,
+   "em": "2026-12-27"
+  },
+  "https://cocobambu.gupy.io/jobs/12990391": {
+   "lat": -24,
+   "lon": -46.41,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13072402": {
+   "lat": -23.71,
+   "lon": -46.41,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13071633": {
+   "lat": -23.71,
+   "lon": -46.41,
+   "em": "2026-12-27"
+  },
+  "https://estagiarioseaprendizesgpa.gupy.io/jobs/13065392": {
+   "lat": -23.71,
+   "lon": -46.41,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13053156": {
+   "lat": -23.71,
+   "lon": -46.41,
+   "em": "2026-12-27"
+  },
+  "https://assai.gupy.io/jobs/13070140": {
+   "lat": -22.41,
+   "lon": -47.57,
+   "em": "2026-12-27"
+  },
+  "https://estagiarioseaprendizesgpa.gupy.io/jobs/13061677": {
+   "lat": -23.2,
+   "lon": -47.3,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13072342": {
+   "lat": -23.46,
+   "lon": -46.88,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13060469": {
+   "lat": -23.46,
+   "lon": -46.88,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13060478": {
+   "lat": -23.46,
+   "lon": -46.88,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13071888": {
+   "lat": -23.65,
+   "lon": -46.52,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13071893": {
+   "lat": -23.63,
+   "lon": -46.55,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13071750": {
+   "lat": -23.64,
+   "lon": -46.54,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13045915": {
+   "lat": -23.65,
+   "lon": -46.53,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13052665": {
+   "lat": -23.64,
+   "lon": -46.54,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13055668": {
+   "lat": -23.64,
+   "lon": -46.54,
+   "em": "2026-12-27"
+  },
+  "https://estagiarioseaprendizesgpa.gupy.io/jobs/13075607": {
+   "lat": -23.95,
+   "lon": -46.33,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13075610": {
+   "lat": -23.95,
+   "lon": -46.33,
+   "em": "2026-12-27"
+  },
+  "https://farm.gupy.io/jobs/13073957": {
+   "lat": -23.97,
+   "lon": -46.32,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13055671": {
+   "lat": -23.97,
+   "lon": -46.31,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13072034": {
+   "lat": -23.98,
+   "lon": -46.3,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13060694": {
+   "lat": -23.98,
+   "lon": -46.31,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13072522": {
+   "lat": -23.97,
+   "lon": -46.31,
+   "em": "2026-12-27"
+  },
+  "https://carreirascopaenergia.gupy.io/jobs/13067553": {
+   "lat": -23.93,
+   "lon": -46.37,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13065929": {
+   "lat": -23.95,
+   "lon": -46.32,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13065923": {
+   "lat": -23.95,
+   "lon": -46.32,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13066089": {
+   "lat": -23.97,
+   "lon": -46.31,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13064455": {
+   "lat": -23.98,
+   "lon": -46.32,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13060693": {
+   "lat": -23.97,
+   "lon": -46.31,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13060451": {
+   "lat": -23.98,
+   "lon": -46.31,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13062319": {
+   "lat": -23.97,
+   "lon": -46.31,
+   "em": "2026-12-27"
+  },
+  "https://estagiarioseaprendizesgpa.gupy.io/jobs/13066535": {
+   "lat": -23.5,
+   "lon": -47.41,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13071887": {
+   "lat": -23.68,
+   "lon": -46.56,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13072030": {
+   "lat": -23.66,
+   "lon": -46.57,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13072016": {
+   "lat": -23.73,
+   "lon": -46.55,
+   "em": "2026-12-27"
+  },
+  "https://3cservices.gupy.io/jobs/13071522": {
+   "lat": -23.67,
+   "lon": -46.6,
+   "em": "2026-12-27"
+  },
+  "https://vagaswhtconfidenciais.gupy.io/jobs/12987121": {
+   "lat": -23.71,
+   "lon": -46.57,
+   "em": "2026-12-27"
+  },
+  "https://grupomoura.gupy.io/jobs/12944338": {
+   "lat": -23.73,
+   "lon": -46.55,
+   "em": "2026-12-27"
+  },
+  "https://restaurantemc.gupy.io/jobs/13061961": {
+   "lat": -23.74,
+   "lon": -46.55,
+   "em": "2026-12-27"
+  },
+  "https://restaurantemc.gupy.io/jobs/13063053": {
+   "lat": -23.72,
+   "lon": -46.54,
+   "em": "2026-12-27"
+  },
+  "https://restaurantemc.gupy.io/jobs/13061966": {
+   "lat": -23.67,
+   "lon": -46.57,
+   "em": "2026-12-27"
+  },
+  "https://restaurantemc.gupy.io/jobs/13063118": {
+   "lat": -23.71,
+   "lon": -46.6,
+   "em": "2026-12-27"
+  },
+  "https://restaurantemc.gupy.io/jobs/13063111": {
+   "lat": -23.66,
+   "lon": -46.6,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13069210": {
+   "lat": -23.62,
+   "lon": -46.56,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13069079": {
+   "lat": -23.62,
+   "lon": -46.56,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13068007": {
+   "lat": -23.62,
+   "lon": -46.56,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13069082": {
+   "lat": -23.62,
+   "lon": -46.56,
+   "em": "2026-12-27"
+  },
+  "https://confiancemedical.gupy.io/jobs/12968762": {
+   "lat": -23.62,
+   "lon": -46.57,
+   "em": "2026-12-27"
+  },
+  "https://swift.gupy.io/jobs/12958425": {
+   "lat": -23.63,
+   "lon": -46.55,
+   "em": "2026-12-27"
+  },
+  "https://swift.gupy.io/jobs/12958427": {
+   "lat": -23.63,
+   "lon": -46.55,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13066538": {
+   "lat": -23.97,
+   "lon": -46.35,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13061050": {
+   "lat": -23.97,
+   "lon": -46.35,
+   "em": "2026-12-27"
+  },
+  "https://restaurantemc.gupy.io/jobs/13074813": {
+   "lat": -23.61,
+   "lon": -46.76,
+   "em": "2026-12-27"
+  },
+  "https://gpa.gupy.io/jobs/13063283": {
+   "lat": -23.03,
+   "lon": -46.97,
+   "em": "2026-12-27"
   }
  },
  "falhas": {
-  "https://imediatonexway.gupy.io/jobs/12905067": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829767": "2026-11-24",
-  "https://grupojbs.gupy.io/jobs/11132693": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12830059": "2026-11-24",
-  "https://casadoconstrutor.gupy.io/jobs/11636043": "2026-11-24",
-  "https://brnpar.gupy.io/jobs/10988315": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12827892": "2026-11-24",
-  "https://semparar.gupy.io/jobs/12864963": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12827906": "2026-11-24",
-  "https://deluna.gupy.io/jobs/12916510": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12827955": "2026-11-24",
-  "https://renner.gupy.io/jobs/12625695": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12828706": "2026-11-24",
-  "https://zaraplast.gupy.io/jobs/12890067": "2026-11-24",
-  "https://zaraplast.gupy.io/jobs/12700359": "2026-11-24",
-  "https://zaraplast.gupy.io/jobs/12878415": "2026-11-24",
-  "https://zaraplast.gupy.io/jobs/12839315": "2026-11-24",
-  "https://zaraplast.gupy.io/jobs/12745180": "2026-11-24",
-  "https://kuehne-nagel.gupy.io/jobs/12666355": "2026-11-24",
-  "https://refrigerantesconvencao.gupy.io/jobs/12698101": "2026-11-24",
-  "https://semparar.gupy.io/jobs/11523402": "2026-11-24",
-  "https://refrigerantesconvencao.gupy.io/jobs/12816320": "2026-11-24",
-  "https://refrigerantesconvencao.gupy.io/jobs/12773460": "2026-11-24",
-  "https://confidencialvagasselecao.gupy.io/jobs/12730584": "2026-11-24",
-  "https://kuehne-nagel.gupy.io/jobs/12678553": "2026-11-24",
-  "https://gruposc.gupy.io/jobs/12923472": "2026-11-24",
-  "https://gruposc.gupy.io/jobs/12888597": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12828860": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829081": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829106": "2026-11-24",
-  "https://aprendizrededor.gupy.io/jobs/12378201": "2026-11-24",
-  "https://rededor.gupy.io/jobs/12682728": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829144": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829154": "2026-11-24",
-  "https://gpa.gupy.io/jobs/12882088": "2026-11-24",
-  "https://petz.gupy.io/jobs/12861419": "2026-11-24",
-  "https://stmarche.gupy.io/jobs/12798639": "2026-11-24",
-  "https://gpa.gupy.io/jobs/12777875": "2026-11-24",
-  "https://gpa.gupy.io/jobs/12777438": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829182": "2026-11-24",
-  "https://artwalk.gupy.io/jobs/12794970": "2026-11-24",
-  "https://artwalk.gupy.io/jobs/11556738": "2026-11-24",
-  "https://rdsaude-cd.gupy.io/jobs/12829804": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829205": "2026-11-24",
-  "https://rdsaude-cd.gupy.io/jobs/12828670": "2026-11-24",
-  "https://rdsaude-cd.gupy.io/jobs/12829901": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829233": "2026-11-24",
-  "https://assai.gupy.io/jobs/12852688": "2026-11-24",
-  "https://rposolutions.gupy.io/jobs/12742901": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829316": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829335": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829347": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12828704": "2026-11-24",
-  "https://franquias-embracon.gupy.io/jobs/12416053": "2026-11-24",
-  "https://eurofarma.gupy.io/jobs/12144882": "2026-11-24",
-  "https://orizon.gupy.io/jobs/12700518": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829350": "2026-11-24",
-  "https://cristalia.gupy.io/jobs/11709814": "2026-11-24",
-  "https://vedacitcarreiras.gupy.io/jobs/12839521": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829353": "2026-11-24",
-  "https://estagiarioseaprendizesgpa.gupy.io/jobs/12878596": "2026-11-24",
-  "https://cacaushow-parques.gupy.io/jobs/12790271": "2026-11-24",
-  "https://rdsaude-cd.gupy.io/jobs/12833346": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829362": "2026-11-24",
-  "https://rdsaude-cd.gupy.io/jobs/12829889": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12828671": "2026-11-24",
-  "https://cacaushow-lojas.gupy.io/jobs/12770025": "2026-11-24",
-  "https://awbr.gupy.io/jobs/12676302": "2026-11-24",
-  "https://alea.gupy.io/jobs/12862867": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829371": "2026-11-24",
-  "https://stmarche.gupy.io/jobs/12899996": "2026-11-24",
-  "https://stmarche.gupy.io/jobs/12716833": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829376": "2026-11-24",
-  "https://stmarche.gupy.io/jobs/12819470": "2026-11-24",
-  "https://foodservice.gupy.io/jobs/12698666": "2026-11-24",
-  "https://foodservice.gupy.io/jobs/12879963": "2026-11-24",
-  "https://kuehne-nagel.gupy.io/jobs/12678922": "2026-11-24",
-  "https://centaurotalentos.gupy.io/jobs/12693122": "2026-11-24",
-  "https://foodservice.gupy.io/jobs/12732359": "2026-11-24",
-  "https://mcassab.gupy.io/jobs/12843863": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829387": "2026-11-24",
-  "https://kuehne-nagel.gupy.io/jobs/12709654": "2026-11-24",
-  "https://foodservice.gupy.io/jobs/12834133": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829427": "2026-11-24",
-  "https://kuehne-nagel.gupy.io/jobs/12531742": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829443": "2026-11-24",
-  "https://kuehne-nagel.gupy.io/jobs/12702835": "2026-11-24",
-  "https://kuehne-nagel.gupy.io/jobs/12368146": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829458": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829457": "2026-11-24",
-  "https://allohafibra.gupy.io/jobs/12887867": "2026-11-24",
-  "https://allohafibra.gupy.io/jobs/12839921": "2026-11-24",
-  "https://rededor.gupy.io/jobs/12810998": "2026-11-24",
-  "https://rededor.gupy.io/jobs/12817246": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829498": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829497": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829503": "2026-11-24",
-  "https://sommarh.gupy.io/jobs/12922919": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829535": "2026-11-24",
-  "https://feelalive.gupy.io/jobs/12838180": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829580": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829588": "2026-11-24",
-  "https://renner.gupy.io/jobs/11441701": "2026-11-24",
-  "https://karsten.gupy.io/jobs/12923977": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829629": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829617": "2026-11-24",
-  "https://gpa.gupy.io/jobs/12904711": "2026-11-24",
-  "https://vagasconfidenciaisvarejo.gupy.io/jobs/12877189": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829662": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829702": "2026-11-24",
-  "https://gpa.gupy.io/jobs/12897892": "2026-11-24",
-  "https://logisticagpa.gupy.io/jobs/12897931": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829722": "2026-11-24",
-  "https://ecolab.gupy.io/jobs/11957958": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829801": "2026-11-24",
-  "https://leomadeiras.gupy.io/jobs/12803828": "2026-11-24",
-  "https://gpa.gupy.io/jobs/12785697": "2026-11-24",
-  "https://gpa.gupy.io/jobs/12776520": "2026-11-24",
-  "https://aprendizoxxobrasil.gupy.io/jobs/11663374": "2026-11-24",
-  "https://cacaushow-lojas.gupy.io/jobs/12912774": "2026-11-24",
-  "https://caedu.gupy.io/jobs/12785076": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829768": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12828786": "2026-11-24",
-  "https://shoulder.gupy.io/jobs/12763119": "2026-11-24",
-  "https://lojasrenner.gupy.io/jobs/12382710": "2026-11-24",
-  "https://rededor.gupy.io/jobs/11581855": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829864": "2026-11-24",
-  "https://scania.gupy.io/jobs/12850322": "2026-11-24",
-  "https://scania.gupy.io/jobs/12794309": "2026-11-24",
-  "https://rdsaude-farmacia.gupy.io/jobs/12829865": "2026-11-24",
-  "https://restaurantemc.gupy.io/jobs/12937138": "2026-11-25",
-  "https://rededor.gupy.io/jobs/12097024": "2026-11-25",
-  "https://stmarche.gupy.io/jobs/12943420": "2026-11-25",
-  "https://swift.gupy.io/jobs/12929099": "2026-11-25",
-  "https://sommarh.gupy.io/jobs/12934901": "2026-11-25",
-  "https://orizon.gupy.io/jobs/12919709": "2026-11-25",
-  "https://swift.gupy.io/jobs/12762395": "2026-11-25",
-  "https://ibiobi.gupy.io/jobs/12937098": "2026-11-25",
-  "https://oficina.gupy.io/jobs/12907806": "2026-11-25",
-  "https://restaurantemc.gupy.io/jobs/12930104": "2026-11-25",
-  "https://atendimentovivo.gupy.io/jobs/12941556": "2026-11-25",
-  "https://vivodiversidade.gupy.io/jobs/12927191": "2026-11-25",
-  "https://vivodiversidade.gupy.io/jobs/12708310": "2026-11-25",
-  "https://vivodiversidade.gupy.io/jobs/11863787": "2026-11-25",
-  "https://vivodiversidade.gupy.io/jobs/11864022": "2026-11-25",
-  "https://vivodiversidade.gupy.io/jobs/11864205": "2026-11-25",
-  "https://vivodiversidade.gupy.io/jobs/11864265": "2026-11-25",
-  "https://vivodiversidade.gupy.io/jobs/11864480": "2026-11-25",
-  "https://vivodiversidade.gupy.io/jobs/11864437": "2026-11-25",
-  "https://vivodiversidade.gupy.io/jobs/11864328": "2026-11-25",
-  "https://vivodiversidade.gupy.io/jobs/11864081": "2026-11-25",
-  "https://vivodiversidade.gupy.io/jobs/11863996": "2026-11-25",
-  "https://vivodiversidade.gupy.io/jobs/11863968": "2026-11-25",
-  "https://vivodiversidade.gupy.io/jobs/11863604": "2026-11-25",
-  "https://vivodiversidade.gupy.io/jobs/11862934": "2026-11-25",
-  "https://vivodiversidade.gupy.io/jobs/11862641": "2026-11-25",
-  "https://falcoesetalentos.gupy.io/jobs/12284562": "2026-11-25",
-  "https://spani.gupy.io/jobs/12922973": "2026-11-25",
-  "https://spani.gupy.io/jobs/12927672": "2026-11-25",
   "https://afpesp.gupy.io/jobs/12956996": "2026-11-30",
   "https://semparar.gupy.io/jobs/12958653": "2026-11-30",
   "https://gpa.gupy.io/jobs/12935775": "2026-11-30",
-  "https://gruposc.gupy.io/jobs/12952963": "2026-11-30",
   "https://gpa.gupy.io/jobs/12899231": "2026-11-30",
   "https://vigoralimentos.gupy.io/jobs/12955124": "2026-11-30",
   "https://vigoralimentos.gupy.io/jobs/12955213": "2026-11-30",
   "https://vigoralimentos.gupy.io/jobs/12955200": "2026-11-30",
   "https://leomadeiras.gupy.io/jobs/12334942": "2026-11-30",
   "https://brainfarma.gupy.io/jobs/12882412": "2026-11-30",
-  "https://semparar.gupy.io/jobs/12958640": "2026-11-30",
   "https://vedacitcarreiras.gupy.io/jobs/12953995": "2026-11-30",
   "https://oficina.gupy.io/jobs/12907490": "2026-11-30",
-  "https://gpa.gupy.io/jobs/12948753": "2026-11-30",
   "https://hapvidandi.gupy.io/jobs/12958584": "2026-11-30",
-  "https://vivaralojas.gupy.io/jobs/12896348": "2026-11-30",
   "https://veigaepostal.gupy.io/jobs/12954744": "2026-11-30",
   "https://veigaepostal.gupy.io/jobs/12955285": "2026-11-30",
-  "https://arterisoperacional.gupy.io/jobs/12950418": "2026-11-30",
-  "https://gruposc.gupy.io/jobs/12963565": "2026-11-30",
   "https://restaurantemc.gupy.io/jobs/12969096": "2026-12-01",
   "https://vamos.gupy.io/jobs/12838781": "2026-12-01",
   "https://sommarh.gupy.io/jobs/12963048": "2026-12-01",
   "https://eurofarma.gupy.io/jobs/12966651": "2026-12-01",
-  "https://localiza.gupy.io/jobs/12858880": "2026-12-01",
   "https://cacaushow-parques.gupy.io/jobs/12969285": "2026-12-01",
   "https://cacaushow-parques.gupy.io/jobs/12967890": "2026-12-01",
   "https://cacaushow-parques.gupy.io/jobs/12967565": "2026-12-01",
   "https://cacaushow-parques.gupy.io/jobs/12968938": "2026-12-01",
   "https://inbrands.gupy.io/jobs/12852655": "2026-12-01",
-  "https://germanica.gupy.io/jobs/12944721": "2026-12-01",
   "https://allohafibra.gupy.io/jobs/12899190": "2026-12-01",
   "https://randoncorp.gupy.io/jobs/12959922": "2026-12-01",
   "https://randoncorp.gupy.io/jobs/12959894": "2026-12-01",
   "https://sommarh.gupy.io/jobs/12968956": "2026-12-01",
-  "https://genteraizen.gupy.io/jobs/12899360": "2026-12-01",
   "https://carreirasype.gupy.io/jobs/12963711": "2026-12-01",
   "https://gpa.gupy.io/jobs/12968500": "2026-12-01",
   "https://ictransportes.gupy.io/jobs/12959621": "2026-12-01",
   "https://gpa.gupy.io/jobs/12972552": "2026-12-07",
-  "https://grupoalthaia.gupy.io/jobs/12880170": "2026-12-07",
-  "https://renner.gupy.io/jobs/12991790": "2026-12-07",
   "https://zaraplast.gupy.io/jobs/12986274": "2026-12-07",
   "https://zaraplast.gupy.io/jobs/12974985": "2026-12-07",
-  "https://gruposc.gupy.io/jobs/12984884": "2026-12-07",
   "https://stmarche.gupy.io/jobs/12990045": "2026-12-07",
   "https://assai.gupy.io/jobs/12983629": "2026-12-07",
   "https://restaurantemc.gupy.io/jobs/12970673": "2026-12-07",
@@ -2183,11 +1932,9 @@
   "https://vagasahi.gupy.io/jobs/12905025": "2026-12-07",
   "https://stmarche.gupy.io/jobs/12989360": "2026-12-07",
   "https://stmarche.gupy.io/jobs/12984691": "2026-12-07",
-  "https://alplacarreiras.gupy.io/jobs/12976356": "2026-12-07",
   "https://sommarh.gupy.io/jobs/12984019": "2026-12-07",
   "https://ciee.gupy.io/jobs/12944758": "2026-12-07",
   "https://ictransportes.gupy.io/jobs/12980436": "2026-12-07",
-  "https://allonda.gupy.io/jobs/12786646": "2026-12-07",
   "https://gpa.gupy.io/jobs/12987588": "2026-12-07",
   "https://dorbengroup.gupy.io/jobs/12991553": "2026-12-07",
   "https://bynv.gupy.io/jobs/12976285": "2026-12-07",
@@ -2196,24 +1943,16 @@
   "https://carreirasype.gupy.io/jobs/13005972": "2026-12-14",
   "https://afpesp.gupy.io/jobs/13020646": "2026-12-14",
   "https://fho.gupy.io/jobs/13002089": "2026-12-14",
-  "https://gpa.gupy.io/jobs/13003331": "2026-12-14",
   "https://viaappia.gupy.io/jobs/13008583": "2026-12-14",
   "https://fastshop.gupy.io/jobs/12995030": "2026-12-14",
   "https://fastshop.gupy.io/jobs/12995078": "2026-12-14",
-  "https://gruposc.gupy.io/jobs/13009055": "2026-12-14",
-  "https://gruposc.gupy.io/jobs/12999865": "2026-12-14",
-  "https://gruposc.gupy.io/jobs/12981582": "2026-12-14",
   "https://prensajundiai.gupy.io/jobs/12994028": "2026-12-14",
-  "https://bbl.gupy.io/jobs/12790898": "2026-12-14",
-  "https://bbl.gupy.io/jobs/12793458": "2026-12-14",
   "https://movida.gupy.io/jobs/13014009": "2026-12-14",
   "https://austernutri.gupy.io/jobs/12994361": "2026-12-14",
   "https://austernutri.gupy.io/jobs/13015546": "2026-12-14",
   "https://arn.gupy.io/jobs/13010990": "2026-12-14",
   "https://eurofarma.gupy.io/jobs/13012503": "2026-12-14",
-  "https://ecopistas.gupy.io/jobs/12995586": "2026-12-14",
   "https://localiza.gupy.io/jobs/12938627": "2026-12-14",
-  "https://fortlev.gupy.io/jobs/12995833": "2026-12-14",
   "https://fortlev.gupy.io/jobs/13015204": "2026-12-14",
   "https://vagasbrasil.gupy.io/jobs/13015960": "2026-12-14",
   "https://restaurantemc.gupy.io/jobs/12998681": "2026-12-14",
@@ -2224,24 +1963,15 @@
   "https://carreirasype.gupy.io/jobs/12840309": "2026-12-14",
   "https://gpa.gupy.io/jobs/13010739": "2026-12-14",
   "https://gpa.gupy.io/jobs/12927888": "2026-12-14",
-  "https://gpa.gupy.io/jobs/12998609": "2026-12-14",
   "https://sommarh.gupy.io/jobs/13023007": "2026-12-14",
   "https://sommarh.gupy.io/jobs/13023068": "2026-12-14",
-  "https://grupotrust.gupy.io/jobs/13011795": "2026-12-14",
   "https://gpa.gupy.io/jobs/13014403": "2026-12-14",
   "https://restaurantemc.gupy.io/jobs/13004317": "2026-12-14",
   "https://gruponohda.gupy.io/jobs/13005107": "2026-12-14",
   "https://gpa.gupy.io/jobs/12999962": "2026-12-14",
   "https://gpa.gupy.io/jobs/12990316": "2026-12-14",
   "https://restaurantemc.gupy.io/jobs/12996857": "2026-12-14",
-  "https://restaurantemc.gupy.io/jobs/13039521": "2026-12-20",
-  "https://zaraplast.gupy.io/jobs/13034987": "2026-12-20",
   "https://hyperapharma.gupy.io/jobs/13020661": "2026-12-20",
-  "https://grupojbs.gupy.io/jobs/12603480": "2026-12-20",
-  "https://estagiarioseaprendizesgpa.gupy.io/jobs/13051253": "2026-12-20",
-  "https://gpa.gupy.io/jobs/13019527": "2026-12-20",
-  "https://veracruzhospital.gupy.io/jobs/13008541": "2026-12-20",
-  "https://gpa.gupy.io/jobs/13051175": "2026-12-20",
   "https://cencosudbrasil.gupy.io/jobs/12999633": "2026-12-20",
   "https://stmarche.gupy.io/jobs/13041926": "2026-12-20",
   "https://gpa.gupy.io/jobs/13029117": "2026-12-20",
@@ -2264,27 +1994,195 @@
   "https://alea.gupy.io/jobs/13049161": "2026-12-20",
   "https://mcassabdistribuicao.gupy.io/jobs/13026151": "2026-12-20",
   "https://weg.gupy.io/jobs/13040694": "2026-12-20",
-  "https://randoncorp.gupy.io/jobs/11612305": "2026-12-20",
-  "https://gpa.gupy.io/jobs/13045839": "2026-12-20",
   "https://tpc.gupy.io/jobs/13043948": "2026-12-20",
-  "https://gpa.gupy.io/jobs/13049387": "2026-12-20",
-  "https://gpa.gupy.io/jobs/13029464": "2026-12-20",
   "https://gpa.gupy.io/jobs/12841877": "2026-12-20",
   "https://assai.gupy.io/jobs/13041395": "2026-12-20",
   "https://eucatex.gupy.io/jobs/13043879": "2026-12-20",
-  "https://gpa.gupy.io/jobs/13030651": "2026-12-20",
   "https://gpa.gupy.io/jobs/13055328": "2026-12-20",
   "https://gpa.gupy.io/jobs/13055332": "2026-12-20",
   "https://gpa.gupy.io/jobs/13055217": "2026-12-20",
-  "https://gpa.gupy.io/jobs/13044270": "2026-12-20",
-  "https://estagiarioseaprendizesgpa.gupy.io/jobs/13036548": "2026-12-20",
   "https://sommarh.gupy.io/jobs/13056173": "2026-12-20",
-  "https://ecolab.gupy.io/jobs/13043989": "2026-12-20",
   "https://gpa.gupy.io/jobs/13053443": "2026-12-20",
   "https://gpa.gupy.io/jobs/13030640": "2026-12-20",
   "https://bynv.gupy.io/jobs/13027937": "2026-12-20",
   "https://lojasrenner.gupy.io/jobs/13042147": "2026-12-20",
   "https://semparar.gupy.io/jobs/13048578": "2026-12-20",
-  "https://cargolift.gupy.io/jobs/13052064": "2026-12-20"
+  "https://cargolift.gupy.io/jobs/13052064": "2026-12-20",
+  "https://imediatonexway.gupy.io/jobs/12905067": "2026-12-27",
+  "https://carreirasype.gupy.io/jobs/13062530": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829767": "2026-12-27",
+  "https://grupojbs.gupy.io/jobs/11132693": "2026-12-27",
+  "https://arterisoperacional.gupy.io/jobs/13068884": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12830059": "2026-12-27",
+  "https://fho.gupy.io/jobs/13065223": "2026-12-27",
+  "https://casadoconstrutor.gupy.io/jobs/11636043": "2026-12-27",
+  "https://brnpar.gupy.io/jobs/10988315": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12827892": "2026-12-27",
+  "https://semparar.gupy.io/jobs/12864963": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12827906": "2026-12-27",
+  "https://deluna.gupy.io/jobs/12916510": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12827955": "2026-12-27",
+  "https://carreirascopaenergia.gupy.io/jobs/13066335": "2026-12-27",
+  "https://renner.gupy.io/jobs/12625695": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12828706": "2026-12-27",
+  "https://zaraplast.gupy.io/jobs/12890067": "2026-12-27",
+  "https://zaraplast.gupy.io/jobs/12700359": "2026-12-27",
+  "https://zaraplast.gupy.io/jobs/12878415": "2026-12-27",
+  "https://zaraplast.gupy.io/jobs/12839315": "2026-12-27",
+  "https://zaraplast.gupy.io/jobs/12745180": "2026-12-27",
+  "https://kuehne-nagel.gupy.io/jobs/12666355": "2026-12-27",
+  "https://refrigerantesconvencao.gupy.io/jobs/12698101": "2026-12-27",
+  "https://semparar.gupy.io/jobs/11523402": "2026-12-27",
+  "https://refrigerantesconvencao.gupy.io/jobs/12816320": "2026-12-27",
+  "https://confidencialvagasselecao.gupy.io/jobs/12730584": "2026-12-27",
+  "https://kuehne-nagel.gupy.io/jobs/12678553": "2026-12-27",
+  "https://spani.gupy.io/jobs/13064780": "2026-12-27",
+  "https://gruposc.gupy.io/jobs/13060307": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12828860": "2026-12-27",
+  "https://grupojbs.gupy.io/jobs/13073706": "2026-12-27",
+  "https://gpa.gupy.io/jobs/13065215": "2026-12-27",
+  "https://gpa.gupy.io/jobs/13061996": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829081": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829106": "2026-12-27",
+  "https://aprendizrededor.gupy.io/jobs/12378201": "2026-12-27",
+  "https://rededor.gupy.io/jobs/12682728": "2026-12-27",
+  "https://rededor.gupy.io/jobs/12097024": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829144": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829154": "2026-12-27",
+  "https://stmarche.gupy.io/jobs/12943420": "2026-12-27",
+  "https://gpa.gupy.io/jobs/12882088": "2026-12-27",
+  "https://petz.gupy.io/jobs/12861419": "2026-12-27",
+  "https://stmarche.gupy.io/jobs/12798639": "2026-12-27",
+  "https://swift.gupy.io/jobs/12929099": "2026-12-27",
+  "https://tfcarreiralojas.gupy.io/jobs/12665341": "2026-12-27",
+  "https://grupocrm.gupy.io/jobs/12999958": "2026-12-27",
+  "https://grupocrm.gupy.io/jobs/13000563": "2026-12-27",
+  "https://lojasrenner.gupy.io/jobs/12977639": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829182": "2026-12-27",
+  "https://genteraizen.gupy.io/jobs/12025351": "2026-12-27",
+  "https://rdsaude-cd.gupy.io/jobs/12829804": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829205": "2026-12-27",
+  "https://rdsaude-cd.gupy.io/jobs/12828670": "2026-12-27",
+  "https://rdsaude-cd.gupy.io/jobs/12829901": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829233": "2026-12-27",
+  "https://assai.gupy.io/jobs/12852688": "2026-12-27",
+  "https://rposolutions.gupy.io/jobs/12742901": "2026-12-27",
+  "https://servimexlogistica.gupy.io/jobs/13063415": "2026-12-27",
+  "https://gpa.gupy.io/jobs/13060186": "2026-12-27",
+  "https://gpa.gupy.io/jobs/13060173": "2026-12-27",
+  "https://sommarh.gupy.io/jobs/12934901": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829316": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829335": "2026-12-27",
+  "https://eurofarma.gupy.io/jobs/13066839": "2026-12-27",
+  "https://orizon.gupy.io/jobs/12919709": "2026-12-27",
+  "https://eurofarma.gupy.io/jobs/13074427": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829347": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12828704": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829350": "2026-12-27",
+  "https://cristalia.gupy.io/jobs/11709814": "2026-12-27",
+  "https://vedacitcarreiras.gupy.io/jobs/12839521": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829353": "2026-12-27",
+  "https://viaappia.gupy.io/jobs/13066760": "2026-12-27",
+  "https://ibiobi.gupy.io/jobs/12937098": "2026-12-27",
+  "https://estagiarioseaprendizesgpa.gupy.io/jobs/12878596": "2026-12-27",
+  "https://rdsaude-cd.gupy.io/jobs/12833346": "2026-12-27",
+  "https://cantustore.gupy.io/jobs/13065732": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829362": "2026-12-27",
+  "https://rdsaude-cd.gupy.io/jobs/12829889": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12828671": "2026-12-27",
+  "https://awbr.gupy.io/jobs/12676302": "2026-12-27",
+  "https://oficina.gupy.io/jobs/12907806": "2026-12-27",
+  "https://alea.gupy.io/jobs/12862867": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829371": "2026-12-27",
+  "https://stmarche.gupy.io/jobs/12899996": "2026-12-27",
+  "https://stmarche.gupy.io/jobs/12716833": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829376": "2026-12-27",
+  "https://stmarche.gupy.io/jobs/12819470": "2026-12-27",
+  "https://foodservice.gupy.io/jobs/12698666": "2026-12-27",
+  "https://foodservice.gupy.io/jobs/12879963": "2026-12-27",
+  "https://centaurotalentos.gupy.io/jobs/12693122": "2026-12-27",
+  "https://foodservice.gupy.io/jobs/12732359": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829387": "2026-12-27",
+  "https://foodservice.gupy.io/jobs/12834133": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829427": "2026-12-27",
+  "https://kuehne-nagel.gupy.io/jobs/12531742": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829443": "2026-12-27",
+  "https://kuehne-nagel.gupy.io/jobs/12702835": "2026-12-27",
+  "https://kuehne-nagel.gupy.io/jobs/12368146": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829458": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829457": "2026-12-27",
+  "https://allohafibra.gupy.io/jobs/12887867": "2026-12-27",
+  "https://allohafibra.gupy.io/jobs/12839921": "2026-12-27",
+  "https://rededor.gupy.io/jobs/12810998": "2026-12-27",
+  "https://rededor.gupy.io/jobs/12817246": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829498": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829497": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829503": "2026-12-27",
+  "https://sommarh.gupy.io/jobs/12922919": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829535": "2026-12-27",
+  "https://feelalive.gupy.io/jobs/12838180": "2026-12-27",
+  "https://starian.gupy.io/jobs/13037073": "2026-12-27",
+  "https://atendimentovivo.gupy.io/jobs/12941556": "2026-12-27",
+  "https://vivodiversidade.gupy.io/jobs/12927191": "2026-12-27",
+  "https://valesaude.gupy.io/jobs/12865960": "2026-12-27",
+  "https://vivodiversidade.gupy.io/jobs/12708310": "2026-12-27",
+  "https://vivodiversidade.gupy.io/jobs/11863787": "2026-12-27",
+  "https://vivodiversidade.gupy.io/jobs/11864022": "2026-12-27",
+  "https://vivodiversidade.gupy.io/jobs/11864205": "2026-12-27",
+  "https://vivodiversidade.gupy.io/jobs/11864265": "2026-12-27",
+  "https://vivodiversidade.gupy.io/jobs/11864480": "2026-12-27",
+  "https://vivodiversidade.gupy.io/jobs/11864437": "2026-12-27",
+  "https://vivodiversidade.gupy.io/jobs/11864081": "2026-12-27",
+  "https://vivodiversidade.gupy.io/jobs/11863996": "2026-12-27",
+  "https://vivodiversidade.gupy.io/jobs/11863968": "2026-12-27",
+  "https://vivodiversidade.gupy.io/jobs/11863604": "2026-12-27",
+  "https://vivodiversidade.gupy.io/jobs/11862934": "2026-12-27",
+  "https://vivodiversidade.gupy.io/jobs/11862641": "2026-12-27",
+  "https://gpa.gupy.io/jobs/13060171": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829580": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829588": "2026-12-27",
+  "https://genteraizen.gupy.io/jobs/12982711": "2026-12-27",
+  "https://renner.gupy.io/jobs/11441701": "2026-12-27",
+  "https://westrock.gupy.io/jobs/13072216": "2026-12-27",
+  "https://karsten.gupy.io/jobs/12923977": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829629": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829617": "2026-12-27",
+  "https://falcoesetalentos.gupy.io/jobs/12284562": "2026-12-27",
+  "https://gpa.gupy.io/jobs/13071798": "2026-12-27",
+  "https://gpa.gupy.io/jobs/13062451": "2026-12-27",
+  "https://gpa.gupy.io/jobs/13048088": "2026-12-27",
+  "https://gpa.gupy.io/jobs/13056780": "2026-12-27",
+  "https://gpa.gupy.io/jobs/12904711": "2026-12-27",
+  "https://vagasconfidenciaisvarejo.gupy.io/jobs/12877189": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829662": "2026-12-27",
+  "https://petz.gupy.io/jobs/12946794": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829702": "2026-12-27",
+  "https://gpa.gupy.io/jobs/13074165": "2026-12-27",
+  "https://gpa.gupy.io/jobs/13066593": "2026-12-27",
+  "https://gpa.gupy.io/jobs/12897892": "2026-12-27",
+  "https://logisticagpa.gupy.io/jobs/12897931": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829722": "2026-12-27",
+  "https://gpa.gupy.io/jobs/12928018": "2026-12-27",
+  "https://gpa.gupy.io/jobs/13055068": "2026-12-27",
+  "https://gpa.gupy.io/jobs/13068432": "2026-12-27",
+  "https://grupotrust.gupy.io/jobs/13072776": "2026-12-27",
+  "https://ecolab.gupy.io/jobs/11957958": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829801": "2026-12-27",
+  "https://leomadeiras.gupy.io/jobs/12803828": "2026-12-27",
+  "https://gpa.gupy.io/jobs/12785697": "2026-12-27",
+  "https://restaurantemc.gupy.io/jobs/13061918": "2026-12-27",
+  "https://aprendizoxxobrasil.gupy.io/jobs/11663374": "2026-12-27",
+  "https://cacaushow-lojas.gupy.io/jobs/12912774": "2026-12-27",
+  "https://motiva.gupy.io/jobs/12834804": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829768": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12828786": "2026-12-27",
+  "https://lojasrenner.gupy.io/jobs/12382710": "2026-12-27",
+  "https://gpa.gupy.io/jobs/13048085": "2026-12-27",
+  "https://gpa.gupy.io/jobs/13048185": "2026-12-27",
+  "https://gpa.gupy.io/jobs/13049487": "2026-12-27",
+  "https://rededor.gupy.io/jobs/11581855": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829864": "2026-12-27",
+  "https://scania.gupy.io/jobs/12850322": "2026-12-27",
+  "https://rdsaude-farmacia.gupy.io/jobs/12829865": "2026-12-27"
  }
 }
