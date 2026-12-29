@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-28",
+ "atualizado": "2026-12-29",
  "explicacao": "Uso do portal por dia (horário de Brasília), só números somados: sem e-mail, IP ou identificador de sessão. Gerado por scripts/atualizar-uso-diario.js a partir da rota /export do servidor de estatísticas. Não edite à mão.",
  "itens": [
   ["Como se inscrever","outro"],
@@ -1230,6 +1230,7 @@
   {"dia":"2026-12-24","resumo":[],"cidades":[],"lacunas":[],"cliques":[]},
   {"dia":"2026-12-25","resumo":[],"cidades":[],"lacunas":[],"cliques":[]},
   {"dia":"2026-12-26","resumo":[["selecionou_area",9,1],["viu_resultados",9,1],["visitou",2,1],["abriu_mapa",1,1],["clique_curso",1,1],["selecionou_municipio",1,1]],"cidades":[["São Vicente","selecionou_area",9,1],["São Vicente","viu_resultados",9,1],["São Vicente","abriu_mapa",1,1],["São Vicente","clique_curso",1,1],["São Vicente","selecionou_municipio",1,1]],"lacunas":[],"cliques":[["c","São Vicente",160,1]]},
-  {"dia":"2026-12-27","resumo":[],"cidades":[],"lacunas":[],"cliques":[]}
+  {"dia":"2026-12-27","resumo":[],"cidades":[],"lacunas":[],"cliques":[]},
+  {"dia":"2026-12-28","resumo":[["visitou",3,3],["abriu_mapa",2,2],["selecionou_area",2,2],["selecionou_municipio",2,2],["viu_resultados",2,2],["prosseguiu_curso_pago",1,1],["viu_aviso_senac",1,1]],"cidades":[["Osasco","abriu_mapa",2,2],["Osasco","selecionou_area",2,2],["Osasco","selecionou_municipio",2,2],["Osasco","viu_resultados",2,2],["Osasco","prosseguiu_curso_pago",1,1],["Osasco","viu_aviso_senac",1,1]],"lacunas":[],"cliques":[]}
  ]
 }
